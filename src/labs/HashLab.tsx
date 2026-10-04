@@ -2,9 +2,11 @@
 // the 64 rounds that produce it.
 
 import { useMemo, useState, type ReactNode } from 'react';
+import { CodeCard } from '../components/CodeCard';
 import { PlayerControls } from '../components/PlayerControls';
 import { Card, LegendDot, PageHeader, cx } from '../components/ui';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
+import { labCode } from './code';
 import { bitDifference, hex, sha256, type Sha256Trace } from './sha256';
 
 const WORD_NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
@@ -80,6 +82,8 @@ export function HashLab() {
             the digest stays the same length.
           </p>
         </Card>
+
+        <CodeCard sources={labCode['sha-256']} subtitle="SHA-256 written out in full: padding, the message schedule and the 64 rounds." />
 
         <div className="order-last min-w-0">
           <Card title="How it works" bodyClassName="lg:flex lg:items-start lg:gap-10">

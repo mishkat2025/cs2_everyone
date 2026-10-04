@@ -19,7 +19,10 @@ const KEYWORDS: Record<Language, string[]> = {
   ],
   c: ['struct', 'typedef', 'return', 'if', 'else', 'for', 'while', 'break', 'continue', 'const', 'NULL'],
 };
-const TYPES = ['int', 'void', 'boolean', 'bool', 'vector', 'Node'];
+const TYPES = [
+  'int', 'long', 'char', 'void', 'boolean', 'bool', 'byte', 'string', 'String', 'StringBuilder', 'vector', 'Node',
+  'uint8_t', 'uint32_t', 'uint64_t', 'size_t',
+];
 
 /** Splits one line into coloured pieces: comments, numbers, keywords, types and function names. */
 function highlight(line: string, language: Language) {
@@ -27,7 +30,7 @@ function highlight(line: string, language: Language) {
   const at = comment ? line.indexOf(comment) : -1;
   const body = at >= 0 ? line.slice(0, at) : line;
   const pieces: { text: string; className?: string }[] = [];
-  const token = /("[^"]*")|\b(\d+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+  const token = /("[^"]*")|\b(0x[0-9a-fA-F]+|\d+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
   let last = 0;
   for (let match = token.exec(body); match; match = token.exec(body)) {
     if (match.index > last) pieces.push({ text: body.slice(last, match.index) });
@@ -62,20 +65,27 @@ export function CodePanel({
   sources,
   pseudocode,
   line,
+  tall,
 }: {
   /** The real code, one snippet per language, with "@@N" markers. */
   sources: Sources;
-  pseudocode: string[];
-  /** The pseudocode line of the step being shown, or -1 before the first step. */
+  /** Left out on pages that have no pseudocode: the Pseudocode tab is then hidden. */
+  pseudocode?: string[];
+  /** The pseudocode line of the step being shown, or -1 when nothing is highlighted. */
   line: number;
+  /** Gives the code more room, for pages where it is read on its own rather than beside an animation. */
+  tall?: boolean;
 }) {
-  const [language, setLanguage] = useState<Language>(savedLanguage);
+  const [saved, setLanguage] = useState<Language>(savedLanguage);
+  // Without pseudocode, a visitor whose last choice was "Pseudocode" sees the first real language.
+  const options = pseudocode ? LANGUAGES : LANGUAGES.filter((option) => option.id !== 'pseudocode');
+  const language = options.some((option) => option.id === saved) ? saved : options[0].id;
   const [copied, setCopied] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
   const lines: CodeLine[] =
     language === 'pseudocode'
-      ? pseudocode.map((text, index) => ({ text, step: index }))
+      ? (pseudocode ?? []).map((text, index) => ({ text, step: index }))
       : parseCode(sources[language]);
 
   const choose = (next: Language) => {
@@ -108,7 +118,7 @@ export function CodePanel({
     <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-sunken">
       <div className="flex items-center justify-between gap-2 border-b border-line px-2">
         <div className="scroll-thin flex gap-1 overflow-x-auto" role="tablist" aria-label="Code language">
-          {LANGUAGES.map((option) => (
+          {options.map((option) => (
             <button
               key={option.id}
               type="button"
@@ -136,7 +146,7 @@ export function CodePanel({
         </button>
       </div>
 
-      <div ref={scroller} className="scroll-thin relative max-h-[26rem] overflow-auto py-2">
+      <div ref={scroller} className={cx('scroll-thin relative overflow-auto py-2', tall ? 'max-h-[36rem]' : 'max-h-[26rem]')}>
         <table className="w-full border-collapse font-mono text-[12px] leading-6">
           <tbody>
             {lines.map((codeLine, index) => {

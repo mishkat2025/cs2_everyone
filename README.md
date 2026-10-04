@@ -31,6 +31,8 @@ The data structure pages (stack, queue, linked list, binary search tree and min-
 
 Breadth-first and depth-first search walk a graph you can edit, and show the queue or stack that decides which node comes next.
 
+Every page has a code panel. The cryptography pages show each cipher, RSA, Diffie-Hellman and SHA-256 as a small program in Python, Java, C++ and C. All of the code samples on the site were compiled and run in all four languages and checked against the simulations.
+
 The modern cryptography topics show their working: the extended Euclidean algorithm and square-and-multiply for RSA and Diffie-Hellman, and for SHA-256 the padding, all 64 rounds, and the avalanche effect between two messages. SHA-256 is implemented from scratch and checked against the official test vectors.
 
 Other features: play, pause and step controls, keyboard shortcuts (arrow keys and space), the lecture's worked examples as one-click presets, a dark theme (default) and a light theme, and a layout that works on phones.
@@ -66,6 +68,7 @@ src/
     util.ts         Small helpers: mod, letter <-> number, key checks
     additive.ts     One file per cipher ...
     index.ts        The list of all ciphers
+    code.ts         Each cipher as a small program in Python, Java, C++ and C
     ciphers.test.ts Tests against the lecture examples
   attacks/
     attacks.ts      Brute force, letter counting, English scoring
@@ -78,6 +81,7 @@ src/
     sha256.ts       SHA-256, recording every round
     RsaLab.tsx, DiffieHellmanLab.tsx, HashLab.tsx
     index.ts        The list of labs
+    code.ts         RSA, Diffie-Hellman and SHA-256 as small programs
     labs.test.ts
   hooks/
     usePlayer.ts    Keeps track of the current step and the play timer

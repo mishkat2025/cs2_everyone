@@ -2,7 +2,9 @@
 // view below, and a "Break it" tab for the ciphers that have an attack.
 
 import { useMemo, useState } from 'react';
+import { cipherCode } from '../ciphers/code';
 import { AttackPanel } from './AttackPanel';
+import { CodeCard } from './CodeCard';
 import { CopyIcon, SwapIcon } from './Icons';
 import { KeyInputs } from './KeyInputs';
 import { PlayerControls } from './PlayerControls';
@@ -141,6 +143,8 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
               </div>
             </div>
           </Card>
+
+          <CodeCard sources={cipherCode[cipher.id]} subtitle="The same cipher as a small program, with an encrypt and a decrypt function." />
 
           {/* order-last puts this card at the bottom of the page, after the steps. */}
           <div className="order-last min-w-0">

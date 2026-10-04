@@ -2,11 +2,13 @@
 // sequence of steps, then Eve's attack by factoring n.
 
 import { useMemo, useState } from 'react';
+import { CodeCard } from '../components/CodeCard';
 import { EuclidTable, Formula, PowTable } from '../components/MathTables';
 import { PlayerControls } from '../components/PlayerControls';
 import { StepTimeline, type TimelineStep } from '../components/StepTimeline';
 import { Card, Chip, ErrorNote, LegendDot, NumberField, PageHeader, PresetButton, Tabs } from '../components/ui';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
+import { labCode } from './code';
 import { LabError, factorByTrialDivision, isPrime, powTrace, rsaKeys, validExponents } from './numberTheory';
 
 const PRESETS = [
@@ -102,6 +104,8 @@ export function RsaLab() {
             </div>
           </div>
         </Card>
+
+        <CodeCard sources={labCode['rsa']} subtitle="Key generation, encryption and decryption as a small program." />
 
         <div className="order-last min-w-0">
           <Card title="How it works" bodyClassName="lg:flex lg:items-start lg:gap-10">

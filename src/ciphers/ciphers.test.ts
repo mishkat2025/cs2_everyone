@@ -1,6 +1,7 @@
 // Checks every cipher against the worked examples in Lecture 04
 // (Traditional Symmetric-Key Ciphers).
 
+import { cipherCode } from './code';
 import { describe, expect, it } from 'vitest';
 import { ciphers, defaultKey, findCipher } from './index';
 import { buildSquare, preparePairs } from './playfair';
@@ -158,5 +159,15 @@ describe('every cipher', () => {
     const trace = cipher.run('', defaultKey(cipher), 'encrypt');
     expect(trace.output).toBe('');
     expect(trace.steps).toEqual([]);
+  });
+});
+
+describe('code samples', () => {
+  it.each(ciphers.map((cipher) => [cipher.name, cipher.id] as const))('%s has code in every language', (_name, id) => {
+    for (const language of ['python', 'java', 'cpp', 'c'] as const) {
+      const source = cipherCode[id][language];
+      expect(source).toContain('encrypt');
+      expect(source).toContain('decrypt');
+    }
   });
 });

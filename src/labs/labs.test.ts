@@ -1,3 +1,5 @@
+import { labCode } from './code';
+import { labs } from './index';
 import { describe, expect, it } from 'vitest';
 import {
   LabError,
@@ -165,5 +167,13 @@ describe('SHA-256', () => {
     expect(count).toBeGreaterThan(90);
     expect(count).toBeLessThan(166);
     expect(bitDifference(sha256('hello').words, sha256('hello').words).count).toBe(0);
+  });
+});
+
+describe('code samples', () => {
+  it.each(labs.map((lab) => [lab.name, lab.id] as const))('%s has code in every language', (_name, id) => {
+    for (const language of ['python', 'java', 'cpp', 'c'] as const) {
+      expect(labCode[id][language].trim().length).toBeGreaterThan(100);
+    }
   });
 });

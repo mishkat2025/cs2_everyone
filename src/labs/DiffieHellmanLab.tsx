@@ -3,6 +3,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { CodeCard } from '../components/CodeCard';
 import { Formula, PowTable } from '../components/MathTables';
 import { PlayerControls } from '../components/PlayerControls';
 import {
@@ -18,6 +19,7 @@ import {
   type Tone,
 } from '../components/ui';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
+import { labCode } from './code';
 import { LabError, diffieHellman, discreteLogByTrial, orderOf, powTrace, type DiffieHellman } from './numberTheory';
 
 const PRESETS = [
@@ -224,6 +226,8 @@ export function DiffieHellmanLab() {
             </div>
           </div>
         </Card>
+
+        <CodeCard sources={labCode['diffie-hellman']} subtitle="The whole exchange is one function: fast modular powers." />
 
         <div className="order-last min-w-0">
           <Card title="How it works" bodyClassName="lg:flex lg:items-start lg:gap-10">
