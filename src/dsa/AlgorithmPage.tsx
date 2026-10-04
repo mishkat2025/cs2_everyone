@@ -6,8 +6,11 @@ import { PlayerControls } from '../components/PlayerControls';
 import { Card, ErrorNote, PageHeader, PresetButton, cx } from '../components/ui';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 import { ArrayBars } from './ArrayBars';
+import { CallStack } from './CallStack';
+import { code } from './code';
 import { CodePanel } from './CodePanel';
 import { HeapTree } from './HeapTree';
+import { SearchTree } from './SearchTree';
 import type { Algorithm } from './types';
 
 const MAX_VALUES = 16;
@@ -77,6 +80,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
     compare: [],
     moved: [],
     sorted: [],
+    stack: [],
     pointers: {},
     note: '',
     line: -1,
@@ -163,6 +167,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
               <div className="flex min-w-0 flex-col gap-4">
                 <ArrayBars step={shown} max={Math.max(...values)} />
                 {algorithm.showHeapTree && <HeapTree step={shown} />}
+                {algorithm.showSearchTree && <SearchTree step={shown} />}
                 <p
                   aria-live="polite"
                   className="m-0 min-h-12 rounded-xl border-l-4 border-accent-ink bg-accent-soft px-4 py-3 text-sm leading-relaxed text-ink"
@@ -174,9 +179,11 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
                   {isSort ? <Counter label="Swaps and moves" value={shown.moves} /> : <Counter label="Step" value={player.step} />}
                   <Counter label="Values" value={values.length} />
                 </dl>
+                {/* Last in the column: it grows and shrinks, and nothing below it has to move. */}
+                {algorithm.showCallStack && <CallStack frames={shown.stack} />}
               </div>
 
-              <CodePanel algorithmId={algorithm.id} pseudocode={algorithm.pseudocode} line={current ? shown.line : -1} />
+              <CodePanel sources={code[algorithm.id]} pseudocode={algorithm.pseudocode} line={current ? shown.line : -1} />
             </div>
           </div>
         ) : (

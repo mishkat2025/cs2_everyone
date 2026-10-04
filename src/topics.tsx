@@ -6,7 +6,11 @@ import { ciphers } from './ciphers';
 import { CipherPage } from './components/CipherPage';
 import { algorithms } from './dsa';
 import { AlgorithmPage } from './dsa/AlgorithmPage';
+import { GraphPage } from './graphs/GraphPage';
+import { traversals } from './graphs/traversals';
 import { labs } from './labs';
+import { structures } from './structures';
+import { StructurePage } from './structures/StructurePage';
 
 /** The site is split into areas. Each has its own list of topics in the sidebar. */
 export const areas = [
@@ -41,12 +45,26 @@ export const topics: Topic[] = [
     area: 'crypto',
     render: () => <lab.component />,
   })),
+  ...structures.map((structure): Topic => ({
+    id: structure.id,
+    name: structure.name,
+    group: 'Data structures',
+    area: 'dsa',
+    render: () => <StructurePage structure={structure} />,
+  })),
   ...algorithms.map((algorithm): Topic => ({
     id: algorithm.id,
     name: algorithm.name,
     group: algorithm.group,
     area: 'dsa',
     render: () => <AlgorithmPage algorithm={algorithm} />,
+  })),
+  ...traversals.map((traversal): Topic => ({
+    id: traversal.id,
+    name: traversal.name,
+    group: 'Graphs',
+    area: 'dsa',
+    render: () => <GraphPage traversal={traversal} />,
   })),
 ];
 

@@ -4,16 +4,22 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { CheckIcon, CopyIcon } from '../components/Icons';
 import { cx } from '../components/ui';
-import { code, LANGUAGES, parseCode, type CodeLine, type Language } from './code';
+import { LANGUAGES, parseCode, type CodeLine, type Language, type Sources } from './code';
 
 const KEYWORDS: Record<Language, string[]> = {
-  pseudocode: ['for', 'from', 'to', 'down', 'while', 'if', 'else', 'return', 'and', 'or', 'stop', 'swap'],
-  python: ['def', 'return', 'if', 'elif', 'else', 'for', 'in', 'while', 'and', 'or', 'not', 'break', 'True', 'False', 'None'],
-  java: ['static', 'return', 'if', 'else', 'for', 'while', 'break', 'new', 'true', 'false'],
-  cpp: ['return', 'if', 'else', 'for', 'while', 'break', 'true', 'false', 'const'],
-  c: ['return', 'if', 'else', 'for', 'while', 'break', 'const'],
+  pseudocode: ['for', 'from', 'to', 'down', 'while', 'if', 'else', 'return', 'and', 'or', 'stop', 'swap', 'loop', 'error', 'each'],
+  python: [
+    'class', 'def', 'return', 'if', 'elif', 'else', 'for', 'in', 'while', 'and', 'or', 'not', 'is', 'break', 'continue', 'raise',
+    'True', 'False', 'None',
+  ],
+  java: ['class', 'static', 'return', 'if', 'else', 'for', 'while', 'break', 'continue', 'new', 'throw', 'this', 'true', 'false', 'null'],
+  cpp: [
+    'struct', 'static', 'return', 'if', 'else', 'for', 'while', 'break', 'continue', 'new', 'delete', 'throw', 'true', 'false',
+    'nullptr', 'const', 'auto',
+  ],
+  c: ['struct', 'typedef', 'return', 'if', 'else', 'for', 'while', 'break', 'continue', 'const', 'NULL'],
 };
-const TYPES = ['int', 'void', 'boolean', 'bool', 'vector'];
+const TYPES = ['int', 'void', 'boolean', 'bool', 'vector', 'Node'];
 
 /** Splits one line into coloured pieces: comments, numbers, keywords, types and function names. */
 function highlight(line: string, language: Language) {
@@ -21,12 +27,13 @@ function highlight(line: string, language: Language) {
   const at = comment ? line.indexOf(comment) : -1;
   const body = at >= 0 ? line.slice(0, at) : line;
   const pieces: { text: string; className?: string }[] = [];
-  const token = /\b(\d+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+  const token = /("[^"]*")|\b(\d+)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
   let last = 0;
   for (let match = token.exec(body); match; match = token.exec(body)) {
     if (match.index > last) pieces.push({ text: body.slice(last, match.index) });
-    const [whole, number, word, call] = match;
-    if (number) pieces.push({ text: number, className: 'tok-number' });
+    const [whole, text, number, word, call] = match;
+    if (text) pieces.push({ text, className: 'tok-string' });
+    else if (number) pieces.push({ text: number, className: 'tok-number' });
     else if (KEYWORDS[language].includes(word)) pieces.push({ text: whole, className: 'tok-keyword' });
     else if (TYPES.includes(word) && language !== 'pseudocode') pieces.push({ text: whole, className: 'tok-type' });
     else if (call) {
@@ -51,7 +58,17 @@ function savedLanguage(): Language {
   return 'pseudocode';
 }
 
-export function CodePanel({ algorithmId, pseudocode, line }: { algorithmId: string; pseudocode: string[]; line: number }) {
+export function CodePanel({
+  sources,
+  pseudocode,
+  line,
+}: {
+  /** The real code, one snippet per language, with "@@N" markers. */
+  sources: Sources;
+  pseudocode: string[];
+  /** The pseudocode line of the step being shown, or -1 before the first step. */
+  line: number;
+}) {
   const [language, setLanguage] = useState<Language>(savedLanguage);
   const [copied, setCopied] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
@@ -59,7 +76,7 @@ export function CodePanel({ algorithmId, pseudocode, line }: { algorithmId: stri
   const lines: CodeLine[] =
     language === 'pseudocode'
       ? pseudocode.map((text, index) => ({ text, step: index }))
-      : parseCode(code[algorithmId]?.[language] ?? '');
+      : parseCode(sources[language]);
 
   const choose = (next: Language) => {
     setLanguage(next);

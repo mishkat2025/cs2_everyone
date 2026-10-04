@@ -127,3 +127,21 @@ describe.each(algorithms.map((algorithm) => [algorithm.name, algorithm] as const
     expect(lines.some((line) => line.text.includes('@@'))).toBe(false);
   });
 });
+
+describe('call stack', () => {
+  it.each([mergeSort, quickSort])('$name starts with one call and ends with none', (sort) => {
+    const steps = sort.run([5, 3, 8, 1, 9, 2, 7]);
+    expect(steps[0].stack).toEqual([`${sort.id === 'merge-sort' ? 'mergeSort' : 'quickSort'}(0, 6)`]);
+    expect(steps[steps.length - 1].stack).toEqual([]);
+  });
+
+  it('merge sort never goes deeper than about log n calls', () => {
+    const depth = Math.max(...mergeSort.run(Array.from({ length: 16 }, (_, i) => 16 - i)).map((step) => step.stack.length));
+    expect(depth).toBe(4);
+  });
+
+  it('quick sort goes as deep as the array is long on sorted input', () => {
+    const depth = Math.max(...quickSort.run([1, 2, 3, 4, 5, 6, 7, 8]).map((step) => step.stack.length));
+    expect(depth).toBe(8);
+  });
+});

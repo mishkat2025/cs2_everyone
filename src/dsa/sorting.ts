@@ -166,6 +166,7 @@ export const mergeSort: Algorithm = {
   id: 'merge-sort',
   name: 'Merge sort',
   group: 'Sorting',
+  showCallStack: true,
   summary:
     'Split the array in half, sort each half, then merge the two sorted halves. Merging is easy because only the front of each half needs comparing.',
   complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)' },
@@ -175,6 +176,7 @@ export const mergeSort: Algorithm = {
     'Merge two sorted pieces by repeatedly taking the smaller of their two front values.',
     'There are about log n levels of splitting and each level does n work, which gives n log n every time.',
     'A real merge copies values into a spare array. The picture shows the same result as a slide, so no value is ever hidden.',
+    'The call stack shows which calls are waiting. A call stays on the stack until both of its halves are sorted and merged.',
   ],
   pseudocode: [
     'mergeSort(lo, hi):',
@@ -191,6 +193,7 @@ export const mergeSort: Algorithm = {
 
     const sort = (lo: number, hi: number) => {
       if (lo >= hi) return;
+      r.enter(`mergeSort(${lo}, ${hi})`);
       const mid = Math.floor((lo + hi) / 2);
       r.snap({ range: [lo, hi], pointers: { lo, mid, hi }, line: 2, note: `Split positions ${lo} to ${hi} into ${lo} to ${mid} and ${mid + 1} to ${hi}.` });
       sort(lo, mid);
@@ -219,6 +222,7 @@ export const mergeSort: Algorithm = {
         }
         i++;
       }
+      r.leave();
     };
 
     sort(0, a.length - 1);
@@ -231,6 +235,7 @@ export const quickSort: Algorithm = {
   id: 'quick-sort',
   name: 'Quick sort',
   group: 'Sorting',
+  showCallStack: true,
   summary:
     'Pick a pivot, move everything smaller to its left and everything larger to its right, then sort each side the same way. The pivot lands in its final position.',
   complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)' },
@@ -240,6 +245,7 @@ export const quickSort: Algorithm = {
     'Walk through the section, swapping every value smaller than the pivot towards the front.',
     'Put the pivot just after those smaller values. It is now in its final position.',
     'The worst case happens when the pivot is always the smallest or largest value, for example on sorted input.',
+    'The call stack shows the sections still waiting to be sorted. On sorted input it grows as deep as the array is long.',
   ],
   pseudocode: [
     'quickSort(lo, hi):',
@@ -256,9 +262,11 @@ export const quickSort: Algorithm = {
 
     const sort = (lo: number, hi: number) => {
       if (lo > hi) return;
+      r.enter(`quickSort(${lo}, ${hi})`);
       if (lo === hi) {
         r.sorted.add(lo);
         r.snap({ range: [lo, hi], line: 1, note: `Position ${lo} is a section of one value, so ${a[lo]} is final.` });
+        r.leave();
         return;
       }
       const pivot = a[hi];
@@ -288,6 +296,7 @@ export const quickSort: Algorithm = {
       r.snap({ moved: [i], range: [lo, hi], pointers: { i }, line: 5, note: `Put the pivot ${pivot} at position ${i}. Smaller values are on its left, the rest on its right.` });
       sort(lo, i - 1);
       sort(i + 1, hi);
+      r.leave();
     };
 
     sort(0, a.length - 1);

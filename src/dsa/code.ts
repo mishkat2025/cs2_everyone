@@ -15,7 +15,7 @@ export const LANGUAGES: { id: Language; label: string }[] = [
   { id: 'c', label: 'C' },
 ];
 
-type Sources = Record<Exclude<Language, 'pseudocode'>, string>;
+export type Sources = Record<Exclude<Language, 'pseudocode'>, string>;
 
 export const code: Record<string, Sources> = {
   'linear-search': {

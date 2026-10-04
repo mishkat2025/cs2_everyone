@@ -25,7 +25,11 @@ Attacks:
 - **Factoring** a small RSA modulus by trial division to rebuild the private key.
 - **Discrete logarithm by trial** on a small Diffie-Hellman exchange to recover the shared key.
 
-The sorting and searching pages draw the array as bars that slide as values move, with running counts of comparisons and moves. Beside the bars, the code is shown as pseudocode or as real Python, Java, C++ or C, and the lines for the current step are highlighted in whichever language is picked. Heap sort also draws the array as the binary tree it stands for.
+The sorting and searching pages draw the array as bars that slide as values move, with running counts of comparisons and moves. Beside the bars, the code is shown as pseudocode or as real Python, Java, C++ or C, and the lines for the current step are highlighted in whichever language is picked. Heap sort also draws the array as the binary tree it stands for, binary search draws the tree of middle positions it can visit, and merge sort and quick sort show their call stack.
+
+The data structure pages (stack, queue, linked list, binary search tree and min-heap) take a list of operations such as `push 5, push 3, pop` and carry them out one small step at a time, with the same five-language code panel.
+
+Breadth-first and depth-first search walk a graph you can edit, and show the queue or stack that decides which node comes next.
 
 The modern cryptography topics show their working: the extended Euclidean algorithm and square-and-multiply for RSA and Diffie-Hellman, and for SHA-256 the padding, all 64 rounds, and the avalanche effect between two messages. SHA-256 is implemented from scratch and checked against the official test vectors.
 
@@ -65,7 +69,9 @@ src/
     ciphers.test.ts Tests against the lecture examples
   attacks/
     attacks.ts      Brute force, letter counting, English scoring
-  dsa/              Sorting and searching: the algorithms, their code in four languages, their page, the bar and heap-tree views
+  dsa/              Sorting and searching: the algorithms, their code in four languages, their page, and the bar, tree and call-stack views
+  structures/       Data structures: one file each (logic, picture and code), plus the page they share
+  graphs/           Breadth-first and depth-first search, and their page
   topics.tsx        The one list of every topic, used by the sidebar and the address bar
   labs/             Cryptography topics with their own page layout
     numberTheory.ts Primes, modular inverse, fast powers, RSA and Diffie-Hellman

@@ -45,6 +45,7 @@ export const binarySearch: Algorithm = {
     'Compare the target with the middle value of the current range.',
     'Keep only the half that could still contain the target.',
     'A million values need at most 20 comparisons, where linear search could need a million.',
+    'The tree shows every middle position the search could visit. One search walks a single path from the top, so the height of the tree is the most comparisons it can make.',
   ],
   pseudocode: [
     'low ← 0,  high ← n − 1',
@@ -57,6 +58,7 @@ export const binarySearch: Algorithm = {
   ],
   needsTarget: true,
   needsSorted: true,
+  showSearchTree: true,
   run(values, target = 0) {
     const r = createRecorder(values);
     const { a } = r;

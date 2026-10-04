@@ -19,6 +19,8 @@ export interface ArrayStep {
   pivot?: number;
   /** For searches: the position where the target was found. */
   found?: number;
+  /** The recursive calls that are waiting, outermost first. Empty for algorithms that do not recurse. */
+  stack: string[];
   /** Named markers shown under the bars, for example { low: 0, mid: 3, high: 7 }. */
   pointers: Record<string, number>;
   /** Plain-language description of the step. */
@@ -51,6 +53,10 @@ export interface Algorithm {
   needsTarget?: boolean;
   /** Binary search only works on sorted input, so the page sorts the values first. */
   needsSorted?: boolean;
+  /** Recursive sorts also show their call stack. */
+  showCallStack?: boolean;
+  /** Binary search also draws the tree of middle positions it can visit. */
+  showSearchTree?: boolean;
   /** Heap sort also draws the array as the binary tree it stands for. */
   showHeapTree?: boolean;
   run(values: number[], target?: number): ArrayStep[];
@@ -69,6 +75,7 @@ export function createRecorder(values: number[]) {
   const ids = values.map((_, index) => index);
   const sorted = new Set<number>();
   const steps: ArrayStep[] = [];
+  const stack: string[] = [];
   let comparisons = 0;
   let moves = 0;
 
@@ -77,6 +84,14 @@ export function createRecorder(values: number[]) {
     a,
     sorted,
     steps,
+    /** A recursive call starts: put it on the call stack. */
+    enter(call: string) {
+      stack.push(call);
+    },
+    /** The call on top of the stack returns. */
+    leave() {
+      stack.pop();
+    },
     countComparison() {
       comparisons++;
     },
@@ -101,6 +116,7 @@ export function createRecorder(values: number[]) {
         range: step.range,
         pivot: step.pivot,
         found: step.found,
+        stack: [...stack],
         pointers: step.pointers ?? {},
         note: step.note,
         line: step.line,
