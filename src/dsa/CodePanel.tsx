@@ -126,8 +126,8 @@ export function CodePanel({
               aria-selected={language === option.id}
               onClick={() => choose(option.id)}
               className={cx(
-                '-mb-px border-b-2 px-2.5 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors',
-                language === option.id ? 'border-accent-ink text-ink' : 'border-transparent text-muted hover:text-ink',
+                '-mb-px border-b-[3px] px-2.5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors',
+                language === option.id ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink',
               )}
             >
               {option.label}
@@ -139,15 +139,15 @@ export function CodePanel({
           onClick={copy}
           aria-label="Copy the code"
           title="Copy the code"
-          className="flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
+          className="flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
         >
           {copied ? <CheckIcon /> : <CopyIcon />}
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
 
-      <div ref={scroller} className={cx('scroll-thin relative overflow-auto py-2', tall ? 'max-h-[36rem]' : 'max-h-[26rem]')}>
-        <table className="w-full border-collapse font-mono text-[12px] leading-6">
+      <div ref={scroller} className={cx('scroll-thin relative overflow-auto py-2', tall ? 'max-h-[38rem]' : 'max-h-[30rem]')}>
+        <table className="w-full border-collapse font-mono text-[0.8125rem] leading-6">
           <tbody>
             {lines.map((codeLine, index) => {
               const current = codeLine.step !== undefined && codeLine.step === line;
@@ -155,8 +155,8 @@ export function CodePanel({
                 <tr key={index} data-current={current} className={cx('transition-colors', current && 'bg-accent-soft')}>
                   <td
                     className={cx(
-                      'w-9 border-l-2 pr-3 pl-2 text-right align-top text-[11px] text-muted tabular-nums select-none',
-                      current ? 'border-accent-ink' : 'border-transparent',
+                      'w-9 border-l-[3px] pr-3 pl-2 text-right align-top text-xs text-muted tabular-nums select-none',
+                      current ? 'border-accent' : 'border-transparent',
                     )}
                   >
                     {index + 1}

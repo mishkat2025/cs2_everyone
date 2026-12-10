@@ -1,6 +1,7 @@
 // A queue kept in a fixed-size array used as a circle: when `rear` or `front`
 // reaches the end of the array it wraps round to slot 0.
 
+import { Counter, CounterRow } from '../components/ui';
 import { Stage, Tag, ValueBox } from './parts';
 import { defineStructure, type Cell, type CellState, type Step } from './types';
 
@@ -17,22 +18,49 @@ interface QueueState {
 
 const empty: QueueState = { slots: Array(CAPACITY).fill(undefined), front: 0, rear: 0, size: 0 };
 
+/** The space between two slots, in pixels (gap-1). The line that shows the wrap-round is measured from it. */
+const SLOT_GAP = 4;
+
 function QueueView({ state }: { state: QueueState }) {
   return (
-    <Stage caption={`An array of ${CAPACITY} slots used as a circle. Values join at rear and leave from front. Size: ${state.size}.`}>
-      <div className="scroll-thin overflow-x-auto">
-        <div className="mx-auto flex w-max gap-1.5">
-          {state.slots.map((cell, index) => (
-            <div key={index} className="flex w-14 flex-col items-center gap-1">
-              <ValueBox value={cell?.value} state={cell?.state} className="w-full" />
-              <span className="font-mono text-[11px] text-muted tabular-nums">{index}</span>
-              <span className="flex min-h-11 flex-col items-center gap-0.5">
-                {index === state.front && <Tag>front</Tag>}
-                {index === state.rear && <Tag>rear</Tag>}
-              </span>
-            </div>
-          ))}
+    <Stage
+      caption={`An array of ${CAPACITY} slots used as a circle: after slot ${CAPACITY - 1} comes slot 0 again. Values join at rear and leave from front.`}
+    >
+      <div className="scroll-thin overflow-x-auto pb-1">
+        {/* The slots share the width of the board. On a narrow screen they keep a least width and the strip scrolls. */}
+        <div className="mx-auto max-w-5xl min-w-84">
+          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${CAPACITY}, minmax(0, 1fr))` }}>
+            {state.slots.map((cell, index) => (
+              <div key={index} className="flex min-w-0 flex-col items-center gap-1.5">
+                {/* The pointers sit over the slot they point at. Both can be on the same slot. */}
+                <span className="flex min-h-12 flex-col items-center justify-end gap-1">
+                  {index === state.front && <Tag>front</Tag>}
+                  {index === state.rear && <Tag>rear</Tag>}
+                </span>
+                {/* The ! makes these sizes win over the ones ValueBox sets itself. */}
+                <ValueBox value={cell?.value} state={cell?.state} className="h-14! w-full min-w-0! px-0! text-xl!" />
+                <span className="font-mono text-sm text-muted tabular-nums">{index}</span>
+              </div>
+            ))}
+          </div>
+          {/* The way round: a line from under the last slot back to the first, ending in an arrowhead. */}
+          <div
+            aria-hidden="true"
+            className="relative mt-2 h-4 rounded-b-md border-x-2 border-b-2 border-line-strong"
+            style={{ marginInline: `calc((100% - ${(CAPACITY - 1) * SLOT_GAP}px) / ${CAPACITY * 2} - 1px)` }}
+          >
+            <svg width="12" height="8" viewBox="0 0 12 8" className="absolute" style={{ left: -7, top: -6 }}>
+              <path d="M6 0l6 8H0z" fill="var(--line-strong)" />
+            </svg>
+          </div>
         </div>
+      </div>
+      <div className="mt-5">
+        <CounterRow>
+          <Counter label="Front" value={state.front} />
+          <Counter label="Rear" value={state.rear} />
+          <Counter label="Size" value={`${state.size} of ${CAPACITY}`} />
+        </CounterRow>
       </div>
     </Stage>
   );

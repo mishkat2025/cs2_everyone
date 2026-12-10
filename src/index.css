@@ -4,63 +4,100 @@
   Colour roles. Every colour in the app comes from one of these variables, so
   light and dark mode are swapped in one place.
 
-  The look follows online-course sites such as Coursera: neutral charcoal
-  surfaces, one confident blue for actions and the current place, and plenty
-  of contrast for text. Dark is the default; light mode is one click away.
+  The base is a quiet, nearly neutral set of greys with a slight cool tint.
+  One electric indigo (the accent) marks where the visitor is: the current
+  page, the current line of code, the main button. All the other colour is
+  kept for the pictures.
+
+  The signal colours are fills, borders and strokes, never running text.
+  Text that sits on a signal fill uses --on-signal.
 
   plain  = plaintext (blue)     cipher = ciphertext (orange)     key = key (green)
   compare / swap / done / bar   = the states of a bar in the sorting views
+  violet / cyan                 = two spare hues for pictures that need more categories
 */
 :root {
   color-scheme: dark;
-  --page: #0d0f12;
-  --surface: #15181d;
-  --sunken: #1c2026;
-  --raised: #20252c;
-  --ink: #eef0f3;
-  --ink-2: #b6bcc6;
-  --muted: #828a96;
-  --line: #262b33;
-  --line-strong: #39404b;
-  --accent: #2f6fe4;
-  --accent-ink: #7eb0ff;
+  --page: #0b0b10;
+  --surface: #121218;
+  --sunken: #08080c;
+  --raised: #1a1a23;
+  --ink: #f4f4f8;
+  --ink-2: #b9b9c8;
+  --muted: #85859b;
+  --line: #23232e;
+  --line-strong: #3a3a4a;
+  --accent: #6c5ce7;
+  --accent-ink: #a8a2ff;
   --on-accent: #ffffff;
-  --header: #111317;
-  --on-header: #eef0f3;
-  --plain: #4c9dff;
-  --cipher: #f08a4b;
-  --key: #36c28a;
-  --danger: #f06a6a;
-  --compare: #f2bd4c;
-  --swap: #f0645a;
-  --done: #36c28a;
-  --bar: #4a5361;
+  --on-signal: #0b0b10;
+  --header: #0b0b10;
+  --on-header: #f4f4f8;
+  --plain: #4da3ff;
+  --cipher: #ff8a4c;
+  --key: #3dd68c;
+  --danger: #ff5d73;
+  --compare: #ffc53d;
+  --swap: #ff5d73;
+  --done: #3dd68c;
+  --bar: #3d3d4d;
+  --violet: #c77dff;
+  --cyan: #3ccbda;
+  --grid: rgb(244 244 248 / 0.04);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --page: #f4f6f9;
+  --page: #f6f6f9;
   --surface: #ffffff;
-  --sunken: #f1f4f8;
+  --sunken: #f1f1f6;
   --raised: #ffffff;
-  --ink: #16191f;
-  --ink-2: #444c59;
-  --muted: #6b7380;
-  --line: #e2e6ec;
-  --line-strong: #c8cfd9;
-  --accent: #0056d2;
-  --accent-ink: #0050c4;
+  --ink: #0e0e14;
+  --ink-2: #3d3d4b;
+  --muted: #6b6b7c;
+  --line: #e3e3eb;
+  --line-strong: #c6c6d3;
+  --accent: #5b4bea;
+  --accent-ink: #4a3ad6;
   --on-accent: #ffffff;
-  --header: #ffffff;
-  --on-header: #16191f;
-  --plain: #1f6fd6;
-  --cipher: #d9581f;
-  --key: #158a5c;
-  --danger: #c93636;
-  --compare: #d99a0b;
-  --swap: #dc4a3f;
-  --done: #1e9e6a;
-  --bar: #b6bfcc;
+  --on-signal: #0b0b10;
+  --header: #f6f6f9;
+  --on-header: #0e0e14;
+  --plain: #3b8cff;
+  --cipher: #ff8336;
+  --key: #25c07a;
+  --danger: #f4516a;
+  --compare: #f7b500;
+  --swap: #f4516a;
+  --done: #25c07a;
+  --bar: #cdcdd8;
+  --violet: #b667f1;
+  --cyan: #1fb6c9;
+  --grid: rgb(14 14 20 / 0.05);
+}
+
+/*
+  Each area of the site has its own colour. The shell sets data-area,
+  and --area is then used for the small square beside the area's name.
+*/
+:root {
+  --area-crypto: var(--plain);
+  --area-security: var(--swap);
+  --area-structures: var(--key);
+  --area-algorithms: var(--cipher);
+  --area: var(--accent);
+}
+[data-area='crypto'] {
+  --area: var(--area-crypto);
+}
+[data-area='security'] {
+  --area: var(--area-security);
+}
+[data-area='structures'] {
+  --area: var(--area-structures);
+}
+[data-area='algorithms'] {
+  --area: var(--area-algorithms);
 }
 
 /* Makes the variables above available as Tailwind classes: bg-surface, text-ink-2, border-line ... */
@@ -79,7 +116,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
-  --color-accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  --color-on-signal: var(--on-signal);
+  --color-accent-soft: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --color-plain: var(--plain);
   --color-cipher: var(--cipher);
   --color-key: var(--key);
@@ -88,11 +126,34 @@
   --color-swap: var(--swap);
   --color-done: var(--done);
   --color-bar: var(--bar);
-  --color-plain-soft: color-mix(in srgb, var(--plain) 18%, var(--surface));
-  --color-cipher-soft: color-mix(in srgb, var(--cipher) 18%, var(--surface));
-  --color-key-soft: color-mix(in srgb, var(--key) 18%, var(--surface));
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-area: var(--area);
+  --color-plain-soft: color-mix(in srgb, var(--plain) 20%, var(--surface));
+  --color-cipher-soft: color-mix(in srgb, var(--cipher) 20%, var(--surface));
+  --color-key-soft: color-mix(in srgb, var(--key) 20%, var(--surface));
+  --color-danger-soft: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  --color-violet-soft: color-mix(in srgb, var(--violet) 20%, var(--surface));
+  --color-cyan-soft: color-mix(in srgb, var(--cyan) 20%, var(--surface));
+
+  /*
+    Atkinson Hyperlegible was drawn so that look-alike characters (0 O, 1 l I)
+    cannot be confused, which matters on a site full of keys and ciphertext.
+  */
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* The site is built from squares, so corners are only slightly eased. */
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+}
+
+html {
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -100,14 +161,22 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: 'cv11', 'ss01';
+  font-size: 1rem;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* No ligatures in code: learners should see ">=" and "--" as typed, not as single symbols. */
 .font-mono,
 code,
-pre {
+pre,
+kbd {
   font-variant-ligatures: none;
 }
 
@@ -123,6 +192,11 @@ button:disabled {
   outline-offset: 2px;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 input,
 textarea,
 select {
@@ -134,46 +208,55 @@ select:hover {
   border-color: var(--muted);
 }
 
-/* Thin scrollbars for the wide letter strips and the code panel. */
+/* Thin scrollbars for the wide letter strips, the code panel and the topic list. */
 .scroll-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
 
-/* Syntax colours for the code panel. */
+/*
+  The board the pictures are drawn on: a faint squared grid, like the paper
+  an algorithm is traced on by hand.
+*/
+.stage-grid {
+  background-color: var(--sunken);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Syntax colours for the code panel: the same hues as the pictures. */
 .tok-keyword {
-  color: #c792ea;
+  color: var(--violet);
 }
 .tok-type {
-  color: #82aaff;
+  color: var(--plain);
 }
 .tok-number {
-  color: #f78c6c;
+  color: var(--cipher);
 }
 .tok-string {
-  color: #c3e88d;
+  color: var(--key);
 }
 .tok-comment {
   color: var(--muted);
   font-style: italic;
 }
 .tok-fn {
-  color: #ffcb6b;
+  color: var(--accent-ink);
 }
 :root[data-theme='light'] .tok-keyword {
-  color: #8839ef;
+  color: #8a35c9;
 }
 :root[data-theme='light'] .tok-type {
-  color: #1e66f5;
+  color: #1c62d1;
 }
 :root[data-theme='light'] .tok-number {
-  color: #d05d1a;
+  color: #c2500a;
 }
 :root[data-theme='light'] .tok-string {
-  color: #3b8a1a;
-}
-:root[data-theme='light'] .tok-fn {
-  color: #a35c00;
+  color: #0f7d4d;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,7 @@ const boxClass: Record<CellState, string> = {
   idle: 'border-line-strong bg-raised text-ink',
   active: 'border-compare bg-compare/20 text-ink',
   new: 'border-done bg-done/20 text-ink',
-  found: 'border-done bg-done text-[#101216]',
+  found: 'border-done bg-done text-on-signal',
   removed: 'border-swap border-dashed bg-swap/15 text-ink-2',
 };
 
@@ -32,7 +32,7 @@ export function ValueBox({ value, state = 'idle', className }: { value?: number;
 /** The name of a pointer (top, front, head, cur ...) shown next to what it points at. */
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded bg-accent-soft px-1.5 font-mono text-[11px] leading-5 font-semibold whitespace-nowrap text-accent-ink">
+    <span className="rounded-sm bg-accent px-1.5 font-mono text-xs leading-5 font-semibold whitespace-nowrap text-on-accent">
       {children}
     </span>
   );
@@ -41,9 +41,9 @@ export function Tag({ children }: { children: ReactNode }) {
 /** The frame every view sits in. */
 export function Stage({ children, caption }: { children: ReactNode; caption?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-sunken px-4 py-5">
+    <div className="stage-grid min-w-0 rounded-xl border border-line px-4 py-6">
       {children}
-      {caption && <p className="m-0 mt-3 text-center text-xs text-muted">{caption}</p>}
+      {caption && <p className="m-0 mt-4 text-center text-sm text-muted">{caption}</p>}
     </div>
   );
 }
@@ -70,19 +70,19 @@ export interface TreeNode {
 }
 
 const WIDTH = 640;
-const LEVEL_HEIGHT = 62;
-const RADIUS = 17;
+const LEVEL_HEIGHT = 72;
+const RADIUS = 20;
 
 /** Draws nodes and the edges to their parents. `columns` is how many columns the tree is wide. */
 export function TreeSvg({ nodes, columns, label }: { nodes: TreeNode[]; columns: number; label: string }) {
   const levels = Math.max(0, ...nodes.map((node) => node.level));
-  const height = RADIUS * 2 + 26 + levels * LEVEL_HEIGHT;
+  const height = RADIUS * 2 + 30 + levels * LEVEL_HEIGHT;
   const x = (node: TreeNode) => ((node.column + 0.5) * WIDTH) / columns;
   const y = (node: TreeNode) => RADIUS + 6 + node.level * LEVEL_HEIGHT;
   const byKey = new Map(nodes.map((node) => [node.key, node]));
 
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${height}`} className="mx-auto block w-full max-w-2xl" role="img" aria-label={label}>
+    <svg viewBox={`0 0 ${WIDTH} ${height}`} className="mx-auto block w-full max-w-3xl" role="img" aria-label={label}>
       {nodes.map((node) => {
         const parent = node.parent === undefined ? undefined : byKey.get(node.parent);
         if (!parent) return null;
@@ -116,14 +116,14 @@ export function TreeSvg({ nodes, columns, label }: { nodes: TreeNode[]; columns:
             textAnchor="middle"
             dominantBaseline="central"
             fontFamily="var(--font-mono)"
-            fontSize={13}
+            fontSize={16}
             fontWeight={700}
-            fill={node.state === 'idle' ? 'var(--ink)' : '#101216'}
+            fill={node.state === 'idle' ? 'var(--ink)' : 'var(--on-signal)'}
           >
             {node.value}
           </text>
           {node.sub && (
-            <text x={x(node)} y={y(node) + RADIUS + 11} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={10} fill="var(--muted)">
+            <text x={x(node)} y={y(node) + RADIUS + 14} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={13} fill="var(--muted)">
               {node.sub}
             </text>
           )}

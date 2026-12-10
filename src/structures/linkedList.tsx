@@ -2,7 +2,7 @@
 // The list itself only remembers the first node, `head`.
 
 import { motion } from 'motion/react';
-import { ArrowRightIcon } from '../components/Icons';
+import { cx } from '../components/ui';
 import { Stage, Tag, ValueBox } from './parts';
 import { defineStructure, type Cell, type CellState, type Step } from './types';
 
@@ -13,33 +13,126 @@ interface ListState {
   cur?: number;
 }
 
+// The sizes of a node, in pixels. They are fixed so that the link which skips
+// a removed node can be drawn to measure.
+/** The half of a node that holds the value (h-12 w-12). */
+const BOX = 48;
+/** The half that holds the link to the next node (w-8). */
+const NEXT = 32;
+/** The space between two nodes, crossed by the arrow. */
+const GAP = 36;
+/** From the left edge of one node to the left edge of the next. */
+const UNIT = BOX + NEXT + GAP;
+/** The row for the "head" tag over a node, and the space under that row (h-6 and gap-1.5). */
+const TAG_ROW = 24 + 6;
+
+/**
+ * A link: a dot where it leaves the node, and an arrow to what it points at.
+ * `cut` draws a link that is no longer followed. `loose` is for an arrow that
+ * does not start inside a node.
+ */
+function LinkArrow({ cut, loose }: { cut?: boolean; loose?: boolean }) {
+  // Inside a node the arrow starts on the middle of the "next" half, so it reaches back over that half.
+  const reach = loose ? 0 : NEXT / 2 + 4;
+  const width = reach + GAP;
+  const tip = width - 2;
+  const colour = cut ? 'var(--swap)' : 'var(--ink-2)';
+  return (
+    <svg
+      width={width}
+      height="16"
+      viewBox={`0 0 ${width} 16`}
+      className="relative shrink-0"
+      style={{ marginLeft: -reach }}
+      fill="none"
+      stroke={colour}
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="4" cy="8" r="3.5" fill={colour} stroke="none" />
+      <path d={`M4 8H${tip}`} strokeDasharray={cut ? '3 5' : undefined} />
+      <path d={`M${tip - 6} 3l6 5l-6 5`} />
+    </svg>
+  );
+}
+
+/** The new link of the node before a removed one: up from its dot, over the removed node, and down onto what follows. */
+function SkipLink() {
+  const from = BOX + NEXT / 2;
+  const to = 2 * UNIT + BOX / 2;
+  const dot = TAG_ROW + BOX / 2;
+  const landing = TAG_ROW - 3;
+  return (
+    <svg
+      width={to + 8}
+      height={dot + 4}
+      viewBox={`0 0 ${to + 8} ${dot + 4}`}
+      className="pointer-events-none absolute top-0 left-0"
+      fill="none"
+      stroke="var(--ink)"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={`M${from} ${dot}V16q0 -8 8 -8H${to - 8}q8 0 8 8V${landing}`} />
+      <path d={`M${to - 5} ${landing - 6}l5 6l5 -6`} />
+    </svg>
+  );
+}
+
 function ListView({ state }: { state: ListState }) {
   const head = state.nodes.find((node) => node.state !== 'removed');
   return (
-    <Stage caption="Each node links to the next one. The last node links to null, which marks the end.">
+    <Stage caption="Each node holds a value and a link to the next node, drawn as a dot and an arrow. The last node links to null, which marks the end.">
       <div className="scroll-thin overflow-x-auto pb-1">
-        <div className="mx-auto flex w-max items-center gap-1.5">
-          {state.nodes.map((node) => (
-            // layout + a stable key make the nodes slide along when one is added or removed.
-            <motion.div key={node.id} layout transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="flex items-center gap-1.5">
-              <div className="flex flex-col items-center gap-1">
-                <span className="flex h-5 items-center">{node.id === head?.id && <Tag>head</Tag>}</span>
-                <span className="flex">
-                  <ValueBox value={node.value} state={node.state} className="rounded-r-none" />
-                  {/* The second half of the box stands for the "next" link. */}
-                  <span className="flex h-11 w-6 items-center justify-center rounded-r-lg border border-l-0 border-line-strong bg-surface text-muted">
-                    •
+        <div className="mx-auto flex w-max items-center px-1">
+          {state.nodes.length === 0 && (
+            <span className="flex items-center gap-2">
+              <Tag>head</Tag>
+              <LinkArrow loose />
+            </span>
+          )}
+          {state.nodes.map((node, index) => {
+            const removed = node.state === 'removed';
+            // When the next node has just been unlinked, this node's link now goes over it.
+            const skips = !removed && state.nodes[index + 1]?.state === 'removed';
+            return (
+              // layout + a stable key make the nodes slide along when one is added or removed.
+              <motion.div
+                key={node.id}
+                layout
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="relative flex items-center"
+              >
+                <div className="flex flex-col gap-1.5">
+                  {/* The pointer names sit over and under the value half of the node. */}
+                  <span className="flex h-6 w-12 items-center justify-center">{node.id === head?.id && <Tag>head</Tag>}</span>
+                  <span className="flex">
+                    {/* The ! makes these sizes win over the ones ValueBox sets itself. */}
+                    <ValueBox value={node.value} state={node.state} className="h-12! w-12 rounded-r-none text-xl!" />
+                    {/* The second half of the box holds the "next" link. Its dot is drawn by the arrow. */}
+                    <span
+                      className={cx(
+                        'h-12 w-8 rounded-r-lg border border-l-0 bg-surface',
+                        removed ? 'border-dashed border-swap' : 'border-line-strong',
+                      )}
+                    />
                   </span>
-                </span>
-                <span className="flex h-5 items-center">{node.id === state.cur && <Tag>cur</Tag>}</span>
-              </div>
-              <span className="text-muted">
-                <ArrowRightIcon />
-              </span>
-            </motion.div>
-          ))}
-          <motion.span layout className="font-mono text-sm text-muted">
-            {state.nodes.length === 0 ? 'head → null' : 'null'}
+                  <span className="flex h-6 w-12 items-center justify-center">{node.id === state.cur && <Tag>cur</Tag>}</span>
+                </div>
+                <LinkArrow cut={removed || skips} />
+                {skips && <SkipLink />}
+              </motion.div>
+            );
+          })}
+          <motion.span
+            layout
+            className="flex h-12 items-center rounded-lg border border-dashed border-line-strong px-3 font-mono text-base text-muted"
+          >
+            null
           </motion.span>
         </div>
       </div>

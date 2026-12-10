@@ -3,21 +3,16 @@
 // and the ones under it are waiting for it to finish.
 
 import { AnimatePresence, motion } from 'motion/react';
-import { cx } from '../components/ui';
+import { Panel, cx } from '../components/ui';
 
 export function CallStack({ frames }: { frames: string[] }) {
   return (
-    <div className="rounded-xl border border-line bg-sunken px-4 py-3">
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <h3 className="m-0 text-[11px] font-semibold tracking-wider text-muted uppercase">Call stack</h3>
-        <span className="font-mono text-xs text-muted tabular-nums">depth {frames.length}</span>
-      </div>
-
+    <Panel title="Call stack" hint={`depth ${frames.length}`}>
       {frames.length === 0 ? (
         <p className="m-0 py-1 text-sm text-muted">Empty: no call is running.</p>
       ) : (
         // Newest call first, so the top of the stack is at the top of the picture.
-        <ol className="m-0 flex list-none flex-col gap-1 p-0">
+        <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
           <AnimatePresence initial={false}>
             {[...frames].reverse().map((frame, fromTop) => {
               const depth = frames.length - 1 - fromTop;
@@ -32,18 +27,20 @@ export function CallStack({ frames }: { frames: string[] }) {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.18 }}
                   className={cx(
-                    'flex items-center justify-between gap-3 rounded-lg border px-3 py-1.5 font-mono text-sm',
-                    running ? 'border-accent-ink bg-accent-soft font-semibold text-ink' : 'border-line bg-surface text-ink-2',
+                    'flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 font-mono text-base',
+                    running ? 'border-accent bg-accent-soft font-semibold text-ink' : 'border-line bg-surface text-ink-2',
                   )}
                 >
-                  <span>{frame}</span>
-                  <span className="font-sans text-[11px] font-medium text-muted">{running ? 'running' : 'waiting'}</span>
+                  {/* How deep this call is: 1 is the first call, made by the page. */}
+                  <span className="w-5 shrink-0 text-right text-sm font-normal text-muted tabular-nums">{depth + 1}</span>
+                  <span className="min-w-0 flex-1 wrap-anywhere">{frame}</span>
+                  <span className="shrink-0 font-sans text-sm font-medium text-muted">{running ? 'running' : 'waiting'}</span>
                 </motion.li>
               );
             })}
           </AnimatePresence>
         </ol>
       )}
-    </div>
+    </Panel>
   );
 }

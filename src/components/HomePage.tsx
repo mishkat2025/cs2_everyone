@@ -1,0 +1,189 @@
+// The front page and the overview of one area: every topic on the site, laid
+// out as a table of contents.
+
+import { useEffect, useMemo, useState } from 'react';
+import { findAlgorithm } from '../dsa';
+import { ArrayBars } from '../dsa/ArrayBars';
+import { areas, sectionsFor, topics, type Area } from '../topics';
+import { GroupGlyph } from './GroupGlyph';
+import { PauseIcon, PlayIcon } from './Icons';
+import { StepNote } from './ui';
+
+export function HomePage({ area }: { area?: Area }) {
+  return (
+    <div className="space-y-14 pb-6">
+      {area ? <AreaIntro area={area} /> : <Hero />}
+      {(area ? [area] : areas).map((shown) => (
+        <Catalogue key={shown.id} area={shown} withHeading={!area} />
+      ))}
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="grid items-center gap-x-12 gap-y-8 pt-2 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div>
+        <h1 className="m-0 text-5xl leading-[1.02] font-extrabold tracking-tight text-ink sm:text-6xl 2xl:text-7xl">
+          Computer science, one step at a time
+        </h1>
+        <p className="mt-6 mb-0 max-w-[58ch] text-xl leading-relaxed text-ink-2">
+          {topics.length} simulations you can play, pause and rewind. Give a cipher your own message, a sort your own
+          numbers or an attack its own target, and watch every step happen with the code beside it.
+        </p>
+        <ul className="m-0 mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
+          {areas.map((area) => (
+            <li key={area.id} data-area={area.id}>
+              <a href={`#${area.id}`} className="group flex items-center gap-2.5 text-lg font-semibold text-ink no-underline">
+                <span aria-hidden="true" className="h-4 w-4 rounded-sm bg-area" />
+                <span className="underline decoration-line-strong decoration-2 underline-offset-4 group-hover:decoration-area">
+                  {area.name}
+                </span>
+                <span className="font-mono text-sm font-normal text-muted">
+                  {topics.filter((topic) => topic.area === area.id).length}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <LiveBoard />
+    </section>
+  );
+}
+
+const BOARD_VALUES = [34, 12, 78, 5, 56, 91, 23, 67, 45, 8, 71, 29];
+
+/** Quick sort playing on a loop: the front page opens with the thing the site does. */
+function LiveBoard() {
+  const quickSort = findAlgorithm('quick-sort')!;
+  const [round, setRound] = useState(0);
+  // A different starting order each time round, so the loop does not look canned.
+  const values = useMemo(() => BOARD_VALUES.map((_, i) => BOARD_VALUES[(i * 5 + round * 7) % BOARD_VALUES.length]), [round]);
+  const steps = useMemo(() => quickSort.run(values), [quickSort, values]);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    if (!playing) return;
+    const atEnd = step >= steps.length;
+    // Hold the finished array for a moment, then shuffle and go again.
+    const timer = setTimeout(
+      () => {
+        if (atEnd) {
+          setRound((old) => old + 1);
+          setStep(0);
+        } else setStep(step + 1);
+      },
+      atEnd ? 2600 : 520,
+    );
+    return () => clearTimeout(timer);
+  }, [playing, step, steps.length]);
+
+  const current = steps[Math.min(step, steps.length) - 1];
+  const shown = current ?? {
+    array: values,
+    ids: values.map((_, i) => i),
+    compare: [],
+    moved: [],
+    sorted: [],
+    stack: [],
+    pointers: {},
+    note: '',
+    line: -1,
+    comparisons: 0,
+    moves: 0,
+  };
+
+  return (
+    <figure className="m-0 min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <figcaption className="mb-3 flex items-center justify-between gap-3">
+        <span className="text-base font-semibold text-ink">
+          Quick sort, live
+          <span className="ml-3 font-mono text-sm font-normal text-muted tabular-nums">
+            {shown.comparisons} comparisons, {shown.moves} swaps
+          </span>
+        </span>
+        <button
+          type="button"
+          onClick={() => setPlaying(!playing)}
+          aria-label={playing ? 'Pause the animation' : 'Play the animation'}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-raised text-ink hover:border-muted"
+        >
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </button>
+      </figcaption>
+      <ArrayBars step={shown} max={Math.max(...BOARD_VALUES)} />
+      <div className="mt-3">
+        <StepNote>{current ? current.note : 'Twelve numbers, about to be sorted.'}</StepNote>
+      </div>
+      <p className="m-0 mt-3 text-sm text-muted">
+        Every page works like this one.{' '}
+        <a href="#quick-sort" className="font-semibold text-accent-ink">
+          Open quick sort
+        </a>{' '}
+        to step through it with your own numbers.
+      </p>
+    </figure>
+  );
+}
+
+function AreaIntro({ area }: { area: Area }) {
+  const count = topics.filter((topic) => topic.area === area.id).length;
+  return (
+    <header>
+      <p className="m-0 flex items-center gap-2 text-sm font-medium text-muted">
+        <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-area" />
+        {count} topics
+      </p>
+      <h1 className="mt-3 mb-0 text-5xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-6xl">{area.name}</h1>
+      <p className="mt-4 mb-0 max-w-[62ch] text-xl leading-relaxed text-ink-2">{area.blurb}</p>
+    </header>
+  );
+}
+
+/** One area's topics, group by group. */
+function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) {
+  const sections = sectionsFor(area.id);
+  return (
+    <section data-area={area.id} aria-label={area.name}>
+      {withHeading && (
+        <div className="mb-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 border-b-[3px] border-area pb-4">
+          <h2 className="m-0 text-4xl font-extrabold tracking-tight text-ink">
+            <a href={`#${area.id}`} className="text-ink no-underline hover:underline">
+              {area.name}
+            </a>
+          </h2>
+          <p className="m-0 max-w-[62ch] text-base leading-relaxed text-ink-2">{area.blurb}</p>
+        </div>
+      )}
+
+      {sections.map((section) => (
+        <div
+          key={section.title}
+          className="grid gap-x-8 gap-y-3 border-b border-line py-6 last:border-b-0 lg:grid-cols-[15rem_minmax(0,1fr)]"
+        >
+          <div className="flex items-start gap-3 lg:flex-col">
+            <GroupGlyph group={section.title} />
+            <h3 className="m-0 text-lg leading-snug font-bold text-ink">{section.title}</h3>
+          </div>
+          <ul className="m-0 grid list-none gap-x-6 gap-y-1 p-0 sm:grid-cols-2 2xl:grid-cols-3">
+            {section.items.map((topic) => (
+              <li key={topic.id}>
+                <a
+                  href={`#${topic.id}`}
+                  className="group block h-full rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors hover:border-area hover:bg-surface"
+                >
+                  <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}

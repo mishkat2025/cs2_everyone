@@ -41,13 +41,21 @@ function BstView({ state }: { state: BstState }) {
   return (
     <Stage caption="Smaller values are in the left subtree, larger values in the right. Read left to right, the values are in sorted order.">
       {nodes.length === 0 ? (
-        <p className="m-0 py-6 text-center font-mono text-sm text-muted">root → null (the tree is empty)</p>
+        <p className="m-0 py-8 text-center text-base text-muted">The tree is empty: root is null.</p>
       ) : (
-        <TreeSvg
-          nodes={nodes.map((node) => ({ ...node, column: node.column + shift }))}
-          columns={columns}
-          label="The binary search tree"
-        />
+        <div className="scroll-thin overflow-x-auto">
+          {/*
+            TreeSvg keeps itself narrow. The last class lifts that limit, so the tree fills this box and its
+            nodes grow with the board. On a narrow screen the box keeps a least width and scrolls.
+          */}
+          <div className="mx-auto max-w-4xl min-w-120 [&>svg]:max-w-none">
+            <TreeSvg
+              nodes={nodes.map((node) => ({ ...node, column: node.column + shift }))}
+              columns={columns}
+              label="The binary search tree"
+            />
+          </div>
+        </div>
       )}
     </Stage>
   );

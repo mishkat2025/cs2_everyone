@@ -41,7 +41,7 @@ export function PlayerControls({ player }: { player: Player }) {
         className="h-9 min-w-32 flex-1 accent-(--accent)"
       />
 
-      <span className="w-24 text-sm text-ink-2 tabular-nums">
+      <span className="min-w-28 font-mono text-sm whitespace-nowrap text-ink-2 tabular-nums">
         Step {step} of {total}
       </span>
 
@@ -50,7 +50,7 @@ export function PlayerControls({ player }: { player: Player }) {
         <select
           value={player.speed}
           onChange={(event) => player.setSpeed(Number(event.target.value))}
-          className="h-9 rounded-lg border border-line-strong bg-sunken px-2 text-sm text-ink"
+          className="h-9 rounded-lg border border-line-strong bg-sunken px-2 font-mono text-sm text-ink"
         >
           {SPEEDS.map((speed) => (
             <option key={speed} value={speed}>

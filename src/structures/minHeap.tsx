@@ -2,6 +2,7 @@
 // parent is smaller than or equal to its children. The smallest value is
 // always at the root, a[0].
 
+import { Panel } from '../components/ui';
 import { Stage, Tag, TreeSvg, ValueBox, type TreeNode } from './parts';
 import { defineStructure, type Cell, type CellState, type Step } from './types';
 
@@ -31,22 +32,34 @@ function HeapView({ state }: { state: HeapState }) {
   return (
     <Stage caption="The tree and the array are the same data: the children of index i are at 2i + 1 and 2i + 2.">
       {items.length === 0 ? (
-        <p className="m-0 py-6 text-center font-mono text-sm text-muted">The heap is empty.</p>
+        <p className="m-0 py-8 text-center text-base text-muted">The heap is empty.</p>
       ) : (
-        <>
-          <TreeSvg nodes={nodes} columns={columns} label="The heap drawn as a tree" />
-          <div className="scroll-thin mt-4 overflow-x-auto">
-            <div className="mx-auto flex w-max gap-1">
-              {items.map((cell, i) => (
-                <div key={i} className="flex flex-col items-center gap-1">
-                  <ValueBox value={cell.value} state={cell.state} className="h-9 min-w-9 text-sm" />
-                  <span className="font-mono text-[10px] text-muted tabular-nums">{i}</span>
-                  <span className="flex h-5 items-center">{i === 0 && <Tag>min</Tag>}</span>
-                </div>
-              ))}
+        <div className="flex flex-col gap-5">
+          <div className="scroll-thin overflow-x-auto">
+            {/*
+              TreeSvg keeps itself narrow. The last class lifts that limit, so the tree fills this box and its
+              nodes grow with the board. On a narrow screen the box keeps a least width and scrolls.
+            */}
+            <div className="mx-auto max-w-4xl min-w-120 [&>svg]:max-w-none">
+              <TreeSvg nodes={nodes} columns={columns} label="The heap drawn as a tree" />
             </div>
           </div>
-        </>
+          <Panel title="The same values in the array" hint="index under each value">
+            <div className="scroll-thin overflow-x-auto pb-1">
+              {/* The boxes share the width, up to a largest size. When there are too many to fit, the strip scrolls. */}
+              <div className="flex gap-1">
+                {items.map((cell, i) => (
+                  <div key={i} className="flex max-w-20 min-w-12 flex-1 flex-col items-center gap-1">
+                    {/* The ! makes these sizes win over the ones ValueBox sets itself. */}
+                    <ValueBox value={cell.value} state={cell.state} className="h-12! w-full text-lg!" />
+                    <span className="font-mono text-sm text-muted tabular-nums">{i}</span>
+                    <span className="flex h-5 items-center">{i === 0 && <Tag>min</Tag>}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Panel>
+        </div>
       )}
     </Stage>
   );

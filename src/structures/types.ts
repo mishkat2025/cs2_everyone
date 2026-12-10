@@ -11,12 +11,25 @@ import type { Sources } from '../dsa/code';
 export interface Op {
   name: string;
   value?: number;
+  /** The second number of an operation that takes two, for example "union 3 7". */
+  value2?: number;
+  /** The word of an operation that takes one, for example "insert cat". */
+  text?: string;
 }
 
 /** An operation the structure supports. */
 export interface OpDef {
   name: string;
   takesValue: boolean;
+  /**
+   * What the value is, when the operation takes one. 'number' (the default) is
+   * one whole number, 'pair' is two numbers ("union 3 7") and 'word' is a
+   * short lowercase word ("insert cat").
+   */
+  kind?: 'number' | 'pair' | 'word';
+  /** The smallest and largest number allowed. Defaults: 1 and 99. */
+  min?: number;
+  max?: number;
 }
 
 /** How a value is drawn: what the current step is doing to it. */
@@ -47,6 +60,8 @@ interface StructureInfo {
   /** Also the address: #stack, #queue ... */
   id: string;
   name: string;
+  /** Also called, for example "FIFO queue". */
+  aka?: string;
   summary: string;
   /** Short facts for the top of the page, for example the cost of each operation. */
   stats: { label: string; value: string }[];
@@ -83,6 +98,7 @@ export function defineStructure<S>(def: StructureDef<S>): Structure {
 
 export const MAX_OPS = 24;
 export const MAX_VALUE = 99;
+export const MAX_WORD = 10;
 
 /** Reads "push 5, push 3, pop" into operations, or explains what is wrong with it. */
 export function parseOps(text: string, operations: OpDef[]): { ops?: Op[]; error?: string } {
@@ -96,23 +112,42 @@ export function parseOps(text: string, operations: OpDef[]): { ops?: Op[]; error
   const names = operations.map((operation) => operation.name).join(', ');
   const ops: Op[] = [];
   for (const part of parts) {
-    // "push 5", "push(5)" and "pop" are all accepted.
-    const match = part.match(/^([a-z]+)\s*\(?\s*(-?\d+)?\s*\)?$/i);
+    // "push 5", "push(5)", "union 3 7", "insert cat" and "pop" are all accepted.
+    const match = part.match(/^([a-z]+)\s*\(?\s*([a-z]+|-?\d+)?\s*(-?\d+)?\s*\)?$/i);
     const def = match && operations.find((operation) => operation.name.toLowerCase() === match[1].toLowerCase());
     if (!match || !def) return { error: `"${part}" is not an operation. Use: ${names}.` };
+    const [, , first, second] = match;
+    const kind = def.kind ?? 'number';
+
     if (!def.takesValue) {
-      if (match[2] !== undefined) return { error: `"${def.name}" does not take a value.` };
+      if (first !== undefined) return { error: `"${def.name}" does not take a value.` };
       ops.push({ name: def.name });
       continue;
     }
-    const value = Number(match[2]);
-    if (match[2] === undefined || value < 1 || value > MAX_VALUE) {
-      return { error: `"${def.name}" needs a whole number from 1 to ${MAX_VALUE}, for example "${def.name} 5".` };
+    if (kind === 'word') {
+      if (first === undefined || second !== undefined || !/^[a-z]+$/i.test(first) || first.length > MAX_WORD) {
+        return { error: `"${def.name}" needs a word of up to ${MAX_WORD} letters, for example "${def.name} cat".` };
+      }
+      ops.push({ name: def.name, text: first.toLowerCase() });
+      continue;
     }
-    ops.push({ name: def.name, value });
+    const min = def.min ?? 1;
+    const max = def.max ?? MAX_VALUE;
+    const inRange = (raw: string | undefined) => raw !== undefined && /^-?\d+$/.test(raw) && Number(raw) >= min && Number(raw) <= max;
+    if (kind === 'pair') {
+      if (!inRange(first) || !inRange(second)) {
+        return { error: `"${def.name}" needs two whole numbers from ${min} to ${max}, for example "${def.name} ${min} ${max}".` };
+      }
+      ops.push({ name: def.name, value: Number(first), value2: Number(second) });
+      continue;
+    }
+    if (!inRange(first) || second !== undefined) {
+      return { error: `"${def.name}" needs a whole number from ${min} to ${max}, for example "${def.name} ${Math.min(max, Math.max(min, 5))}".` };
+    }
+    ops.push({ name: def.name, value: Number(first) });
   }
   return { ops };
 }
 
-/** How an operation is written in the list: "push 5" or "pop". */
-export const opText = (op: Op) => (op.value === undefined ? op.name : `${op.name} ${op.value}`);
+/** How an operation is written in the list: "push 5", "union 3 7", "insert cat" or "pop". */
+export const opText = (op: Op) => [op.name, op.text, op.value, op.value2].filter((part) => part !== undefined).join(' ');

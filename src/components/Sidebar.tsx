@@ -1,70 +1,123 @@
-import { topics, type Topic } from '../topics';
-import { cx } from './ui';
+// The list of topics down the left edge. Each entry is a plain link to
+// "#topic-id": the App component listens for the address changing and shows
+// that topic. On small screens the list slides in over the page instead.
 
-/** The topics of one area, grouped under their headings in the order they are listed. */
-function sectionsFor(area: Topic['area']) {
-  const inArea = topics.filter((topic) => topic.area === area);
-  return [...new Set(inArea.map((topic) => topic.group))].map((group) => ({
-    title: group,
-    items: inArea.filter((topic) => topic.group === group),
-  }));
-}
+import { useEffect, useRef, useState } from 'react';
+import { areas, sectionsFor, topics, type Area, type Topic } from '../topics';
+import { CloseIcon } from './Icons';
+import { Logo } from './Logo';
+import { Button, cx, inputClass } from './ui';
 
-/**
- * The list of topics in the current area. Each entry is a plain link to
- * "#topic-id": the App component listens for the address changing and shows
- * that topic. On small screens the list becomes a dropdown.
- */
-export function Sidebar({ current }: { current: Topic }) {
-  const sections = sectionsFor(current.area);
+export function Sidebar({
+  topic,
+  area,
+  open,
+  onClose,
+}: {
+  /** The topic being shown, if any. */
+  topic?: Topic;
+  /** The area being shown. On the home page there is none, and every area is listed. */
+  area?: Area;
+  /** Small screens only: whether the list has been slid in. */
+  open: boolean;
+  onClose: () => void;
+}) {
+  const [filter, setFilter] = useState('');
+  const current = useRef<HTMLAnchorElement>(null);
+
+  // Keep the current topic in view when the list is long.
+  useEffect(() => {
+    current.current?.scrollIntoView({ block: 'nearest' });
+  }, [topic]);
+
+  const wanted = filter.trim().toLowerCase();
+  const matches = (item: Topic) =>
+    !wanted || `${item.name} ${item.group} ${item.keywords ?? ''}`.toLowerCase().includes(wanted);
+  const shownAreas = area ? [area] : areas;
+
   return (
-    <nav aria-label="Topics">
-      <label className="block lg:hidden">
-        <span className="mb-1.5 block text-xs font-semibold tracking-wider text-muted uppercase">Topic</span>
-        <select
-          value={current.id}
-          onChange={(event) => {
-            window.location.hash = event.target.value;
-          }}
-          className="h-10 w-full rounded-lg border border-line-strong bg-sunken px-3 text-sm text-ink"
-        >
-          {sections.map((section) => (
-            <optgroup key={section.title} label={section.title}>
-              {section.items.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
+    <>
+      {/* The dimmed page behind the list on small screens. Clicking it closes the list. */}
+      {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={onClose} aria-hidden="true" />}
 
-      <div className="scroll-thin sticky top-24 hidden max-h-[calc(100vh-7rem)] space-y-6 overflow-y-auto pr-1 pb-4 lg:block">
-        {sections.map((section) => (
-          <div key={section.title}>
-            <h2 className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-muted uppercase">{section.title}</h2>
-            <ul className="m-0 list-none space-y-0.5 border-l border-line p-0">
-              {section.items.map((item) => (
-                <li key={item.id}>
+      <aside
+        className={cx(
+          'fixed inset-y-0 left-0 z-40 flex w-[18.5rem] max-w-[88vw] flex-col border-r border-line bg-surface transition-transform duration-200',
+          'lg:sticky lg:top-0 lg:z-10 lg:h-screen lg:max-w-none lg:translate-x-0',
+          open ? 'translate-x-0' : '-translate-x-full',
+        )}
+      >
+        <div className="flex items-center justify-between gap-2 px-5 pt-5 pb-4">
+          <Logo />
+          <span className="lg:hidden">
+            <Button onClick={onClose} label="Close the list of topics">
+              <CloseIcon />
+            </Button>
+          </span>
+        </div>
+
+        <div className="px-5 pb-3">
+          <input
+            type="search"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+            placeholder={area ? `Filter ${area.name.toLowerCase()}` : 'Filter all topics'}
+            aria-label="Filter the topics"
+            className={cx(inputClass, 'w-full font-sans')}
+          />
+        </div>
+
+        <nav aria-label="Topics" className="scroll-thin min-h-0 flex-1 overflow-y-auto px-3 pb-8">
+          {shownAreas.map((shown) => {
+            const sections = sectionsFor(shown.id)
+              .map((section) => ({ ...section, items: section.items.filter(matches) }))
+              .filter((section) => section.items.length > 0);
+            if (sections.length === 0) return null;
+            return (
+              <div key={shown.id} data-area={shown.id}>
+                {!area && (
                   <a
-                    href={`#${item.id}`}
-                    aria-current={item.id === current.id ? 'page' : undefined}
-                    className={cx(
-                      '-ml-px block border-l-2 py-1.5 pr-2 pl-3 text-sm no-underline transition-colors',
-                      item.id === current.id
-                        ? 'border-accent-ink bg-accent-soft font-semibold text-ink'
-                        : 'border-transparent text-ink-2 hover:border-line-strong hover:text-ink',
-                    )}
+                    href={`#${shown.id}`}
+                    className="mt-4 flex items-center gap-2 px-2 py-1.5 text-base font-extrabold tracking-tight text-ink no-underline hover:underline"
                   >
-                    {item.name}
+                    <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-area" />
+                    {shown.name}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </nav>
+                )}
+                {sections.map((section) => (
+                  <div key={section.title} className="mt-4 first:mt-1">
+                    <h2 className="m-0 px-2 pb-1 text-sm font-semibold text-muted">{section.title}</h2>
+                    <ul className="m-0 list-none p-0">
+                      {section.items.map((item) => {
+                        const here = item.id === topic?.id;
+                        return (
+                          <li key={item.id}>
+                            <a
+                              ref={here ? current : undefined}
+                              href={`#${item.id}`}
+                              aria-current={here ? 'page' : undefined}
+                              className={cx(
+                                'block rounded-md px-2 py-1.5 text-[0.95rem] leading-snug no-underline transition-colors',
+                                // The current page is filled with the accent colour.
+                                here ? 'bg-accent font-semibold text-on-accent' : 'text-ink-2 hover:bg-raised hover:text-ink',
+                              )}
+                            >
+                              {item.name}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+          {wanted && !topics.some((item) => (!area || item.area === area.id) && matches(item)) && (
+            <p className="m-0 px-2 py-3 text-sm text-muted">No topic matches “{filter.trim()}”.</p>
+          )}
+        </nav>
+      </aside>
+    </>
   );
 }

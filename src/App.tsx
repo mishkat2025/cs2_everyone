@@ -1,55 +1,99 @@
-// The frame around every page: header, sidebar and footer. It reads the topic
-// from the address bar (for example #vigenere or #quick-sort) and shows it.
+// The frame around every page: the topic list on the left, the bar across the
+// top, and the page itself. It reads the address bar (for example #vigenere
+// or #quick-sort) to decide what to show.
 
 import { useEffect, useState } from 'react';
-import { MoonIcon, SunIcon } from './components/Icons';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { HomePage } from './components/HomePage';
+import { ArrowLeftIcon, ArrowRightIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './components/Icons';
+import { Logo } from './components/Logo';
+import { SearchPalette } from './components/SearchPalette';
 import { Sidebar } from './components/Sidebar';
 import { Button, cx } from './components/ui';
-import { areas, findTopic, firstTopic, topics, type AreaId } from './topics';
+import { areas, findArea, findTopic, neighbours, type Area, type Topic } from './topics';
 
-/** The topic named in the address bar, or the first one when there is none. */
-const topicFromAddress = () => findTopic(window.location.hash.slice(1)) ?? topics[0];
+/** What the address bar asks for: the home page, one area's overview, or one topic. */
+type Route = { topic?: Topic; area?: Area };
+
+function routeFromAddress(): Route {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  const topic = findTopic(id);
+  if (topic) return { topic, area: findArea(topic.area) };
+  return { area: findArea(id) };
+}
 
 export default function App() {
-  const [topic, setTopic] = useState(topicFromAddress);
+  const [route, setRoute] = useState(routeFromAddress);
+  const [searching, setSearching] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { topic, area } = route;
 
-  // The sidebar links change the address. Listening for that change means the
-  // browser's back and forward buttons work too.
+  // Every link on the site only changes the address. Listening for that change
+  // means the browser's back and forward buttons work too.
   useEffect(() => {
     const onAddressChange = () => {
-      setTopic(topicFromAddress());
+      setRoute(routeFromAddress());
+      setMenuOpen(false);
+      setSearching(false);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onAddressChange);
     return () => window.removeEventListener('hashchange', onAddressChange);
   }, []);
 
+  // Ctrl+K (or Cmd+K on a Mac) opens the search from anywhere.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearching(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    document.title = topic ? `${topic.name} · CS² for Everyone` : 'CS² for Everyone: computer science concept simulations';
+  }, [topic]);
+
   return (
-    <div className="min-h-screen">
-      <Header currentArea={topic.area} />
+    // data-area gives the page its area colour (see --area in index.css).
+    <div data-area={area?.id} className="min-h-screen lg:grid lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+      <Sidebar topic={topic} area={area} open={menuOpen} onClose={() => setMenuOpen(false)} />
 
-      <div className="mx-auto grid max-w-[90rem] grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-8">
-        <Sidebar current={topic} />
+      <div className="flex min-h-screen min-w-0 flex-col">
+        <TopBar area={area} onSearch={() => setSearching(true)} onMenu={() => setMenuOpen(true)} />
 
-        {/* key={topic.id} gives every topic a fresh page, so no state leaks from one to the next. */}
-        <main key={topic.id} className="min-w-0 space-y-5">
-          {topic.render()}
+        {/* key gives every page a fresh start, so no state leaks from one topic to the next. */}
+        <main key={topic?.id ?? area?.id ?? 'home'} className="w-full max-w-[116rem] flex-1 space-y-6 px-4 py-8 sm:px-8 2xl:px-12">
+          <ErrorBoundary>
+            {topic ? (
+              <>
+                {topic.render()}
+                <NextAndPrevious topic={topic} />
+              </>
+            ) : (
+              <HomePage area={area} />
+            )}
+          </ErrorBoundary>
         </main>
+
+        <footer className="border-t border-line px-4 py-6 sm:px-8 2xl:px-12">
+          <p className="m-0 max-w-[80ch] text-sm leading-relaxed text-muted">
+            Everything here is for learning. The classical ciphers can all be broken, the modern algorithms are shown at
+            toy sizes so the steps fit on a page, and the attacks run against pretend systems inside this page. None of
+            it should protect real data.
+          </p>
+        </footer>
       </div>
 
-      <footer className="border-t border-line">
-        <p className="mx-auto max-w-[90rem] px-4 py-6 text-xs leading-relaxed text-muted sm:px-6">
-          CS² for Everyone: computer science concept simulations. The classical ciphers here can all be broken, and the
-          modern algorithms are shown with small numbers so the steps fit on a page. None of it should protect real
-          data.
-        </p>
-      </footer>
+      {searching && <SearchPalette onClose={() => setSearching(false)} />}
     </div>
   );
 }
 
-function Header({ currentArea }: { currentArea: AreaId }) {
-  // Dark is the default. index.html applies a saved choice before the page paints.
+function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void; onMenu: () => void }) {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme !== 'light');
 
   const toggleTheme = () => {
@@ -64,41 +108,82 @@ function Header({ currentArea }: { currentArea: AreaId }) {
   };
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-header/90 text-on-header backdrop-blur-md">
-      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-8 gap-y-2 px-4 sm:px-6">
-        <a href={`#${topics[0].id}`} className="flex items-center gap-3 py-3 text-on-header no-underline">
-          <img src="/favicon.svg" alt="" width="32" height="32" />
-          <span>
-            <span className="block text-[15px] leading-tight font-bold tracking-tight">CS² for Everyone</span>
-            <span className="block text-xs text-muted">Computer science, one step at a time</span>
-          </span>
-        </a>
+    <header className="sticky top-0 z-20 border-b border-line bg-header/90 backdrop-blur-md">
+      <div className="flex items-center gap-3 px-4 pt-3 sm:px-8 lg:hidden">
+        <Button onClick={onMenu} label="Open the list of topics">
+          <MenuIcon />
+        </Button>
+        <Logo />
+      </div>
 
-        {/* On a phone the area links drop to their own row under the logo. */}
-        <nav aria-label="Areas" className="order-last -mb-px flex w-full gap-6 sm:order-none sm:w-auto sm:self-stretch">
-          {areas.map((area) => (
+      <div className="flex items-stretch gap-4 px-4 sm:px-8 2xl:px-12">
+        <nav aria-label="Areas" className="scroll-thin -mb-px flex min-w-0 flex-1 gap-x-7 overflow-x-auto">
+          {areas.map((item) => (
             <a
-              key={area.id}
-              href={`#${firstTopic(area.id).id}`}
-              aria-current={area.id === currentArea ? 'true' : undefined}
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={item.id === area?.id ? 'true' : undefined}
               className={cx(
-                'flex items-center border-b-2 py-3 text-sm font-medium no-underline transition-colors',
-                area.id === currentArea
-                  ? 'border-accent-ink text-on-header'
-                  : 'border-transparent text-muted hover:text-on-header',
+                'flex shrink-0 items-center gap-2 border-b-[3px] py-4 text-base font-semibold whitespace-nowrap no-underline transition-colors',
+                item.id === area?.id ? 'border-area text-ink' : 'border-transparent text-muted hover:text-ink',
               )}
             >
-              {area.name}
+              <span aria-hidden="true" data-area={item.id} className="h-3 w-3 rounded-sm bg-area" />
+              {item.name}
             </a>
           ))}
         </nav>
 
-        <div className="ml-auto py-3">
-          <Button onClick={toggleTheme} label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onSearch}
+            className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 text-sm text-muted transition-colors hover:border-muted hover:text-ink"
+          >
+            <SearchIcon />
+            <span className="hidden sm:inline">Find a topic</span>
+            <kbd className="hidden rounded border border-line-strong px-1.5 font-mono text-xs text-muted md:inline">Ctrl K</kbd>
+          </button>
+          <Button onClick={toggleTheme} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}>
             {dark ? <SunIcon /> : <MoonIcon />}
           </Button>
         </div>
       </div>
     </header>
+  );
+}
+
+/** Links to the topics before and after this one, so a visitor can read an area from start to finish. */
+function NextAndPrevious({ topic }: { topic: Topic }) {
+  const { previous, next } = neighbours(topic);
+  return (
+    <nav aria-label="More topics" className="grid gap-3 pt-2 sm:grid-cols-2">
+      {previous ? (
+        <a
+          href={`#${previous.id}`}
+          className="flex items-center gap-3 rounded-2xl border border-line px-5 py-4 text-ink no-underline transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <ArrowLeftIcon />
+          <span>
+            <span className="block text-sm text-muted">Previous</span>
+            <span className="block text-base font-semibold">{previous.name}</span>
+          </span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a
+          href={`#${next.id}`}
+          className="flex items-center justify-end gap-3 rounded-2xl border border-line px-5 py-4 text-right text-ink no-underline transition-colors hover:border-line-strong hover:bg-surface"
+        >
+          <span>
+            <span className="block text-sm text-muted">Next</span>
+            <span className="block text-base font-semibold">{next.name}</span>
+          </span>
+          <ArrowRightIcon />
+        </a>
+      )}
+    </nav>
   );
 }

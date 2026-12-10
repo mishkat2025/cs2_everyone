@@ -1,5 +1,6 @@
 // A stack kept in a fixed-size array. `top` is the index of the newest value.
 
+import { Counter, CounterRow } from '../components/ui';
 import { Stage, Tag, ValueBox } from './parts';
 import { defineStructure, type Cell, type CellState, type Step } from './types';
 
@@ -17,15 +18,27 @@ const empty: StackState = { slots: Array(CAPACITY).fill(undefined), top: -1 };
 function StackView({ state }: { state: StackState }) {
   return (
     <Stage caption={`An array of ${CAPACITY} slots. Values go in and come out at the top only.`}>
-      {/* flex-col-reverse puts slot 0 at the bottom, the way a stack is usually drawn. */}
-      <div className="mx-auto flex w-max flex-col-reverse gap-1.5">
-        {state.slots.map((cell, index) => (
-          <div key={index} className="flex items-center gap-3">
-            <span className="w-4 text-right font-mono text-[11px] text-muted tabular-nums">{index}</span>
-            <ValueBox value={cell?.value} state={cell?.state} className="h-9 w-28" />
-            <span className="w-10">{index === state.top && <Tag>top</Tag>}</span>
+      {/* A container, so the counters go beside the stack when the board is wide enough (the @md classes). */}
+      <div className="@container">
+        <div className="mx-auto flex max-w-2xl flex-col gap-5 @md:flex-row @md:items-end @md:gap-8">
+          {/* flex-col-reverse puts slot 0 at the bottom, the way a stack is usually drawn. */}
+          <div className="flex min-w-0 flex-1 flex-col-reverse gap-1.5">
+            {state.slots.map((cell, index) => (
+              <div key={index} className="flex items-center gap-3">
+                <span className="w-5 shrink-0 text-right font-mono text-sm text-muted tabular-nums">{index}</span>
+                {/* The ! makes these sizes win over the ones ValueBox sets itself. */}
+                <ValueBox value={cell?.value} state={cell?.state} className="h-12! flex-1 text-xl!" />
+                <span className="flex w-10 shrink-0">{index === state.top && <Tag>top</Tag>}</span>
+              </div>
+            ))}
           </div>
-        ))}
+          <div className="@md:w-32 @md:shrink-0">
+            <CounterRow>
+              <Counter label="Top index" value={state.top < 0 ? '−1' : state.top} />
+              <Counter label="Values" value={`${state.top + 1} of ${CAPACITY}`} />
+            </CounterRow>
+          </div>
+        </div>
       </div>
     </Stage>
   );

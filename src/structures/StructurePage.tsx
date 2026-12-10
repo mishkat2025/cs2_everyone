@@ -3,14 +3,31 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../components/PlayerControls';
-import { Card, ErrorNote, PageHeader, PresetButton, cx } from '../components/ui';
+import { Card, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, SimLayout, StepNote, Swatch, cx } from '../components/ui';
 import { CodePanel } from '../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
-import { MAX_OPS, MAX_VALUE, opText, parseOps, type Structure } from './types';
+import { MAX_OPS, MAX_VALUE, opText, parseOps, type OpDef, type Structure } from './types';
 
-const randomValue = () => 1 + Math.floor(Math.random() * MAX_VALUE);
+const WORDS = ['cat', 'car', 'cart', 'dog', 'do', 'dot', 'ten', 'tea', 'to', 'in', 'inn'];
 
-export function StructurePage({ structure }: { structure: Structure }) {
+/** A value to go with an operation added by its button: "push 42", "union 3 7", "insert cat". */
+function randomArgument(operation: OpDef): string {
+  const min = operation.min ?? 1;
+  const max = operation.max ?? MAX_VALUE;
+  const number = () => min + Math.floor(Math.random() * (max - min + 1));
+  if (operation.kind === 'word') return WORDS[Math.floor(Math.random() * WORDS.length)];
+  if (operation.kind === 'pair') return `${number()} ${number()}`;
+  return String(number());
+}
+
+export function StructurePage({
+  structure,
+  group,
+}: {
+  structure: Structure;
+  /** The sidebar heading the structure sits under, shown in the trail above the title. */
+  group?: string;
+}) {
   const [text, setText] = useState(structure.defaultOps);
 
   const parsed = useMemo(() => parseOps(text, structure.operations), [text, structure]);
@@ -33,7 +50,13 @@ export function StructurePage({ structure }: { structure: Structure }) {
 
   return (
     <>
-      <PageHeader tags={['Data structures']} title={structure.name} summary={structure.summary} stats={structure.stats} />
+      <PageHeader
+        tags={group ? ['Data structures', group] : ['Data structures']}
+        title={structure.name}
+        aka={structure.aka}
+        summary={structure.summary}
+        stats={structure.stats}
+      />
 
       <Card title="Operations">
         <label className="block">
@@ -46,9 +69,7 @@ export function StructurePage({ structure }: { structure: Structure }) {
             autoComplete="off"
             className="w-full rounded-lg border border-line-strong bg-sunken p-3 font-mono text-sm text-ink"
           />
-          <span className="mt-1 block text-xs text-muted">
-            Up to {MAX_OPS} operations, separated by commas. Values are whole numbers from 1 to {MAX_VALUE}.
-          </span>
+          <span className="mt-1 block text-sm text-muted">Up to {MAX_OPS} operations, separated by commas.</span>
         </label>
         {parsed.error && <ErrorNote>{parsed.error}</ErrorNote>}
 
@@ -59,7 +80,7 @@ export function StructurePage({ structure }: { structure: Structure }) {
               {structure.operations.map((operation) => (
                 <PresetButton
                   key={operation.name}
-                  onClick={() => append(operation.takesValue ? `${operation.name} ${randomValue()}` : operation.name)}
+                  onClick={() => append(operation.takesValue ? `${operation.name} ${randomArgument(operation)}` : operation.name)}
                 >
                   + {operation.name}
                 </PresetButton>
@@ -83,19 +104,20 @@ export function StructurePage({ structure }: { structure: Structure }) {
       <Card
         title="Step by step"
         action={
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <Legend>
             <Swatch className="bg-compare">Looking at</Swatch>
             <Swatch className="bg-done">Added or found</Swatch>
             <Swatch className="bg-swap">Removed</Swatch>
-          </div>
+          </Legend>
         }
       >
         {parsed.ops && steps.length > 0 ? (
           <div className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
-            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
-              <div className="flex min-w-0 flex-col gap-4">
+            <SimLayout
+              code={<CodePanel sources={structure.sources} pseudocode={structure.pseudocode} line={current ? current.line : -1} />}
+            >
                 {/* The list of operations, with the one being carried out picked out. */}
                 <ol className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                   {parsed.ops.map((op, index) => (
@@ -103,7 +125,7 @@ export function StructurePage({ structure }: { structure: Structure }) {
                       key={index}
                       aria-current={current?.op === index ? 'step' : undefined}
                       className={cx(
-                        'rounded-md border px-2 py-0.5 font-mono text-xs transition-colors',
+                        'rounded-md border px-2 py-0.5 font-mono text-sm transition-colors',
                         current?.op === index
                           ? 'border-accent bg-accent font-semibold text-on-accent'
                           : current && index < current.op
@@ -118,18 +140,11 @@ export function StructurePage({ structure }: { structure: Structure }) {
 
                 {structure.render(current?.state)}
 
-                <p
-                  aria-live="polite"
-                  className={cx(
-                    'm-0 min-h-12 rounded-xl border-l-4 px-4 py-3 text-sm leading-relaxed text-ink',
-                    current?.error ? 'border-danger bg-danger/10' : 'border-accent-ink bg-accent-soft',
-                  )}
-                >
+                <StepNote error={current?.error}>
                   {current ? current.note : 'Press play, or step forward, to carry out the operations one at a time.'}
-                </p>
+                </StepNote>
 
-                <div className="rounded-xl border border-line bg-sunken px-4 py-3">
-                  <h3 className="m-0 mb-1.5 text-[11px] font-semibold tracking-wider text-muted uppercase">Results so far</h3>
+                <Panel title="Results so far">
                   {results.length === 0 ? (
                     <p className="m-0 text-sm text-muted">Nothing has been returned yet.</p>
                   ) : (
@@ -141,33 +156,15 @@ export function StructurePage({ structure }: { structure: Structure }) {
                       ))}
                     </ul>
                   )}
-                </div>
-              </div>
-
-              <CodePanel sources={structure.sources} pseudocode={structure.pseudocode} line={current ? current.line : -1} />
-            </div>
+                </Panel>
+            </SimLayout>
           </div>
         ) : (
-          <p className="m-0 text-sm text-ink-2">Fix the operations above to see the steps.</p>
+          <p className="m-0 text-base text-ink-2">Fix the operations above to see the steps.</p>
         )}
       </Card>
 
-      <Card title="How it works">
-        <ol className="m-0 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2 marker:font-semibold marker:text-accent-ink">
-          {structure.howItWorks.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ol>
-      </Card>
+      <HowItWorks steps={structure.howItWorks} />
     </>
-  );
-}
-
-function Swatch({ className, children }: { className: string; children: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-ink-2">
-      <span className={cx('h-2.5 w-2.5 rounded-sm', className)} />
-      {children}
-    </span>
   );
 }

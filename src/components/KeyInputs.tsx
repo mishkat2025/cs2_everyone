@@ -1,8 +1,6 @@
 import type { KeyValues, ParamDef } from '../ciphers/types';
 import { ALPHABET } from '../ciphers/util';
-import { Button } from './ui';
-
-const field = 'h-10 rounded-lg border border-line-strong bg-sunken px-3 font-mono text-sm text-ink';
+import { Button, Field, cx, inputClass } from './ui';
 
 /** A random arrangement of the alphabet, for the substitution cipher's key table. */
 function shuffledAlphabet(): string {
@@ -25,35 +23,37 @@ export function KeyInputs({
   onChange: (id: string, value: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-start gap-4">
+    <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
       {params.map((param) => {
         const value = values[param.id] ?? '';
-        const wide = param.kind === 'text';
         return (
-          <label key={param.id} className={wide ? 'min-w-0 flex-1 basis-64' : ''}>
-            <span className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-ink">
-              <span className="h-2.5 w-2.5 rounded-sm bg-key" />
-              {param.label}
-            </span>
-            <span className="flex gap-2">
-              {param.kind === 'select' ? (
-                <select value={value} onChange={(event) => onChange(param.id, event.target.value)} className={field}>
-                  {param.options!.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              ) : param.kind === 'number' ? (
-                <input
-                  type="number"
-                  value={value}
-                  min={param.min}
-                  max={param.max}
-                  onChange={(event) => onChange(param.id, event.target.value)}
-                  className={`${field} w-24`}
-                />
-              ) : (
+          // A text key (a keyword, a whole alphabet) gets the full width. Numbers and dropdowns stay small.
+          <Field
+            key={param.id}
+            label={param.label}
+            tone="key"
+            help={param.help}
+            className={param.kind === 'text' ? 'flex-1 basis-72' : undefined}
+          >
+            {param.kind === 'select' ? (
+              <select value={value} onChange={(event) => onChange(param.id, event.target.value)} className={cx(inputClass, 'min-w-28')}>
+                {param.options!.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            ) : param.kind === 'number' ? (
+              <input
+                type="number"
+                value={value}
+                min={param.min}
+                max={param.max}
+                onChange={(event) => onChange(param.id, event.target.value)}
+                className={cx(inputClass, 'w-28')}
+              />
+            ) : (
+              <span className="flex items-center gap-2">
                 <input
                   type="text"
                   value={value}
@@ -61,13 +61,12 @@ export function KeyInputs({
                   spellCheck={false}
                   autoComplete="off"
                   onChange={(event) => onChange(param.id, event.target.value)}
-                  className={`${field} w-full min-w-0`}
+                  className={cx(inputClass, 'w-full min-w-0')}
                 />
-              )}
-              {param.randomAlphabet && <Button onClick={() => onChange(param.id, shuffledAlphabet())}>Random</Button>}
-            </span>
-            {param.help && <span className="mt-1.5 block text-xs text-ink-2">{param.help}</span>}
-          </label>
+                {param.randomAlphabet && <Button onClick={() => onChange(param.id, shuffledAlphabet())}>Random</Button>}
+              </span>
+            )}
+          </Field>
         );
       })}
     </div>

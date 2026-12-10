@@ -15,11 +15,12 @@ import type { AttackKind, Cipher, KeyValues } from '../ciphers/types';
 import { ALPHABET, letter, lettersOnly, two } from '../ciphers/util';
 import { FrequencyChart } from './FrequencyChart';
 import { CheckIcon } from './Icons';
-import { Button, Card, cx } from './ui';
+import { Button, Card, Field, Label, Panel, PresetButton, Segmented, cx } from './ui';
 
+// Short, so the two-way switch under the heading "Attack" fits on a phone.
 const ATTACK_NAMES: Record<AttackKind, string> = {
-  brute: 'Brute-force attack',
-  frequency: 'Statistical attack',
+  brute: 'Brute force',
+  frequency: 'Statistical',
 };
 
 /** Extra ciphertexts from the lecture, offered as one-click samples. */
@@ -45,54 +46,56 @@ export function AttackPanel({ cipher, currentCiphertext, onStepThrough }: Props)
   const letters = lettersOnly(ciphertext);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Card title="Intercepted ciphertext">
-        <textarea
-          value={ciphertext}
-          onChange={(event) => setCiphertext(event.target.value)}
-          rows={3}
-          maxLength={600}
-          spellCheck={false}
-          aria-label="Ciphertext to attack"
-          className="w-full rounded-lg border border-line-strong bg-sunken p-3 font-mono text-sm text-ink"
-        />
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button onClick={() => setCiphertext(sample)}>Sample message</Button>
-          {(LECTURE_CIPHERTEXTS[cipher.id] ?? []).map((example) => (
-            <Button key={example.label} onClick={() => setCiphertext(example.text)}>
-              {example.label}
-            </Button>
-          ))}
-          {currentCiphertext && (
-            <Button onClick={() => setCiphertext(currentCiphertext)}>Use the ciphertext from Step through</Button>
+        <Field
+          label="Ciphertext to attack"
+          tone="cipher"
+          help={`${letters.length} ${letters.length === 1 ? 'letter' : 'letters'}. Only the letters a to z are used.`}
+        >
+          <textarea
+            value={ciphertext}
+            onChange={(event) => setCiphertext(event.target.value)}
+            rows={3}
+            maxLength={600}
+            spellCheck={false}
+            className="block w-full rounded-lg border border-line-strong bg-sunken p-3 font-mono text-sm text-ink placeholder:text-muted"
+          />
+        </Field>
+
+        <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5 border-t border-line pt-5">
+          <div className="min-w-0">
+            <Label>Try a ciphertext</Label>
+            <div className="flex flex-wrap gap-2">
+              <PresetButton onClick={() => setCiphertext(sample)}>Sample message</PresetButton>
+              {(LECTURE_CIPHERTEXTS[cipher.id] ?? []).map((example) => (
+                <PresetButton key={example.label} onClick={() => setCiphertext(example.text)}>
+                  {example.label}
+                </PresetButton>
+              ))}
+              {currentCiphertext && (
+                <PresetButton onClick={() => setCiphertext(currentCiphertext)}>Use the ciphertext from Step through</PresetButton>
+              )}
+            </div>
+          </div>
+
+          {cipher.attacks.length > 1 && (
+            <div className="min-w-0">
+              <Label>Attack</Label>
+              <Segmented
+                label="Attack"
+                options={cipher.attacks.map((attack) => ({ id: attack, label: ATTACK_NAMES[attack] }))}
+                current={kind}
+                onChange={setKind}
+              />
+            </div>
           )}
-          <span className="ml-auto text-xs text-ink-2 tabular-nums">{letters.length} letters</span>
         </div>
       </Card>
 
-      {cipher.attacks.length > 1 && (
-        <div className="flex gap-2" role="tablist">
-          {cipher.attacks.map((attack) => (
-            <button
-              key={attack}
-              type="button"
-              role="tab"
-              aria-selected={kind === attack}
-              onClick={() => setKind(attack)}
-              className={cx(
-                'h-9 rounded-lg border px-3 text-sm font-medium transition-colors',
-                kind === attack ? 'border-accent bg-accent text-on-accent' : 'border-line-strong bg-surface text-ink hover:bg-sunken',
-              )}
-            >
-              {ATTACK_NAMES[attack]}
-            </button>
-          ))}
-        </div>
-      )}
-
       {letters.length === 0 ? (
         <Card>
-          <p className="text-sm text-ink-2">Enter some ciphertext to attack.</p>
+          <p className="m-0 text-base text-ink-2">Enter some ciphertext to attack.</p>
         </Card>
       ) : kind === 'brute' ? (
         <BruteForce cipherId={cipher.id as BruteForceTarget} ciphertext={letters} onStepThrough={onStepThrough} />
@@ -106,6 +109,10 @@ export function AttackPanel({ cipher, currentCiphertext, onStepThrough }: Props)
 /* ---------- brute force ---------- */
 
 const VISIBLE_ROWS = 15;
+
+// Shared by the header cells and the body cells, so the columns line up. Each cell sets its own alignment.
+const cellPad = 'px-4 py-2.5';
+const headCell = cx(cellPad, 'border-b border-line-strong bg-sunken font-sans text-sm font-semibold text-ink-2');
 
 function BruteForce({
   cipherId,
@@ -128,21 +135,29 @@ function BruteForce({
 
   return (
     <Card title={`Brute-force attack: all ${candidates.length} keys`}>
-      <p className="mb-4 text-sm leading-relaxed text-ink-2">
+      <p className="m-0 mb-5 max-w-[72ch] text-base leading-relaxed text-ink-2">
         The key domain is so small that Eve can decrypt the message with every possible key and look for the one that
         reads as English. The fit column measures how far each result is from normal English letter frequencies (χ²,
         lower is closer), and the closest one is marked.
         {long && ' The results are sorted with the closest first.'}
       </p>
 
-      <div className="scroll-thin overflow-x-auto">
-        <table className="w-full border-collapse text-sm">
+      <div className="scroll-thin overflow-x-auto rounded-xl border border-line">
+        <table className="w-full border-collapse text-base">
           <thead>
-            <tr className="text-left text-xs text-ink-2">
-              <th className="border-b border-line py-2 pr-4 font-medium">Key</th>
-              <th className="border-b border-line py-2 pr-4 font-medium">Decryption</th>
-              <th className="border-b border-line py-2 pr-4 text-right font-medium whitespace-nowrap">Fit (χ²)</th>
-              <th className="border-b border-line py-2 font-medium" />
+            <tr>
+              <th scope="col" className={cx(headCell, 'text-left')}>
+                Key
+              </th>
+              <th scope="col" className={cx(headCell, 'text-left')}>
+                Decryption
+              </th>
+              <th scope="col" className={cx(headCell, 'text-right whitespace-nowrap')}>
+                Fit (χ²)
+              </th>
+              <th scope="col" className={cx(headCell, 'text-right')}>
+                <span className="sr-only">Step through</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -159,7 +174,7 @@ function BruteForce({
       </div>
 
       {long && (
-        <div className="mt-3">
+        <div className="mt-4">
           <Button onClick={() => setShowAll(!showAll)}>
             {showAll ? `Show the closest ${VISIBLE_ROWS}` : `Show all ${candidates.length} keys`}
           </Button>
@@ -167,7 +182,7 @@ function BruteForce({
       )}
 
       {ciphertext.length < 12 && (
-        <p className="mt-4 text-sm text-ink-2">
+        <p className="m-0 mt-4 max-w-[72ch] text-base leading-relaxed text-ink-2">
           This message is very short, so the marked result may be wrong. Read down the list for the one that makes
           sense.
         </p>
@@ -186,29 +201,33 @@ function CandidateRow({
   onStepThrough: () => void;
 }) {
   return (
-    <tr className={cx(isBest && 'bg-plain-soft')}>
-      <td className="border-b border-line py-1.5 pr-4 pl-2 font-mono whitespace-nowrap tabular-nums">
-        {candidate.keyLabel}
-      </td>
-      <td className="max-w-0 w-full border-b border-line py-1.5 pr-4">
-        <div className="flex items-center gap-2">
-          <span className={cx('truncate font-mono', isBest ? 'font-semibold text-ink' : 'text-ink-2')}>
+    // The closest fit is tinted green, the colour for a correct result.
+    <tr className={cx('border-b border-line last:border-b-0', isBest && 'bg-key-soft')}>
+      <td className={cx(cellPad, 'font-mono whitespace-nowrap text-ink tabular-nums')}>{candidate.keyLabel}</td>
+      {/* max-w-0 with w-full lets this column take the spare width and cut long text short instead of widening the table. */}
+      <td className={cx(cellPad, 'w-full max-w-0')}>
+        <div className="flex items-center gap-3">
+          <span title={candidate.plaintext} className={cx('truncate font-mono', isBest ? 'font-semibold text-ink' : 'text-ink-2')}>
             {candidate.plaintext}
           </span>
           {isBest && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-plain bg-surface px-2 py-0.5 text-xs font-medium text-ink">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-done px-2 py-0.5 text-sm font-semibold text-on-signal">
               <CheckIcon />
               Best match
             </span>
           )}
         </div>
       </td>
-      <td className="border-b border-line py-1.5 pr-4 text-right text-ink-2 tabular-nums">
+      <td className={cx(cellPad, 'text-right font-mono whitespace-nowrap text-ink-2 tabular-nums')}>
         {Number.isFinite(candidate.score) ? Math.round(candidate.score).toLocaleString() : '-'}
       </td>
-      <td className="border-b border-line py-1.5 pr-2 text-right whitespace-nowrap">
+      <td className={cx(cellPad, 'text-right whitespace-nowrap')}>
         {isBest && (
-          <button type="button" onClick={onStepThrough} className="text-xs font-medium text-ink underline underline-offset-2">
+          <button
+            type="button"
+            onClick={onStepThrough}
+            className="text-sm font-semibold text-accent-ink underline underline-offset-2 hover:text-ink"
+          >
             Step through
           </button>
         )}
@@ -242,13 +261,14 @@ function FrequencyAttack({
 
   return (
     <Card title="Statistical attack: count the letters">
-      <p className="mb-5 text-sm leading-relaxed text-ink-2">
+      <p className="m-0 mb-6 max-w-[72ch] text-base leading-relaxed text-ink-2">
         A monoalphabetic cipher always replaces a letter with the same ciphertext letter, so the letter frequencies of
         the language survive encryption. In English, e is the most common letter by a wide margin. Compare the shape of
         the two charts.
       </p>
 
-      <div className="flex flex-col gap-7">
+      {/* One above the other, on the same scale, so each letter's bars line up for comparison. */}
+      <div className="flex flex-col gap-8">
         <FrequencyChart
           title="Typical English"
           subtitle="Share of each letter in ordinary English text"
@@ -270,32 +290,36 @@ function FrequencyAttack({
         />
       </div>
 
-      <div className="mt-6 rounded-lg bg-sunken p-4 text-sm leading-relaxed text-ink">
-        {cipher.id === 'additive' ? (
-          <AdditiveConclusion ciphertext={ciphertext} onStepThrough={onStepThrough} />
-        ) : (
-          <>
-            <p>
-              Most common ciphertext letters:{' '}
-              <span className="font-mono font-semibold">
-                {ranked
-                  .slice(0, 8)
-                  .map((entry) => letter(entry.i).toUpperCase())
-                  .join(' ')}
-              </span>
-              . Most common English letters: <span className="font-mono font-semibold">e t a o i n s h</span>.
-            </p>
-            <p className="mt-2 text-ink-2">
-              Start by guessing that {letter(topLetter).toUpperCase()} stands for e, then use common short words (the,
-              and, to, of) to work out the rest of the table. The order rarely matches exactly, which is why this
-              attack takes some trial and error, but it is far faster than trying 26! keys.
-            </p>
-          </>
-        )}
+      <div className="mt-6">
+        <Panel title="What the counts give away">
+          <div className="max-w-[72ch] space-y-2 text-base leading-relaxed text-ink">
+            {cipher.id === 'additive' ? (
+              <AdditiveConclusion ciphertext={ciphertext} onStepThrough={onStepThrough} />
+            ) : (
+              <>
+                <p className="m-0">
+                  Most common ciphertext letters:{' '}
+                  <span className="font-mono font-semibold">
+                    {ranked
+                      .slice(0, 8)
+                      .map((entry) => letter(entry.i).toUpperCase())
+                      .join(' ')}
+                  </span>
+                  . Most common English letters: <span className="font-mono font-semibold">e t a o i n s h</span>.
+                </p>
+                <p className="m-0 text-ink-2">
+                  Start by guessing that {letter(topLetter).toUpperCase()} stands for e, then use common short words (the,
+                  and, to, of) to work out the rest of the table. The order rarely matches exactly, which is why this
+                  attack takes some trial and error, but it is far faster than trying 26! keys.
+                </p>
+              </>
+            )}
+          </div>
+        </Panel>
       </div>
 
       {total < 40 && (
-        <p className="mt-4 text-sm text-ink-2">
+        <p className="m-0 mt-4 max-w-[72ch] text-base leading-relaxed text-ink-2">
           This message has only {total} letters. Frequencies are unreliable in short messages, so the most common letter
           may not be e.
         </p>
@@ -315,10 +339,11 @@ function AdditiveConclusion({
   if (!guess) return null;
   const top = letter(guess.topLetter).toUpperCase();
   const agrees = guess.keyFromE === guess.bestFitKey;
+  const key = agrees ? guess.keyFromE : guess.bestFitKey;
 
   return (
     <>
-      <p>
+      <p className="m-0">
         The most common ciphertext letter is <span className="font-mono font-semibold">{top}</span> ({guess.topCount}{' '}
         {guess.topCount === 1 ? 'time' : 'times'}). If {top} stands for e, the key is{' '}
         <span className="font-mono">
@@ -327,16 +352,16 @@ function AdditiveConclusion({
         .
       </p>
       {agrees ? (
-        <p className="mt-2 text-ink-2">Comparing all 26 letters with English gives the same key.</p>
+        <p className="m-0 text-ink-2">Comparing all 26 letters with English gives the same key.</p>
       ) : (
-        <p className="mt-2 text-ink-2">
+        <p className="m-0 text-ink-2">
           Comparing all 26 letters with English suggests key {guess.bestFitKey} instead. In this message the most
           common letter is probably not e, which happens with short texts.
         </p>
       )}
-      <div className="mt-3">
-        <Button onClick={() => onStepThrough(ciphertext, { k: String(agrees ? guess.keyFromE : guess.bestFitKey) })}>
-          Decrypt with key {agrees ? guess.keyFromE : guess.bestFitKey}
+      <div className="pt-2">
+        <Button primary onClick={() => onStepThrough(ciphertext, { k: String(key) })}>
+          Decrypt with key {key}
         </Button>
       </div>
     </>
