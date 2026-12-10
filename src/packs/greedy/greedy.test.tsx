@@ -13,7 +13,17 @@ import { bestProfit, jobsPseudocode, nameJobs, runJobs } from './jobs';
 import { jobsSources } from './jobsCode';
 import { buildHuffman, checkMessage, huffmanPseudocode, runHuffman } from './huffman';
 import { huffmanSources } from './huffmanCode';
+import { checkPoints, cross, hullPseudocode, runHull, type Pt } from './hull';
+import { hullSources } from './hullCode';
+import { brutePseudocode, checkClosest, dist2, dividePseudocode, runBrute, runDivide, type CPoint } from './closest';
+import { bruteSources, divideSources } from './closestCode';
 import { topics } from './index';
+import { PRESETS as activityPresets } from './ActivityPage';
+import { ClosestPage, PRESETS as closestPresets } from './ClosestPage';
+import { PRESETS as fractionalPresets } from './FractionalPage';
+import { PRESETS as huffmanPresets } from './HuffmanPage';
+import { PRESETS as hullPresets } from './HullPage';
+import { PRESETS as jobsPresets } from './JobsPage';
 import { parseNumbers, parsePairs, parsePoints, parseWhole } from './parse';
 
 // The pages are drawn without a browser, so nothing can press "next". This
@@ -239,6 +249,14 @@ describe('job scheduling with deadlines', () => {
     expect(trace.steps.at(-1)!.line).toBe(jobsPseudocode.length - 1);
   });
 
+  it('says there is no earlier slot when slot 1 is taken', () => {
+    const trace = runJobs(nameJobs([1, 1], [50, 20]));
+    const notes = trace.steps.map((step) => step.note);
+    expect(notes.some((note) => note.includes('no slot before it'))).toBe(true);
+    expect(notes.some((note) => note.includes('look one slot earlier'))).toBe(false);
+    expect(notes.some((note) => note.startsWith('Slot 1 is taken'))).toBe(true);
+  });
+
   it('earns as much as a brute force over every set of jobs, on random inputs', () => {
     for (let round = 0; round < 300; round++) {
       const n = between(1, 8);
@@ -257,6 +275,101 @@ describe('job scheduling with deadlines', () => {
       expect(trace.steps.every((step) => step.line >= 0 && step.line < jobsPseudocode.length && step.note.length > 10)).toBe(true);
     }
     checkMarkers(jobsSources, jobsPseudocode);
+  });
+});
+
+/** Is p inside or on the convex hull of the other points? Tried with every triangle and every segment they make. */
+function covered(points: Pt[], p: number): boolean {
+  const others = points.filter((_, i) => i !== p);
+  const q = points[p];
+  const onSegment = (a: Pt, b: Pt) => cross(a, b, q) === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y);
+  for (let i = 0; i < others.length; i++) {
+    for (let j = i + 1; j < others.length; j++) {
+      if (onSegment(others[i], others[j])) return true;
+      for (let k = j + 1; k < others.length; k++) {
+        const [a, b, c] = [others[i], others[j], others[k]];
+        if (cross(a, b, c) === 0) continue;
+        const s = [cross(a, b, q), cross(b, c, q), cross(c, a, q)];
+        if (s.every((v) => v >= 0) || s.every((v) => v <= 0)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+describe('convex hull', () => {
+  it('finds the corners of a square with points inside and on its edges', () => {
+    const square = [[10, 10], [50, 10], [90, 10], [90, 50], [90, 90], [50, 90], [10, 90], [10, 50], [40, 40], [60, 60], [30, 70]].map(([x, y]) => ({ x, y }));
+    expect(runHull(square).hull).toEqual([0, 2, 4, 6]);
+  });
+
+  it('keeps exactly the corners a brute force finds, counter-clockwise, on random points', () => {
+    for (let round = 0; round < 300; round++) {
+      const points: Pt[] = [];
+      const count = between(3, 12);
+      // A small grid makes many points share a line, the hard case.
+      while (points.length < count) {
+        const p = { x: between(0, 8), y: between(0, 8) };
+        if (!points.some((q) => q.x === p.x && q.y === p.y)) points.push(p);
+      }
+      expect(checkPoints(points)).toBeUndefined();
+      const { hull, steps } = runHull(points);
+      const corners = points.map((_, i) => i).filter((i) => !covered(points, i));
+      expect([...hull].sort((a, b) => a - b)).toEqual(corners);
+      if (hull.length >= 3) {
+        for (let k = 0; k < hull.length; k++) {
+          expect(cross(points[hull[k]], points[hull[(k + 1) % hull.length]], points[hull[(k + 2) % hull.length]])).toBeGreaterThan(0);
+        }
+      }
+      for (const step of steps) expect(step.line).toBeLessThan(hullPseudocode.length);
+    }
+    checkMarkers(hullSources, hullPseudocode);
+  });
+
+  it('refuses repeated points and fewer than three', () => {
+    expect(checkPoints([{ x: 1, y: 1 }, { x: 1, y: 1 }, { x: 4, y: 2 }])).toMatch(/both at/);
+    expect(checkPoints([{ x: 1, y: 1 }, { x: 4, y: 2 }])).toMatch(/at least three/);
+  });
+});
+
+describe('closest pair of points', () => {
+  it('finds the pair that crosses the dividing line in the opening example', () => {
+    const points = [[10, 20], [22, 70], [34, 40], [46, 58], [54, 52], [66, 88], [78, 30], [90, 64], [40, 90], [60, 12]].map(([x, y]) => ({ x, y }));
+    const divide = runDivide(points);
+    expect(divide.d2).toBe(100);
+    expect([...divide.pair].sort()).toEqual([3, 4]);
+    expect(divide.checks).toBe(19);
+    expect(runBrute(points).checks).toBe(45);
+  });
+
+  it('agrees with a plain search over every pair, on random points', () => {
+    for (let round = 0; round < 400; round++) {
+      const points: CPoint[] = [];
+      const count = between(2, 15);
+      // A small board gives many equal distances and points that share an x or a y.
+      while (points.length < count) {
+        const p = { x: between(0, 12), y: between(0, 12) };
+        if (!points.some((q) => q.x === p.x && q.y === p.y)) points.push(p);
+      }
+      expect(checkClosest(points)).toBeUndefined();
+      let best = Infinity;
+      for (let i = 0; i < count; i++) for (let j = i + 1; j < count; j++) best = Math.min(best, dist2(points[i], points[j]));
+      const divide = runDivide(points);
+      const brute = runBrute(points);
+      expect(divide.d2).toBe(best);
+      expect(brute.d2).toBe(best);
+      expect(dist2(points[divide.pair[0]], points[divide.pair[1]])).toBe(best);
+      expect(brute.checks).toBe((count * (count - 1)) / 2);
+      for (const step of divide.steps) expect(step.line).toBeLessThan(dividePseudocode.length);
+      for (const step of brute.steps) expect(step.line).toBeLessThan(brutePseudocode.length);
+    }
+    checkMarkers(divideSources, dividePseudocode);
+    checkMarkers(bruteSources, brutePseudocode);
+  });
+
+  it('refuses repeated points and a single point', () => {
+    expect(checkClosest([{ x: 1, y: 1 }, { x: 1, y: 1 }])).toMatch(/both at/);
+    expect(checkClosest([{ x: 1, y: 1 }])).toMatch(/at least two/);
   });
 });
 
@@ -282,12 +395,66 @@ describe('pages', () => {
     stage.step = 0;
   });
 
+  it('draws the brute force view of the closest pair at every step', () => {
+    stage.step = 0;
+    renderToString(<ClosestPage initialMethod="brute" />);
+    const total = stage.total;
+    expect(total).toBe(46);
+    for (let step = 0; step <= total; step++) {
+      stage.step = step;
+      expect(renderToString(<ClosestPage initialMethod="brute" />)).toContain('Brute force');
+    }
+    stage.step = 0;
+  });
+
+  it('every example button gives valid input and a run of a sensible length', () => {
+    const length = (steps: unknown[]) => {
+      expect(steps.length).toBeGreaterThanOrEqual(5);
+      expect(steps.length).toBeLessThanOrEqual(150);
+    };
+    for (const preset of huffmanPresets) {
+      expect(checkMessage(preset.message)).toBeUndefined();
+      length(runHuffman(preset.message).steps);
+    }
+    for (const preset of activityPresets) {
+      const parsed = parsePairs(preset.text, 'activities', { min: 0, max: 24, most: 12, separator: '-', example: '1-4' });
+      const made = makeActivities(parsed.value!);
+      expect(made.error).toBeUndefined();
+      length(runActivity(made.activities!).steps);
+    }
+    for (const preset of fractionalPresets) {
+      const weights = parseNumbers(preset.weights, 'weights', { min: 1, max: 40, most: 8 }).value!;
+      const values = parseNumbers(preset.values, 'values', { min: 1, max: 200, most: 8 }).value!;
+      expect(weights.length).toBe(values.length);
+      length(runFractional(nameItems(weights, values), parseWhole(preset.capacity, 'capacity', 1, 80).value!).steps);
+    }
+    for (const preset of jobsPresets) {
+      const deadlines = parseNumbers(preset.deadlines, 'deadlines', { min: 1, max: 8, most: 10 }).value!;
+      const profits = parseNumbers(preset.profits, 'profits', { min: 1, max: 200, most: 10 }).value!;
+      expect(deadlines.length).toBe(profits.length);
+      length(runJobs(nameJobs(deadlines, profits)).steps);
+    }
+    for (const preset of hullPresets) {
+      const points = parsePoints(preset.text, { size: 100, most: 20, least: 3 }).value!;
+      expect(checkPoints(points)).toBeUndefined();
+      length(runHull(points).steps);
+    }
+    for (const preset of closestPresets) {
+      const points = parsePoints(preset.text, { size: 100, most: 15, least: 2 }).value!;
+      expect(checkClosest(points)).toBeUndefined();
+      length(runDivide(points).steps);
+      length(runBrute(points).steps);
+    }
+  });
+
   it('lists every topic with the id and group it was given', () => {
     expect(topics.map((topic) => [topic.id, topic.group])).toEqual([
       ['huffman-coding', 'Greedy'],
       ['activity-selection', 'Greedy'],
       ['fractional-knapsack', 'Greedy'],
       ['job-scheduling', 'Greedy'],
+      ['convex-hull', 'Geometry'],
+      ['closest-pair', 'Geometry'],
     ]);
     for (const topic of topics) expect(topic.summary.length).toBeLessThan(190);
   });

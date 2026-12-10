@@ -39,7 +39,7 @@ export interface TravState {
   output: number[];
 }
 
-export const emptyTraversal: TravState = { nodes: [], columns: 7, levels: 3, frames: [], queue: [], output: [] };
+export const emptyTraversal: TravState = { nodes: [], columns: 7, levels: 2, frames: [], queue: [], output: [] };
 
 /** The deepest level a node may sit on, so the drawing always fits. The root is level 0. */
 export const MAX_LEVEL = 6;
@@ -154,6 +154,8 @@ export function runTraversals(ops: Op[]): Step<TravState>[] {
       for (;;) {
         tones = new Map([[cur.value, 'look']]);
         tag = { value: cur.value, text: 'cur' };
+        // The edge into cur is part of the walk from the moment cur is reached.
+        lit.add(cur.value);
         if (x === cur.value) {
           snap(2, `${x} is already in the tree, so it is ignored: a search tree keeps one copy of each value.`);
           return;
@@ -172,7 +174,6 @@ export function runTraversals(ops: Op[]): Step<TravState>[] {
             next ? '' : ` There is no ${side} child.`
           }`,
         );
-        lit.add(cur.value);
         if (!next) {
           const node: Node = { value: x, parent: cur };
           if (side === 'left') cur.left = node;
@@ -277,7 +278,7 @@ export function runTraversals(ops: Op[]): Step<TravState>[] {
       snap(
         jobs[jobs.length - 1] === 'visit' ? lines.visit : lines.right,
         back
-          ? `${name}(${node.value}) has done all three jobs, so it returns. Back in ${back.label}.`
+          ? `${name}(${node.value}) is finished, so it returns. Back in ${back.label}.`
           : `${name}(${node.value}) returns, and the stack is empty. Every node has been visited: ${output.join(', ')}.`,
         back ? {} : { result: `${order}: ${output.join(' ')}` },
       );

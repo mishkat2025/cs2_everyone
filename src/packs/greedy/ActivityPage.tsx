@@ -16,7 +16,7 @@ import { Board, PresetRow, SvgTag, list } from './parts';
 export const ACTIVITY_SUMMARY =
   'Fit as many activities as possible into one room, none overlapping. Sorting by finish time and taking each one that fits gives the most, every time.';
 
-const PRESETS = [
+export const PRESETS = [
   { label: 'Textbook: eleven activities', text: '3-9, 1-4, 12-16, 0-6, 5-7, 8-11, 3-5, 6-10, 2-14, 8-12, 5-9' },
   { label: 'Shortest first does worse', text: '0-5, 4-7, 6-11, 10-13, 12-17' },
   { label: 'Earliest start does worse', text: '0-12, 1-3, 4-6, 7-9, 10-11, 13-15' },

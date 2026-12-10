@@ -120,6 +120,13 @@ describe('Tower of Hanoi', () => {
     for (let k = 1; k <= n; k++) expect(trace.moves.filter((m) => m.disc === k)).toHaveLength(2 ** (n - k));
   });
 
+  it('says "disc 1 ... is" and "the 2 discs ... are" in its notes', () => {
+    const notes = runHanoi(3).steps.map((s) => s.note);
+    expect(notes.some((note) => note.includes('disc 1, which was above disc 2, is now on'))).toBe(true);
+    expect(notes.some((note) => note.includes('the 2 discs above disc 3 are now on'))).toBe(true);
+    expect(notes.some((note) => /the 1 disc/.test(note))).toBe(false);
+  });
+
   it('matches the textbook move list for three discs', () => {
     const names = 'ABC';
     const list = runHanoi(3).moves.map((m) => `${m.disc}${names[m.from]}${names[m.to]}`);
@@ -199,6 +206,12 @@ describe('N-Queens', () => {
       const last = runQueens(Number(n), mode as 'first' | 'all').steps.at(-1)!;
       expect([last.tries, last.placements, last.backtracks], key).toEqual([tries, placements, backtracks]);
     }
+  });
+
+  it('needs no backtracking for the first solution of 5 queens, as its preset says', () => {
+    const last = runQueens(5, 'first').steps.at(-1)!;
+    expect(last.backtracks).toBe(0);
+    expect(last.kind).toBe('solution');
   });
 
   it('only rejects attacked squares and only places queens on safe ones', () => {
@@ -283,6 +296,23 @@ describe('Sudoku solver', () => {
       // Givens never change.
       p.forEach((v, i) => v !== 0 && expect(step.grid[i]).toBe(v));
     }
+  });
+
+  it('matches what the preset labels promise', () => {
+    // From the independent Python run: 30 empty cells and 223 tries; 40 empty cells and 543 tries.
+    const easy = runSudoku(puzzle(EASY));
+    expect(puzzle(EASY).filter((v) => v === 0)).toHaveLength(30);
+    expect(easy.steps.at(-1)!.tries).toBe(223);
+    const forty = '534....1267...5.4....34..67...7.14....6.537...1.9...5.961537284287......3..2.6179';
+    expect(puzzle(forty).filter((v) => v === 0)).toHaveLength(40);
+    expect(runSudoku(puzzle(forty)).steps.at(-1)!.tries).toBe(543);
+    expect(puzzle(CLASSIC).filter((v) => v === 0)).toHaveLength(51);
+  });
+
+  it('writes "an 8", not "a 8", in its notes', () => {
+    const notes = runSudoku(puzzle(CLASSIC)).steps.map((s) => s.note);
+    expect(notes.some((note) => / an 8,/.test(note))).toBe(true);
+    expect(notes.some((note) => / a 8\b/.test(note))).toBe(false);
   });
 
   it('reads a typed puzzle and explains what is wrong with a bad one', () => {

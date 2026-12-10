@@ -96,7 +96,7 @@ export function runFractional(items: Item[], capacity: number): FractionalTrace 
     if (room === 0) {
       finished = true;
       const left = order.slice(order.indexOf(i)).map((k) => items[k].name);
-      push(4, `The bag is full, so stop. ${left.join(', ')} ${left.length === 1 ? 'stays' : 'stay'} out: ${left.length === 1 ? 'it is' : 'they are'} worth less for each unit of weight than anything in the bag.`, order, i);
+      push(4, `The bag is full, so stop. ${left.join(', ')} ${left.length === 1 ? 'stays' : 'stay'} out: ${left.length === 1 ? 'it is' : 'they are'} worth no more for each unit of weight than anything in the bag.`, order, i);
       break;
     }
     if (item.weight <= room) {

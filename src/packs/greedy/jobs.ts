@@ -88,16 +88,17 @@ export function runJobs(jobs: Job[]): JobTrace {
       }
       push(
         4,
-        t === job.deadline
-          ? `${job.name} pays ${job.profit} and must be done by time ${job.deadline}. Slot ${t} already holds ${jobs[slots[t]].name}, which pays at least as much, so look one slot earlier.`
-          : `Slot ${t} holds ${jobs[slots[t]].name} too. Look one slot earlier.`,
+        (t === job.deadline
+          ? `${job.name} pays ${job.profit} and must be done by time ${job.deadline}. Slot ${t} already holds ${jobs[slots[t]].name}, which pays at least as much`
+          : `Slot ${t} holds ${jobs[slots[t]].name} too`) + (t > 1 ? ', so look one slot earlier.' : ', and there is no slot before it.'),
         i,
         t,
       );
     }
     if (!placed) {
       state[i] = 'skipped';
-      push(6, `Every slot from ${job.deadline} down to 1 is taken by a job that pays at least as much, so ${job.name} cannot be done in time. Skip it and lose its ${job.profit}.`, i);
+      const taken = job.deadline === 1 ? 'Slot 1 is taken by a job that pays' : `Every slot from ${job.deadline} down to 1 is taken by a job that pays`;
+      push(6, `${taken} at least as much, so ${job.name} cannot be done in time. Skip it and lose its ${job.profit}.`, i);
     }
   }
 

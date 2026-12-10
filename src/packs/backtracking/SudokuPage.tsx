@@ -60,10 +60,10 @@ function SudokuGrid({ puzzle, step }: { puzzle: Uint8Array; step?: SudokuStep })
   }`;
 
   return (
-    <svg viewBox={`0 0 ${LEFT + SIZE + 4} ${TOP + SIZE + 4}`} className="mx-auto block w-full" style={{ maxWidth: 640, minWidth: 330 }} role="img" aria-label={label}>
+    <svg viewBox={`0 0 ${LEFT + SIZE + 4} ${TOP + SIZE + 4}`} className="mx-auto block w-full" style={{ maxWidth: 640, minWidth: 280 }} role="img" aria-label={label}>
       <rect x={LEFT} y={TOP} width={SIZE} height={SIZE} fill="var(--surface)" />
       {Array.from({ length: 9 }, (_, i) => (
-        <g key={`axis-${i}`} fontFamily="var(--font-mono)" fontSize={14} fill="var(--muted)" textAnchor="middle" dominantBaseline="central">
+        <g key={`axis-${i}`} fontFamily="var(--font-mono)" fontSize={20} fill="var(--muted)" textAnchor="middle" dominantBaseline="central">
           <text x={LEFT + i * CELL + CELL / 2} y={TOP / 2}>
             {i + 1}
           </text>
@@ -232,6 +232,7 @@ export function SudokuPage() {
             <Swatch className="bg-plain-soft border border-plain">Given</Swatch>
             <Swatch className="bg-compare">Digit being tried</Swatch>
             <Swatch className="bg-danger">Cell that rules it out</Swatch>
+            <Swatch className="border-2 border-compare">Cell that ran out of digits</Swatch>
             <Swatch className="border-2 border-dashed border-swap">Just rubbed out</Swatch>
             <Swatch className="bg-done">Solved</Swatch>
           </>
@@ -283,7 +284,7 @@ export function SudokuPage() {
           'Write in the first digit that fits, then call the same function again for the next empty cell.',
           'If a cell has no digit left to try, an earlier choice must be wrong. That call returns, and the cell before it is rubbed out and tries its next digit. This is backtracking.',
           'When no empty cell is left, the puzzle is solved. If the very first empty cell runs out of digits, there is no solution at all.',
-          'Trying digits in order is simple but can be slow. Real solvers pick the cell with the fewest digits left first, which cuts the tries from thousands to dozens.',
+          'Trying digits in order is simple but can be slow. Smarter solvers fill the cell with the fewest digits left first, which usually needs far fewer tries.',
         ]}
       />
     </>

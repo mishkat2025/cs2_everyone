@@ -8,7 +8,7 @@ import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, S
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
-import { MAX_EUCLID, runEuclid, type EuclidMode, type EuclidStep, type EuclidTrace } from './euclid';
+import { MAX_EUCLID, article, runEuclid, type EuclidMode, type EuclidStep, type EuclidTrace, type Square } from './euclid';
 import { euclidPseudocode, euclidSources } from './euclidCode';
 import { attempt, fmt, signed } from './parse';
 import { Board, Examples, IntField } from './parts';
@@ -17,8 +17,8 @@ export const EUCLID_SUMMARY =
   'Finds the greatest common divisor of two numbers by repeated remainders, pictured as cutting a rectangle into squares. The extended version also finds the x and y that RSA needs.';
 
 const MODES: { id: EuclidMode; label: string }[] = [
-  { id: 'gcd', label: 'Greatest common divisor' },
-  { id: 'extended', label: 'Extended: also find x and y' },
+  { id: 'gcd', label: 'gcd only' },
+  { id: 'extended', label: 'gcd, x and y' },
 ];
 
 const PRESETS: { label: string; a: string; b: string; mode: EuclidMode }[] = [
@@ -62,6 +62,7 @@ export function EuclidPage() {
           <IntField label="a" value={a} onChange={setA} tone="plain" help={`From 1 to ${fmt(MAX_EUCLID)}.`} />
           <IntField label="b" value={b} onChange={setB} tone="plain" help={`From 1 to ${fmt(MAX_EUCLID)}.`} />
           <div className="pb-7">
+            <span className="mb-1.5 block text-sm font-medium text-ink">What to work out</span>
             <Segmented label="What to work out" options={MODES} current={mode} onChange={setMode} />
           </div>
         </div>
@@ -91,7 +92,7 @@ export function EuclidPage() {
           <div className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={euclidSources[trace.mode]} pseudocode={euclidPseudocode[trace.mode]} line={current?.line ?? -1} />}>
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+              <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] 2xl:grid-cols-1 min-[1800px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <Board>
                   <Rectangle trace={trace} step={current} />
                 </Board>
@@ -100,7 +101,7 @@ export function EuclidPage() {
               <StepNote>
                 {current
                   ? current.note
-                  : `What is the largest square that tiles a ${trace.a} by ${trace.b} rectangle exactly? Its side is gcd(${trace.a}, ${trace.b}). Cut off the biggest squares that fit, then do the same to what is left. Press play, or step forward.`}
+                  : `What is the largest square that tiles ${article(trace.a)} ${trace.a} by ${trace.b} rectangle exactly? Its side is gcd(${trace.a}, ${trace.b}). Cut off the biggest squares that fit, then do the same to what is left. Press play, or step forward.`}
               </StepNote>
               <CounterRow>
                 <Counter label="Divisions" value={current ? current.rows - (trace.mode === 'gcd' ? 0 : 2) : 0} />
@@ -136,6 +137,43 @@ export function EuclidPage() {
 
 const soft = (token: string) => `color-mix(in srgb, var(${token}) 20%, var(--surface))`;
 
+/** More squares than this from one division are drawn as one strip: they would be too thin to tell apart. */
+const STRIP_FROM = 200;
+
+/** Something drawn in the rectangle: one square, or a strip of many squares of the same division. */
+interface Piece {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  side: number;
+  division: number;
+  /** The index of its first square, and how many squares it covers. */
+  first: number;
+  count: number;
+}
+
+/** The first `shown` squares, with very long runs from one division merged into strips (100 by 1 draws 100 squares, 99 999 by 1 one strip). */
+export function pieces(squares: Square[], shown: number): Piece[] {
+  const out: Piece[] = [];
+  for (let i = 0; i < shown; ) {
+    const division = squares[i].division;
+    let j = i;
+    while (j < shown && squares[j].division === division) j++;
+    if (j - i > STRIP_FROM) {
+      const [first, last] = [squares[i], squares[j - 1]];
+      out.push({ x: first.x, y: first.y, w: last.x + last.side - first.x, h: last.y + last.side - first.y, side: first.side, division, first: i, count: j - i });
+    } else {
+      for (let k = i; k < j; k++) {
+        const square = squares[k];
+        out.push({ x: square.x, y: square.y, w: square.side, h: square.side, side: square.side, division, first: k, count: 1 });
+      }
+    }
+    i = j;
+  }
+  return out;
+}
+
 /** The rectangle with the squares cut so far. Drawn in the rectangle's own units, so any a and b fit. */
 function Rectangle({ trace, step }: { trace: EuclidTrace; step?: EuclidStep }) {
   const { a, b, squares } = trace;
@@ -150,23 +188,23 @@ function Rectangle({ trace, step }: { trace: EuclidTrace; step?: EuclidStep }) {
       viewBox={`${-pad} ${-pad} ${a + 2 * pad} ${b + 2 * pad}`}
       className="mx-auto block max-h-[30rem] w-full"
       role="img"
-      aria-label={`A ${a} by ${b} rectangle with ${shown} squares cut from it.`}
+      aria-label={`${article(a) === 'an' ? 'An' : 'A'} ${a} by ${b} rectangle with ${shown} squares cut from it.`}
     >
       {rest.w > 0 && rest.h > 0 && !step?.done && (
         <rect x={rest.x} y={rest.y} width={rest.w} height={rest.h} fill={soft('--plain')} stroke="var(--plain)" strokeWidth={1.5} strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
       )}
-      {squares.slice(0, shown).map((square, index) => {
-        const fresh = step !== undefined && index >= step.freshFrom && !step.done;
-        const final = step?.done && square.division === lastDivision;
+      {pieces(squares, shown).map((piece) => {
+        const fresh = step !== undefined && piece.first >= step.freshFrom && !step.done;
+        const final = step?.done && piece.division === lastDivision;
         const fill = final ? 'var(--done)' : fresh ? 'var(--compare)' : 'var(--raised)';
-        const labelled = square.side >= big * 0.07;
+        const labelled = piece.count === 1 && piece.side >= big * 0.07;
         return (
-          <g key={index}>
+          <g key={piece.first}>
             <rect
-              x={square.x}
-              y={square.y}
-              width={square.side}
-              height={square.side}
+              x={piece.x}
+              y={piece.y}
+              width={piece.w}
+              height={piece.h}
               fill={fill}
               stroke="var(--line-strong)"
               strokeWidth={1.5}
@@ -175,16 +213,16 @@ function Rectangle({ trace, step }: { trace: EuclidTrace; step?: EuclidStep }) {
             />
             {labelled && (
               <text
-                x={square.x + square.side / 2}
-                y={square.y + square.side / 2}
+                x={piece.x + piece.side / 2}
+                y={piece.y + piece.side / 2}
                 textAnchor="middle"
                 dominantBaseline="central"
                 fontFamily="var(--font-mono)"
                 fontWeight={700}
-                fontSize={Math.min(square.side * 0.3, font * 1.3)}
+                fontSize={Math.min(piece.side * 0.3, font * 1.3)}
                 fill={final || fresh ? 'var(--on-signal)' : 'var(--ink-2)'}
               >
-                {square.side}
+                {piece.side}
               </text>
             )}
           </g>

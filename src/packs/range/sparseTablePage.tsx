@@ -174,7 +174,7 @@ const config: LabConfig<SparseState> = {
     'To answer a query from l to r, find the largest power of two 2^k that fits in the range. One stretch of that length starts at l and another ends at r.',
     'The two stretches always cover the whole range, and they usually overlap. Overlap does not matter for a minimum: a value counted twice is still the same minimum. So the answer is the smaller of two table cells, in O(1).',
     'The same trick works for the maximum and the greatest common divisor, but not for sums, where counting the overlap twice gives the wrong answer. Sums need a segment tree or a Fenwick tree.',
-    'The table cannot be changed cheaply: one new value can affect a whole column of cells. It suits data that is built once and asked many questions.',
+    'The table cannot be changed cheaply: a changed value sits inside up to 2^k cells of row k, so about n cells may need rewriting. It suits data that is built once and asked many questions.',
   ],
 };
 

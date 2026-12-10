@@ -5,9 +5,11 @@
 
 import type { PackTopic } from '../../topic';
 import { ACTIVITY_SUMMARY, ActivityPage } from './ActivityPage';
+import { CLOSEST_SUMMARY, ClosestPage } from './ClosestPage';
 import { FRACTIONAL_SUMMARY, FractionalPage } from './FractionalPage';
 import { JOBS_SUMMARY, JobsPage } from './JobsPage';
 import { HUFFMAN_SUMMARY, HuffmanPage } from './HuffmanPage';
+import { HULL_SUMMARY, HullPage } from './HullPage';
 
 /** The topics this pack adds to the site, in the order the sidebar lists them. */
 export const topics: PackTopic[] = [
@@ -42,5 +44,21 @@ export const topics: PackTopic[] = [
     summary: JOBS_SUMMARY,
     keywords: 'job sequencing deadline profit time slot latest free slot greedy',
     render: () => <JobsPage />,
+  },
+  {
+    id: 'convex-hull',
+    name: 'Convex hull',
+    group: 'Geometry',
+    summary: HULL_SUMMARY,
+    keywords: 'graham scan cross product left turn polygon outline rubber band stack points plane',
+    render: () => <HullPage />,
+  },
+  {
+    id: 'closest-pair',
+    name: 'Closest pair of points',
+    group: 'Geometry',
+    summary: CLOSEST_SUMMARY,
+    keywords: 'divide and conquer strip nearest points distance brute force plane split recursion',
+    render: () => <ClosestPage />,
   },
 ];

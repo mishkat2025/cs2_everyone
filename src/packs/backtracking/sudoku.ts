@@ -118,7 +118,7 @@ export function runSudoku(puzzle: Uint8Array, maxTries = MAX_TRIES): SudokuTrace
       tries++;
       const conflict = conflictFor(grid, cell, digit);
       if (conflict) {
-        snap('reject', 3, `Try ${digit} at ${cellName(cell)}: its ${conflict.unit} already has a ${digit}, at ${cellName(conflict.cell)}. Try the next digit.`, cell, digit, { conflict });
+        snap('reject', 3, `Try ${digit} at ${cellName(cell)}: its ${conflict.unit} already has ${digit === 8 ? 'an' : 'a'} ${digit}, at ${cellName(conflict.cell)}. Try the next digit.`, cell, digit, { conflict });
         continue;
       }
       grid[cell] = digit;

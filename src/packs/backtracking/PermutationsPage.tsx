@@ -90,14 +90,14 @@ function ChoiceTree({ trace, step }: { trace: ChoiceTrace; step?: ChoiceStep }) 
               opacity={made ? 1 : 0.55}
               style={{ transition: 'stroke 0.2s' }}
             />
-            <rect x={lx - 15} y={ly - 10} width={30} height={20} rx={3} fill="var(--sunken)" opacity={made ? 1 : 0.6} />
+            <rect x={lx - 16} y={ly - 10} width={32} height={20} rx={3} fill="var(--sunken)" opacity={made ? 1 : 0.6} />
             <text
               x={lx}
               y={ly}
               textAnchor="middle"
               dominantBaseline="central"
               fontFamily="var(--font-mono)"
-              fontSize={13}
+              fontSize={14}
               fontWeight={lit ? 700 : 400}
               fill={made ? 'var(--ink)' : 'var(--muted)'}
             >
@@ -260,7 +260,7 @@ export function PermutationsPage() {
         <CounterRow>
           <Counter label={mode === 'subsets' ? 'Subsets found' : 'Orderings found'} value={`${current?.results ?? 0} of ${trace?.leaves ?? 0}`} />
           <Counter label="Calls made" value={current?.calls ?? 1} />
-          <Counter label="Calls waiting now" value={depth + 1} />
+          <Counter label="On the stack now" value={depth + 1} />
         </CounterRow>
       </StepCard>
 

@@ -16,7 +16,7 @@ import { Board, PresetRow, SvgTag } from './parts';
 export const JOBS_SUMMARY =
   'Each job takes one time slot and pays only if done by its deadline. Take jobs from the best paid down, each in the latest free slot before its deadline.';
 
-const PRESETS = [
+export const PRESETS = [
   { label: 'Seven jobs', deadlines: '2, 1, 2, 1, 3, 4, 3', profits: '100, 19, 27, 25, 15, 40, 35' },
   { label: 'Textbook: five jobs', deadlines: '2, 1, 2, 1, 3', profits: '100, 19, 27, 25, 15' },
   { label: 'Everyone wants slot 1', deadlines: '1, 1, 1, 1', profits: '20, 50, 10, 40' },
@@ -185,7 +185,7 @@ export function JobsPage() {
         aka="job sequencing"
         summary={JOBS_SUMMARY}
         stats={[
-          { label: 'Time', value: 'O(n × d)' },
+          { label: 'Time', value: 'O(n log n + n × d)' },
           { label: 'Greedy choice', value: 'most profit' },
           { label: 'Each job', value: 'one slot' },
           { label: 'Slot chosen', value: 'latest free' },
@@ -247,7 +247,7 @@ export function JobsPage() {
           'For each job in turn, look at the slot at its deadline. If it is taken, try the one before, and so on. Put the job in the first free slot found.',
           'Choosing the latest free slot keeps the early slots open for later jobs whose deadlines are sooner.',
           'If every slot up to its deadline is taken, skip the job: all the jobs in those slots pay at least as much.',
-          'Each job may scan up to d slots, so the time is O(n × d). A disjoint-set structure can find the free slot faster.',
+          'Sorting takes O(n log n) time, and each of the n jobs may scan up to d slots, where d is the latest deadline: O(n log n + n × d) in all. A disjoint-set structure can find the free slot faster.',
         ]}
       />
     </>

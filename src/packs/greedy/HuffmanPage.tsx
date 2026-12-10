@@ -15,7 +15,7 @@ import { Board, Box, PresetRow, SvgTag } from './parts';
 export const HUFFMAN_SUMMARY =
   'Gives common letters short codes and rare ones long codes, built by joining the two rarest letters again and again. No code starts another, so the bits need no gaps.';
 
-const PRESETS = [
+export const PRESETS = [
   { label: 'abracadabra', message: 'abracadabra' },
   { label: 'One letter is most of it', message: 'aaaaaaaaaaaabbbcd' },
   { label: 'Every letter equally often', message: 'abcdefgh' },
@@ -32,7 +32,6 @@ const letterTone = [
   'border-cipher bg-cipher-soft',
   'border-violet bg-violet-soft',
   'border-cyan bg-cyan-soft',
-  'border-key bg-key-soft',
 ];
 
 const GLIDE = { duration: 0.4, ease: 'easeInOut' } as const;
@@ -214,9 +213,10 @@ export function HuffmanPage() {
           <Legend>
             <Swatch className="bg-plain">Letter (leaf)</Swatch>
             <Swatch className="border border-line-strong bg-raised">Joined node</Swatch>
-            <Swatch className="bg-compare">Two lightest trees</Swatch>
+            <Swatch className="bg-compare">Looked at now: letters, the two lightest trees</Swatch>
             <Swatch className="bg-swap">Just joined</Swatch>
             <Swatch className="bg-done">Path being read</Swatch>
+            <Swatch className="bg-cipher">Letter just decoded</Swatch>
           </Legend>
         }
       >
@@ -254,7 +254,7 @@ export function HuffmanPage() {
                         const now = current?.kind === 'code' ? current.coded - 1 === i : current?.kind === 'count' ? current.counted - 1 === i : false;
                         return (
                           <tr key={symbol} className={cx('border-t border-line transition-colors duration-200', now && 'bg-accent-soft')}>
-                            <td className="py-1.5 pr-3 text-base font-semibold text-ink">{show(symbol)}</td>
+                            <td className="py-1.5 pr-3 text-base font-semibold text-ink">{counted ? show(symbol) : '\u00a0'}</td>
                             <td className="py-1.5 pr-3 text-ink-2">{counted ? trace.counts[i] : ''}</td>
                             <td className="py-1.5 pr-3 font-semibold text-ink">{coded ? trace.codes[i] : ''}</td>
                             <td className="py-1.5 text-ink-2">{coded ? trace.counts[i] * trace.codes[i].length : ''}</td>

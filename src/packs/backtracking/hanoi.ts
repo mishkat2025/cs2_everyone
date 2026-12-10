@@ -104,7 +104,7 @@ export function runHanoi(n: number): HanoiTrace {
     snap(
       'move',
       5,
-      `Back in ${frameName(frame)}: the ${discs(k - 1)} above disc ${k} are now on ${p}, so disc ${k} is free. Move it from ${s} to ${t}.`,
+      `Back in ${frameName(frame)}: ${k === 2 ? 'disc 1, which was above disc 2, is' : `the ${k - 1} discs above disc ${k} are`} now on ${p}, so disc ${k} is free. Move it from ${s} to ${t}.`,
       { disc: k, from: source, to: target },
     );
     hanoi(k - 1, spare, target, source, 6);

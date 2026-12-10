@@ -32,7 +32,7 @@ import { Board, Box, PresetRow, list } from './parts';
 export const FRACTIONAL_SUMMARY =
   'Fill a bag with the most value when items can be cut: take them in order of value per unit of weight and cut the last one to fit. Greedy is best here, unlike the 0/1 version.';
 
-const PRESETS = [
+export const PRESETS = [
   { label: 'Five items', weights: '10, 20, 30, 5, 15', values: '60, 100, 120, 40, 45', capacity: '45' },
   { label: 'Textbook: three items', weights: '10, 20, 30', values: '60, 100, 120', capacity: '50' },
   { label: 'Everything fits', weights: '4, 6, 3', values: '12, 18, 6', capacity: '20' },
@@ -109,7 +109,7 @@ function Picture({ trace, step }: { trace: FractionalTrace; step: FractionalStep
               {`w ${item.weight}`}
             </text>
             <text x={BAR_LEFT + item.weight * unit + 10} y={ROW / 2 - 2} dominantBaseline="central" fontFamily="var(--font-mono)" fontSize={14} fill="var(--ink-2)">
-              {`v ${item.value}${i < rated ? `  ${ratioText(item)} per unit` : ''}`}
+              {`v ${item.value}${i < rated ? `, ${ratioText(item)} per unit` : ''}`}
             </text>
           </motion.g>
         );

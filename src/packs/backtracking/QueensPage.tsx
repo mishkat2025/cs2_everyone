@@ -66,9 +66,16 @@ function QueensBoard({ n, step }: { n: number; step?: QueensStep }) {
     : `An empty ${n} by ${n} board.`;
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto block w-full" style={{ maxWidth: Math.max(380, n * 76), minWidth: 300 }} role="img" aria-label={label}>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="mx-auto block w-full"
+      // Never below 0.65 of its natural size, so the 18-unit labels stay about 12px; small boards fit a phone without scrolling.
+      style={{ maxWidth: Math.max(460, n * 80), minWidth: Math.round(width * 0.65) }}
+      role="img"
+      aria-label={label}
+    >
       {Array.from({ length: n }, (_, i) => (
-        <g key={`labels-${i}`} fontFamily="var(--font-mono)" fontSize={15} fill="var(--muted)" textAnchor="middle" dominantBaseline="central">
+        <g key={`labels-${i}`} fontFamily="var(--font-mono)" fontSize={18} fill="var(--muted)" textAnchor="middle" dominantBaseline="central">
           <text x={x(i) + CELL / 2} y={TOP / 2}>
             {i}
           </text>

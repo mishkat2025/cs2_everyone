@@ -3,7 +3,7 @@
 // it is waiting for and, on the way back up, what it returned. The call stack
 // beside it shows the same calls as frames piled on top of each other.
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, PageHeader, Segmented, StepNote, Swatch, TextField, cx, inputClass } from '../../components/ui';
 import { CallStack } from '../../dsa/CallStack';
 import { CodePanel } from '../../dsa/CodePanel';
@@ -37,7 +37,7 @@ type RowState = 'ghost' | 'running' | 'waiting' | 'returned';
 
 // Written out in full so Tailwind can see the class names.
 const rowClass: Record<RowState, string> = {
-  ghost: 'border-dashed border-line text-muted',
+  ghost: 'border-dashed border-line-strong text-muted',
   running: 'border-compare bg-surface text-ink',
   waiting: 'border-line-strong bg-raised text-ink',
   returned: 'border-done bg-key-soft text-ink',
@@ -61,14 +61,19 @@ function Staircase({ trace, step }: { trace: RecursionTrace; step?: RecursionSte
   };
 
   return (
-    <ol className="m-0 flex min-w-[20rem] list-none flex-col gap-2 p-0" aria-label="The calls of the run, one level deeper on each line">
+    <ol className="m-0 flex min-w-[16rem] list-none flex-col gap-2 p-0" aria-label="The calls of the run, one level deeper on each line">
       {trace.rows.map((row, k) => {
         const s = state(k);
         const value = returned[k];
         const below = returned[k + 1];
         const work = s === 'returned' ? (row.base ? row.waitsFor : `${row.combine(below ?? 0)} = ${value}`) : row.waitsFor;
         return (
-          <li key={row.name} style={{ marginLeft: `${Math.min(k, 10) * 1.25}rem` }}>
+          <li
+            key={row.name}
+            // One step of indent per level: narrower on a phone so ten levels still fit.
+            className="ml-[calc(var(--level)*0.75rem)] sm:ml-[calc(var(--level)*1.25rem)]"
+            style={{ '--level': Math.min(k, 10) } as CSSProperties}
+          >
             <div className={cx('flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border-2 px-3 py-2 transition-colors duration-200', rowClass[s])}>
               <span className="font-mono text-base font-semibold">{row.name}</span>
               <span className={cx('min-w-0 flex-1 font-mono text-base', s === 'ghost' ? 'text-muted' : 'text-ink-2')}>{work}</span>

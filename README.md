@@ -1,41 +1,79 @@
 # CS² for Everyone
 
-**C**omputer **S**cience **C**oncept **S**imulation for everyone: an interactive web app that shows how computer science concepts work, one step at a time. There are two areas so far: cryptography, and data structures and algorithms. Pick a topic, give it some input, and watch each step happen. In the cryptography area you can then switch sides and break it the way an attacker would.
+**C**omputer **S**cience **C**oncept **S**imulation for everyone: an interactive web app that shows how computer science works, one step at a time. It has 149 simulations in four areas: cryptography, security, data structures and algorithms. Pick a topic, give it your own input, and play, pause or rewind every step.
 
-It runs entirely in the browser. There is no backend: every algorithm is plain TypeScript logic.
+It runs entirely in the browser. There is no backend: every algorithm is plain TypeScript logic, and the security demos run against small pretend systems on the page, never the network.
 
 ## What it covers
 
-The classical ciphers follow a university lecture on traditional symmetric-key ciphers (Forouzan, chapter 3).
+### Cryptography
 
-| Family | Topics |
+| Group | Topics |
 |---|---|
-| Monoalphabetic substitution | Additive (Caesar/shift), multiplicative, affine, substitution table |
-| Polyalphabetic substitution | Autokey, Playfair, Vigenère |
-| Transposition | Rail fence, columnar, keyed (permutation key) |
-| Public-key cryptography | RSA, Diffie-Hellman key exchange |
-| Hash functions | SHA-256 |
-| Searching | Linear search, binary search |
-| Sorting | Bubble, selection, insertion, merge, quick and heap sort |
+| Monoalphabetic substitution | Additive cipher, Multiplicative cipher, Affine cipher, Monoalphabetic substitution cipher, Atbash and ROT13 |
+| Polyalphabetic substitution | Autokey cipher, Playfair cipher, Vigenère cipher, Hill cipher |
+| Transposition | Rail fence cipher, Columnar transposition, Keyed transposition cipher |
+| Rotor machines | Enigma machine |
+| Stream ciphers | One-time pad, Linear feedback shift register, RC4, ChaCha20 |
+| Block ciphers | Simplified DES, AES, Block cipher modes |
+| Public-key cryptography | RSA, Diffie-Hellman key exchange, ElGamal encryption, Elliptic curves, Digital signatures |
+| Number theory | Miller-Rabin primality test, Chinese remainder theorem |
+| Secret sharing | Shamir secret sharing |
+| Hashes and integrity | SHA-256 hashing, HMAC, Merkle tree |
+| Breaking ciphers | Breaking Vigenère, Birthday attack, Length extension attack |
 
-Attacks:
+### Security
 
-- **Brute force** on the additive, multiplicative and affine ciphers: every key is tried and the most English-looking result is marked.
-- **Statistical attack** on the additive and substitution ciphers: a letter-frequency chart of the ciphertext next to typical English.
-- **Factoring** a small RSA modulus by trial division to rebuild the private key.
-- **Discrete logarithm by trial** on a small Diffie-Hellman exchange to recover the shared key.
+| Group | Topics |
+|---|---|
+| Passwords | Storing passwords, Rainbow tables, Password strength, Brute force and lockouts |
+| Authentication | One-time codes (TOTP), JSON Web Tokens, Timing attack, Replay attacks and nonces |
+| Web attacks | SQL injection, Cross-site scripting, Cross-site request forgery |
+| Memory safety | Buffer overflow |
+| Networks | TCP handshake and SYN flood, Port scanning, Firewall rules, ARP spoofing, DNS lookup and cache poisoning |
+| Secure channels | TLS handshake, Man in the middle, Certificate chains, Forward secrecy |
+| Encoding and hiding | Base64, Steganography |
+| Error detection | Parity and check digits, Cyclic redundancy check, Hamming code |
 
-The sorting and searching pages draw the array as bars that slide as values move, with running counts of comparisons and moves. Beside the bars, the code is shown as pseudocode or as real Python, Java, C++ or C, and the lines for the current step are highlighted in whichever language is picked. Heap sort also draws the array as the binary tree it stands for, binary search draws the tree of middle positions it can visit, and merge sort and quick sort show their call stack.
+Every attack page has a defence switch, so you can watch the same attack fail once the fix is on.
 
-The data structure pages (stack, queue, linked list, binary search tree and min-heap) take a list of operations such as `push 5, push 3, pop` and carry them out one small step at a time, with the same five-language code panel.
+### Data structures
 
-Breadth-first and depth-first search walk a graph you can edit, and show the queue or stack that decides which node comes next.
+| Group | Topics |
+|---|---|
+| Linear | Stack, Queue, Linked list, Dynamic array, Doubly linked list, Deque, Circular queue, LRU cache, Skip list |
+| Hashing and sets | Hash table: chaining, Hash table: open addressing, Bloom filter, Union-find, Hash set |
+| Trees | Binary search tree, Min-heap (priority queue), Trie, Tree traversals, Max-heap and heapify |
+| Balanced trees | AVL tree, Red-black tree, B-tree |
+| Range queries | Segment tree, Fenwick tree, Sparse table |
 
-Every page has a code panel. The cryptography pages show each cipher, RSA, Diffie-Hellman and SHA-256 as a small program in Python, Java, C++ and C. All of the code samples on the site were compiled and run in all four languages and checked against the simulations.
+### Algorithms
 
-The modern cryptography topics show their working: the extended Euclidean algorithm and square-and-multiply for RSA and Diffie-Hellman, and for SHA-256 the padding, all 64 rounds, and the avalanche effect between two messages. SHA-256 is implemented from scratch and checked against the official test vectors.
+| Group | Topics |
+|---|---|
+| Searching | Linear search, Binary search, Jump search, Interpolation search, Exponential search, Ternary search |
+| Sorting | Bubble sort, Selection sort, Insertion sort, Merge sort, Quick sort, Heap sort, Shell sort, Cocktail shaker sort, Comb sort, Counting sort, Radix sort, Bucket sort |
+| Arrays | Two pointers, Sliding window, Kadane's algorithm, Prefix sums |
+| Graphs | Breadth-first search, Depth-first search, Topological sort, Strongly connected components |
+| Shortest paths | Dijkstra's algorithm, Bellman-Ford, Floyd-Warshall |
+| Spanning trees | Prim's algorithm, Kruskal's algorithm |
+| Grids and mazes | Pathfinding on a grid, A* search, Flood fill, Maze generation |
+| Recursion and backtracking | Recursion and the call stack, Tower of Hanoi, Subsets and permutations, N-Queens, Sudoku solver |
+| Dynamic programming | Fibonacci three ways, Longest common subsequence, Edit distance, 0/1 knapsack, Coin change, Longest increasing subsequence |
+| Strings | Naive string search, Knuth-Morris-Pratt, Rabin-Karp, Boyer-Moore-Horspool, Longest palindrome, Run-length encoding |
+| Greedy | Huffman coding, Activity selection, Fractional knapsack, Job scheduling with deadlines |
+| Numbers | Sieve of Eratosthenes, Euclid's algorithm, Fast exponentiation, Binary and hexadecimal, Two's complement, Square roots by bisection |
+| Geometry | Convex hull, Closest pair of points |
 
-Other features: play, pause and step controls, keyboard shortcuts (arrow keys and space), the lecture's worked examples as one-click presets, a dark theme (default) and a light theme, and a layout that works on phones.
+### On every page
+
+- A picture first: bars that slide, trees that rebalance, grids that fill, packets that cross a wire.
+- Play, pause, step and scrub controls, with the arrow keys and space as shortcuts.
+- Ready-made examples, including the textbook worked examples, and your own input.
+- A code panel with pseudocode and real Python, Java, C++ and C. The lines for the current step light up in whichever language is picked. Every code sample was compiled, run and checked against the simulation.
+- A light and a dark theme, a topic search (Ctrl+K), and a layout that works on phones.
+
+The classical ciphers follow a university lecture on traditional symmetric-key ciphers (Forouzan, chapter 3). The modern ones are checked against the official test vectors (FIPS 180-4 and 197, RFC 2202, 4231, 4648, 6238 and 8439, NIST SP 800-38A).
 
 ## Run it locally
 
@@ -55,7 +93,7 @@ Other commands:
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the tests, which check every cipher against the lecture's worked examples |
+| `npm test` | Runs about 1,600 tests: worked examples, official test vectors, brute-force cross-checks, and a check that every page draws |
 | `npm run build` | Type-checks the code and builds the site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
@@ -63,37 +101,31 @@ Other commands:
 
 ```
 src/
-  ciphers/          The cipher logic. No React here, only functions.
-    types.ts        The shapes of the data every cipher returns
-    util.ts         Small helpers: mod, letter <-> number, key checks
-    additive.ts     One file per cipher ...
-    index.ts        The list of all ciphers
-    code.ts         Each cipher as a small program in Python, Java, C++ and C
-    ciphers.test.ts Tests against the lecture examples
-  attacks/
-    attacks.ts      Brute force, letter counting, English scoring
-  dsa/              Sorting and searching: the algorithms, their code in four languages, their page, and the bar, tree and call-stack views
-  structures/       Data structures: one file each (logic, picture and code), plus the page they share
-  graphs/           Breadth-first and depth-first search, and their page
-  topics.tsx        The one list of every topic, used by the sidebar and the address bar
-  labs/             Cryptography topics with their own page layout
-    numberTheory.ts Primes, modular inverse, fast powers, RSA and Diffie-Hellman
-    sha256.ts       SHA-256, recording every round
-    RsaLab.tsx, DiffieHellmanLab.tsx, HashLab.tsx
-    index.ts        The list of labs
-    code.ts         RSA, Diffie-Hellman and SHA-256 as small programs
-    labs.test.ts
-  hooks/
-    usePlayer.ts    Keeps track of the current step and the play timer
+  topics.tsx        The one list of every topic, grouped into areas; used by the sidebar, search and address bar
+  topic.ts          The shape of a topic: id, name, group, summary, render
+  packs/            The newer topics, one folder per family (24 in all)
+    classical/      Hill, Atbash, Enigma, breaking Vigenère
+    stream/  block/  publickey/  integrity/
+    passwords/  auth/  web/  network/  channels/  encoding/
+    linear/  hashing/  range/  balanced/
+    sorting/  arrays/  graphs/  grid/  backtracking/  dp/  strings/  greedy/  numbers/
+      index.tsx       The pack's list of topics
+      <topic>.ts      The logic: returns every step. No React here.
+      <topic>Code.ts  The code samples in four languages
+      <Topic>Page.tsx The page that plays the steps back
+      <pack>.test.tsx Tests for the logic and a check that each page draws
+  ciphers/          The original letter-by-letter ciphers, their code samples and tests
+  attacks/          Brute force, letter counting, English scoring
+  labs/             RSA, Diffie-Hellman and SHA-256
+  dsa/              The shared array-algorithm page: bars, pointers, extra rows, call stack
+  structures/       The shared operation-list page used by stacks, queues, trees and the rest
+  graphs/           The shared graph picture and editor
+  lib/hash.ts       SHA-256, SHA-1, HMAC and Base64, used by several packs
+  hooks/usePlayer.ts  The current step and the play timer
   components/
-    views/          One visual for each kind of cipher (see below)
-    CipherPage.tsx  The page shared by all classical ciphers
-    AttackPanel.tsx The "Break it" tab
-    StepTimeline.tsx, MathTables.tsx
-    FrequencyChart.tsx
-    PlayerControls.tsx, KeyInputs.tsx, Sidebar.tsx, ui.tsx, Icons.tsx
-  App.tsx           The frame: header, sidebar, and which topic to show
-  index.css         Colours for light and dark mode
+    ui.tsx          The design kit: cards, buttons, tabs, fields, page header, the picture-and-code layout
+    App.tsx, Sidebar.tsx, SearchPalette.tsx, HomePage.tsx, CodePanel.tsx, PlayerControls.tsx ...
+  index.css         The colour tokens for light and dark mode
 ```
 
 ### The main idea: a cipher returns a "trace"
@@ -137,9 +169,16 @@ Pressing play only changes `step`. React redraws the view each time it does.
 
 If it fits one of the four existing views, there is nothing else to do: it appears in the sidebar with a working step-through.
 
-### Adding a topic that is not a letter-by-letter cipher
+### Adding any other topic
 
-RSA, Diffie-Hellman and SHA-256 do not fit the cipher mould, so each is a "lab": a component with its own layout, listed in `src/labs/index.ts`. A lab keeps the same split as the ciphers: the logic lives in a plain `.ts` file that returns its working, and the component only draws it.
+1. Pick the pack folder it belongs in under `src/packs/`, or make a new one with an `index.tsx` that exports `topics`.
+2. Write the logic in a plain `.ts` file that returns the list of steps. Test it against known answers.
+3. Write a page that takes those steps and draws the current one with `usePlayer` and `PlayerControls`, inside the `SimLayout` from `components/ui.tsx`.
+4. Add an entry to the pack's `topics` with an id, name, group and one-line summary. If the group is new, add it to its area in `src/topics.tsx`.
+
+`src/topics.test.tsx` then checks the id is unique, the group is listed, and the page draws.
+
+Two shortcuts: an array algorithm can be an `Algorithm` object that uses the shared bar page in `src/dsa/`, and a structure driven by a list of operations (`push 5, pop`) can use `defineStructure` and the shared page in `src/structures/`.
 
 ## Deploying for free
 
@@ -153,7 +192,8 @@ The build output is a folder of static files, so any static host works.
 
 - Conventions follow the lecture: plaintext is lowercase, ciphertext is uppercase, and everything except the letters a to z is dropped.
 - The lecture's Example 3.13 prints a ciphertext that is one letter short (it skips the last "e" of "message"). The app gives the full 45-letter answer.
-- RSA and Diffie-Hellman use small numbers (moduli below one million) so every step fits on a page and stays exact in JavaScript numbers.
+- RSA, Diffie-Hellman, ElGamal and the elliptic curves use small numbers so every step fits on a page and stays exact in JavaScript numbers.
+- Red-black and B-tree pages show insert and search; delete is left out to keep the code samples short.
 - Everything here is for learning. The classical ciphers can all be broken, the modern ones are shown at toy sizes, and none of it should protect real data.
 
 ## Built with

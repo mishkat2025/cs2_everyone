@@ -19,8 +19,8 @@ export const SIEVE_SUMMARY =
 type Pace = 'single' | 'grouped';
 
 const PACES: { id: Pace; label: string }[] = [
-  { id: 'single', label: 'One number per step' },
-  { id: 'grouped', label: 'All multiples at once' },
+  { id: 'single', label: 'One number' },
+  { id: 'grouped', label: 'All multiples' },
 ];
 
 const PRESETS: { label: string; n: string; pace: Pace }[] = [
@@ -71,7 +71,8 @@ export function SievePage() {
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
           <IntField label="Limit n" value={limit} onChange={setLimit} tone="plain" help={`From ${MIN_LIMIT} to ${MAX_LIMIT}.`} />
           <div className="pb-7">
-            <Segmented label="How much happens in one step" options={PACES} current={pace} onChange={setPace} />
+            <span className="mb-1.5 block text-sm font-medium text-ink">Crossed off in one step</span>
+            <Segmented label="Crossed off in one step" options={PACES} current={pace} onChange={setPace} />
           </div>
         </div>
         {error && <ErrorNote>{error}</ErrorNote>}
@@ -100,7 +101,7 @@ export function SievePage() {
           <div className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={sieveSources} pseudocode={sievePseudocode} line={current?.line ?? -1} />}>
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_17rem]">
+              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_17rem] 2xl:grid-cols-1 min-[1800px]:grid-cols-[minmax(0,1fr)_17rem]">
                 <Board>
                   <SieveGrid n={trace.n} step={current} />
                 </Board>

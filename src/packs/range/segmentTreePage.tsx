@@ -92,7 +92,7 @@ export function SegmentView({ state }: { state: SegState }) {
                 textAnchor="middle"
                 dominantBaseline="central"
                 fontFamily="var(--font-mono)"
-                fontSize={13}
+                fontSize={14}
                 fill={empty || node.tone === 'idle' || node.tone === 'path' || node.tone === 'skip' ? 'var(--muted)' : nodeInk[node.tone]}
               >
                 {node.l === node.r ? `[${node.l}]` : `[${node.l}, ${node.r}]`}
@@ -196,7 +196,6 @@ const commands: CommandDef[] = [
 const config: LabConfig<SegState> = {
   name: 'Segment tree',
   group: 'Range queries',
-  aka: 'interval tree of sums, range tree',
   summary: SEGMENT_SUMMARY,
   stats: [
     { label: 'Build', value: 'O(n)' },

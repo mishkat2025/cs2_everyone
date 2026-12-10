@@ -30,7 +30,7 @@ export interface TrieState {
   words: string[];
 }
 
-export const emptyTrie: TrieState = { nodes: [{ id: 0, letter: '', end: false, tone: 'idle', column: 2, level: 0, lit: false }], columns: 5, levels: 3, words: [] };
+export const emptyTrie: TrieState = { nodes: [{ id: 0, letter: '', end: false, tone: 'idle', column: 2, level: 0, lit: false }], columns: 5, levels: 4, words: [] };
 
 interface Node {
   id: number;

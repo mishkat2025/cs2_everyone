@@ -77,6 +77,13 @@ export interface EuclidTrace {
   steps: EuclidStep[];
 }
 
+/** "a" or "an" before a number said aloud: an 8, an 11, an 18 000, but a 7 and a 110. */
+export function article(n: number): string {
+  const digits = String(n);
+  const eleven = digits.length % 3 === 2 && (digits.startsWith('11') || digits.startsWith('18'));
+  return digits.startsWith('8') || eleven ? 'an' : 'a';
+}
+
 /** Plain gcd, without steps. */
 export function gcd(a: number, b: number): number {
   while (b !== 0) [a, b] = [b, a % b];
@@ -160,7 +167,7 @@ export function runEuclid(aText: string, bText: string, mode: EuclidMode): Eucli
         const left = k === q ? r : big - k * small;
         const partial: Rect = restBefore.w >= restBefore.h ? { ...restBefore, x: restBefore.x + k * small, w: restBefore.w - k * small } : { ...restBefore, y: restBefore.y + k * small, h: restBefore.h - k * small };
         const more = k < q ? `${left} is still at least ${small}, so another fits.` : left === 0 ? 'Nothing is left over.' : `${left} is less than ${small}, so no more fit: q = ${q}.`;
-        push(`Cut a ${small} by ${small} square off the ${big} by ${small} rectangle: square ${k} of ${q}. ${more}`, squareLine, index, from, partial);
+        push(`Cut ${article(small)} ${small} by ${small} square off the ${big} by ${small} rectangle: square ${k} of ${q}. ${more}`, squareLine, index, from, partial);
       }
     } else {
       const from = shown;
@@ -173,7 +180,7 @@ export function runEuclid(aText: string, bText: string, mode: EuclidMode): Eucli
       push(
         r === 0
           ? `${big} = ${q} × ${small} + 0. The squares fill the rectangle exactly, so the remainder is 0. Now a = ${small} and b = 0.`
-          : `${big} = ${q} × ${small} + ${r}. What is left is a ${r} by ${small} rectangle, so now a = ${small} and b = ${r}. Any square that tiles the old rectangle also tiles this one.`,
+          : `${big} = ${q} × ${small} + ${r}. What is left is ${article(r)} ${r} by ${small} rectangle, so now a = ${small} and b = ${r}. Any square that tiles the old rectangle also tiles this one.`,
         3,
         index,
         shown,

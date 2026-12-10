@@ -124,7 +124,7 @@ export function runPower(baseText: string, exponentText: string, modulusText: st
   }
 
   push(
-    `All the bits are read and the exponent reached is ${fmt(exponent)}, so ${base}^${fmt(exponent)} mod ${fmt(modulus)} = ${fmt(result)}. That took ${mults} multiplications; multiplying by ${base} one at a time takes ${fmt(exponent)}.`,
+    `All the bits are read and the exponent reached is ${fmt(exponent)}, so ${base}^${fmt(exponent)} mod ${fmt(modulus)} = ${fmt(result)}. That took ${mults} multiplication${mults === 1 ? '' : 's'}; multiplying by ${base} one at a time takes ${fmt(exponent)}.`,
     6,
     'done',
     -1,

@@ -3,9 +3,11 @@
 
 import type { PackTopic } from '../../topic';
 import { BASES_SUMMARY, BasesPage } from './BasesPage';
+import { BISECTION_SUMMARY, BisectionPage } from './BisectionPage';
 import { EUCLID_SUMMARY, EuclidPage } from './EuclidPage';
 import { POWER_SUMMARY, FastPowerPage } from './FastPowerPage';
 import { SIEVE_SUMMARY, SievePage } from './SievePage';
+import { TWOS_SUMMARY, TwosPage } from './TwosPage';
 
 /** The topics this pack adds to the site, in the order the sidebar lists them. */
 export const topics: PackTopic[] = [
@@ -40,5 +42,21 @@ export const topics: PackTopic[] = [
     summary: BASES_SUMMARY,
     keywords: 'binary hexadecimal hex decimal base 2 base 16 radix conversion bits nibble place value',
     render: () => <BasesPage />,
+  },
+  {
+    id: 'twos-complement',
+    name: "Two's complement",
+    group: 'Numbers',
+    summary: TWOS_SUMMARY,
+    keywords: 'twos complement negative numbers signed binary overflow carry flip bits add one sign bit integer',
+    render: () => <TwosPage />,
+  },
+  {
+    id: 'binary-search-answer',
+    name: 'Square roots by bisection',
+    group: 'Numbers',
+    summary: BISECTION_SUMMARY,
+    keywords: 'square root bisection method integer square root isqrt binary search on the answer numerical methods halving interval',
+    render: () => <BisectionPage />,
   },
 ];

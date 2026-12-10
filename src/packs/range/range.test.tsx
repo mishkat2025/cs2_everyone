@@ -229,6 +229,15 @@ describe('tree traversals', () => {
     expect(steps[steps.length - 1].state.nodes.length).toBe(MAX_LEVEL + 1);
   });
 
+  it('lights the edge into the node an insert has just reached', () => {
+    const steps = runTraversals(opsOf(treeTraversals, 'insert 50, insert 30, insert 20'));
+    // "20 is smaller than 30": the walk has come down 50 to 30, so that edge is lit, and nothing below it yet.
+    const atThirty = steps.find((step) => step.op === 2 && step.line === 1 && step.note.includes('than 30'))!;
+    const lit = atThirty.state.nodes.filter((node) => node.lit).map((node) => node.value);
+    expect(lit).toContain(30);
+    expect(lit).not.toContain(20);
+  });
+
   it('handles an empty tree', () => {
     expect(results(runTraversals(opsOf(treeTraversals, 'inorder, levelorder')))).toEqual(['inorder: (empty)', 'levelorder: (empty)']);
   });

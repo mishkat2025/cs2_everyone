@@ -55,7 +55,7 @@ function Pegs({ n, step, finished }: { n: number; step?: HanoiStep; finished: bo
   const label = `Peg A holds ${describe(pegs[0])}, peg B holds ${describe(pegs[1])}, peg C holds ${describe(pegs[2])}.`;
 
   return (
-    <div role="img" aria-label={label} className="grid min-w-[22rem] grid-cols-3 gap-3 sm:gap-6">
+    <div role="img" aria-label={label} className="grid min-w-[17rem] grid-cols-3 gap-3 sm:gap-6">
       <LayoutGroup>
         {pegs.map((discs, peg) => (
           <div key={PEG_NAMES[peg]} className="flex min-w-0 flex-col items-center">
@@ -158,7 +158,7 @@ export function HanoiPage() {
         <CounterRow>
           <Counter label="Moves" value={`${current?.moves ?? 0} of ${fewestMoves(n)}`} />
           <Counter label="Calls made" value={current?.calls ?? 0} />
-          <Counter label="Calls waiting now" value={current?.frames.length ?? 0} />
+          <Counter label="On the stack now" value={current?.frames.length ?? 0} />
         </CounterRow>
 
         <Panel title="Moves so far" hint="disc, from peg, to peg">

@@ -196,11 +196,11 @@ const config: LabConfig<FenState> = {
   howItWorks: [
     'Positions run from 1 to n. i & −i keeps only the lowest 1 bit of i: 12 = 1100 gives 4 = 0100. Cell tree[i] holds the sum of that many values, ending at position i: tree[12] adds up a[9] to a[12].',
     'So odd positions cover one value, positions like 2, 6 and 10 cover two, 4 and 12 cover four, 8 covers eight. The bars above the array show exactly this.',
-    'A prefix sum starts at i, adds tree[i], then jumps to i − (i & −i): clearing the lowest 1 bit skips exactly the stretch just added. Each jump removes a 1 bit, so there are at most log₂ n jumps.',
-    'Adding v to a[i] goes the other way: add v to tree[i], then jump to i + (i & −i), the next cell whose stretch also holds position i. Again at most log₂ n jumps.',
+    'A prefix sum starts at i, adds tree[i], then jumps to i − (i & −i): clearing the lowest 1 bit skips exactly the stretch just added. Each jump removes a 1 bit, so the loop adds at most log₂ n + 1 cells.',
+    'Adding v to a[i] goes the other way: add v to tree[i], then jump to i + (i & −i), the next cell whose stretch also holds position i. Again at most log₂ n + 1 cells change.',
     'A range sum from l to r is prefix(r) − prefix(l − 1), two short loops.',
     'The build here copies the array, then passes each cell’s total up to its parent i + (i & −i) once, so it takes O(n) rather than n separate adds.',
-    'A Fenwick tree does the same job as a segment tree for sums, with a third of the code and a single array of n numbers.',
+    'A Fenwick tree does the same job as a segment tree for sums and single changes, with shorter code and a single array of n numbers.',
   ],
 };
 

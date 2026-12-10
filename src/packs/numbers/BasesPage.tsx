@@ -208,12 +208,12 @@ function DivisionLadder({ trace, step }: { trace: BaseTrace; step?: BaseStep }) 
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-muted">{trace.value === 0 ? '0 needs no division.' : 'Each division adds a row.'}</p>
       ) : (
-        <ol className="m-0 flex list-none flex-col gap-1 p-0">
+        <ol className="scroll-thin m-0 flex list-none flex-col gap-1 overflow-x-auto p-0">
           {rows.map((row, index) => {
             const now = step?.line === 3 && index === rows.length - 1;
             return (
-              <li key={index} className={cx('flex items-center gap-3 rounded-md border px-2 py-1 font-mono text-base text-ink tabular-nums transition-colors duration-200', now ? 'border-compare bg-compare/20' : 'border-transparent')}>
-                <span className="w-44 text-ink-2">
+              <li key={index} className={cx('flex w-max min-w-full items-center gap-3 rounded-md border px-2 py-1 font-mono text-base text-ink tabular-nums transition-colors duration-200', now ? 'border-compare bg-compare/20' : 'border-transparent')}>
+                <span className="w-52 shrink-0 whitespace-nowrap text-ink-2">
                   {fmt(row.n)} ÷ 2 = {fmt(row.q)}
                 </span>
                 <span className="text-sm text-muted">remainder</span>
