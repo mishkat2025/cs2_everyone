@@ -1,0 +1,7039 @@
+{
+  "generatedBy": "docs/audit/extract-catalog.test.tsx",
+  "totalTopics": 149,
+  "areas": [
+    {
+      "id": "crypto",
+      "name": "Cryptography",
+      "groups": [
+        {
+          "name": "Monoalphabetic substitution",
+          "topics": 5
+        },
+        {
+          "name": "Polyalphabetic substitution",
+          "topics": 4
+        },
+        {
+          "name": "Transposition",
+          "topics": 3
+        },
+        {
+          "name": "Rotor machines",
+          "topics": 1
+        },
+        {
+          "name": "Stream ciphers",
+          "topics": 4
+        },
+        {
+          "name": "Block ciphers",
+          "topics": 3
+        },
+        {
+          "name": "Public-key cryptography",
+          "topics": 5
+        },
+        {
+          "name": "Number theory",
+          "topics": 2
+        },
+        {
+          "name": "Secret sharing",
+          "topics": 1
+        },
+        {
+          "name": "Hashes and integrity",
+          "topics": 3
+        },
+        {
+          "name": "Breaking ciphers",
+          "topics": 3
+        }
+      ],
+      "topics": 34
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "groups": [
+        {
+          "name": "Passwords",
+          "topics": 4
+        },
+        {
+          "name": "Authentication",
+          "topics": 4
+        },
+        {
+          "name": "Web attacks",
+          "topics": 3
+        },
+        {
+          "name": "Memory safety",
+          "topics": 1
+        },
+        {
+          "name": "Networks",
+          "topics": 5
+        },
+        {
+          "name": "Secure channels",
+          "topics": 4
+        },
+        {
+          "name": "Encoding and hiding",
+          "topics": 2
+        },
+        {
+          "name": "Error detection",
+          "topics": 3
+        }
+      ],
+      "topics": 26
+    },
+    {
+      "id": "structures",
+      "name": "Data structures",
+      "groups": [
+        {
+          "name": "Linear",
+          "topics": 9
+        },
+        {
+          "name": "Hashing and sets",
+          "topics": 5
+        },
+        {
+          "name": "Trees",
+          "topics": 5
+        },
+        {
+          "name": "Balanced trees",
+          "topics": 3
+        },
+        {
+          "name": "Range queries",
+          "topics": 3
+        }
+      ],
+      "topics": 25
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms",
+      "groups": [
+        {
+          "name": "Searching",
+          "topics": 6
+        },
+        {
+          "name": "Sorting",
+          "topics": 12
+        },
+        {
+          "name": "Arrays",
+          "topics": 4
+        },
+        {
+          "name": "Graphs",
+          "topics": 4
+        },
+        {
+          "name": "Shortest paths",
+          "topics": 3
+        },
+        {
+          "name": "Spanning trees",
+          "topics": 2
+        },
+        {
+          "name": "Grids and mazes",
+          "topics": 4
+        },
+        {
+          "name": "Recursion and backtracking",
+          "topics": 5
+        },
+        {
+          "name": "Dynamic programming",
+          "topics": 6
+        },
+        {
+          "name": "Strings",
+          "topics": 6
+        },
+        {
+          "name": "Greedy",
+          "topics": 4
+        },
+        {
+          "name": "Numbers",
+          "topics": 6
+        },
+        {
+          "name": "Geometry",
+          "topics": 2
+        }
+      ],
+      "topics": 64
+    }
+  ],
+  "topics": [
+    {
+      "id": "additive",
+      "area": "crypto",
+      "group": "Monoalphabetic substitution",
+      "name": "Additive cipher",
+      "summary": "Every letter is moved the same number of places along the alphabet. The key is that number, from 0 to 25. Julius Caesar used a key of 3.",
+      "route": "/#additive",
+      "source": "src/ciphers",
+      "htmlBytes": 37704,
+      "player": {
+        "calls": 1,
+        "steps": [
+          5
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "multiplicative",
+      "area": "crypto",
+      "group": "Monoalphabetic substitution",
+      "name": "Multiplicative cipher",
+      "summary": "Every letter is multiplied by the key. Only 12 keys work, because the key needs a multiplicative inverse modulo 26 for decryption to be possible.",
+      "route": "/#multiplicative",
+      "source": "src/ciphers",
+      "htmlBytes": 40341,
+      "player": {
+        "calls": 1,
+        "steps": [
+          5
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 2,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "affine",
+      "area": "crypto",
+      "group": "Monoalphabetic substitution",
+      "name": "Affine cipher",
+      "summary": "A multiplicative cipher followed by an additive cipher. The key is a pair: k₁ multiplies and k₂ adds. That gives 12 × 26 = 312 possible keys.",
+      "route": "/#affine",
+      "source": "src/ciphers",
+      "htmlBytes": 40848,
+      "player": {
+        "calls": 1,
+        "steps": [
+          5
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 2,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "substitution",
+      "area": "crypto",
+      "group": "Monoalphabetic substitution",
+      "name": "Monoalphabetic substitution cipher",
+      "summary": "Alice and Bob agree on a table that maps each plaintext letter to a ciphertext letter. The key is the whole table, so there are 26! possible keys, far too many to try one by one.",
+      "route": "/#substitution",
+      "source": "src/ciphers",
+      "htmlBytes": 47125,
+      "player": {
+        "calls": 1,
+        "steps": [
+          45
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "atbash",
+      "area": "crypto",
+      "group": "Monoalphabetic substitution",
+      "name": "Atbash and ROT13",
+      "summary": "Two keyless ciphers that undo themselves: Atbash mirrors the alphabet and ROT13 shifts it half way round. Run either one twice and the message comes back.",
+      "route": "/#atbash",
+      "source": "src/packs/classical",
+      "htmlBytes": 60633,
+      "player": {
+        "calls": 1,
+        "steps": [
+          22
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 2,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 2,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "autokey",
+      "area": "crypto",
+      "group": "Polyalphabetic substitution",
+      "name": "Autokey cipher",
+      "summary": "An additive cipher whose key changes for every letter. The first key is agreed in advance; after that, each plaintext letter becomes the key for the next one.",
+      "route": "/#autokey",
+      "source": "src/ciphers",
+      "htmlBytes": 47172,
+      "player": {
+        "calls": 1,
+        "steps": [
+          13
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "playfair",
+      "area": "crypto",
+      "group": "Polyalphabetic substitution",
+      "name": "Playfair cipher",
+      "summary": "Letters are encrypted two at a time using a 5×5 key square. Where the two letters sit in the square decides which rule applies.",
+      "route": "/#playfair",
+      "source": "src/ciphers",
+      "htmlBytes": 43321,
+      "player": {
+        "calls": 1,
+        "steps": [
+          6
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 14,
+        "svgNonIcon": 14,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "vigenere",
+      "area": "crypto",
+      "group": "Polyalphabetic substitution",
+      "name": "Vigenère cipher",
+      "summary": "A keyword is repeated along the message, and each letter is shifted by the keyword letter above it. It is several additive ciphers taking turns.",
+      "route": "/#vigenere",
+      "source": "src/ciphers",
+      "htmlBytes": 49343,
+      "player": {
+        "calls": 1,
+        "steps": [
+          14
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hill-cipher",
+      "area": "crypto",
+      "group": "Polyalphabetic substitution",
+      "name": "Hill cipher",
+      "summary": "Blocks of letters are multiplied by a key matrix modulo 26, so each letter of a block changes the whole result. Simple algebra, and broken by it too.",
+      "route": "/#hill-cipher",
+      "source": "src/packs/classical",
+      "htmlBytes": 42449,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 4,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "rail-fence",
+      "area": "crypto",
+      "group": "Transposition",
+      "name": "Rail fence cipher",
+      "summary": "The letters are not replaced, only moved. The message is written in a zigzag across two or more rows, then read off one row at a time.",
+      "route": "/#rail-fence",
+      "source": "src/ciphers",
+      "htmlBytes": 27743,
+      "player": {
+        "calls": 1,
+        "steps": [
+          30
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 2,
+        "buttons": 17,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "columnar",
+      "area": "crypto",
+      "group": "Transposition",
+      "name": "Columnar transposition",
+      "summary": "The message is written row by row into a table with an agreed number of columns, then read off column by column.",
+      "route": "/#columnar",
+      "source": "src/ciphers",
+      "htmlBytes": 26160,
+      "player": {
+        "calls": 1,
+        "steps": [
+          30
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 2,
+        "buttons": 16,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "keyed-transposition",
+      "area": "crypto",
+      "group": "Transposition",
+      "name": "Keyed transposition cipher",
+      "summary": "The message is cut into blocks of a fixed size, and the letters inside every block are shuffled in the same way. The key is the shuffle.",
+      "route": "/#keyed-transposition",
+      "source": "src/ciphers",
+      "htmlBytes": 32174,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 13,
+        "svgNonIcon": 13,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "enigma",
+      "area": "crypto",
+      "group": "Rotor machines",
+      "name": "Enigma machine",
+      "summary": "The German rotor machine of the Second World War. Every key press turns the rotors, so each letter gets a new substitution, and the same settings both lock and unlock.",
+      "route": "/#enigma",
+      "source": "src/packs/classical",
+      "htmlBytes": 72351,
+      "player": {
+        "calls": 1,
+        "steps": [
+          40
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 5,
+        "number": 0,
+        "range": 2,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 4,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "one-time-pad",
+      "area": "crypto",
+      "group": "Stream ciphers",
+      "name": "One-time pad",
+      "summary": "XOR every message bit with a random pad bit. Unbreakable when the pad is as long as the message and used once, and easy to break when it is used twice.",
+      "route": "/#one-time-pad",
+      "source": "src/packs/stream",
+      "htmlBytes": 82788,
+      "player": {
+        "calls": 1,
+        "steps": [
+          46
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 6,
+        "number": 0,
+        "range": 2,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 33,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 2,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "lfsr",
+      "area": "crypto",
+      "group": "Stream ciphers",
+      "name": "Linear feedback shift register",
+      "summary": "A row of bits that shifts on every clock and feeds an XOR of its taps back in. It makes a long keystream from a few bits, and shows why linear is not secure.",
+      "route": "/#lfsr",
+      "source": "src/packs/stream",
+      "htmlBytes": 38222,
+      "player": {
+        "calls": 1,
+        "steps": [
+          19
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 4,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 2,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "rc4",
+      "area": "crypto",
+      "group": "Stream ciphers",
+      "name": "RC4",
+      "summary": "A shuffled list of 0 to 255 that the key stirs, then stirs again for every keystream byte. Fast and once everywhere, it is now broken and no longer used.",
+      "route": "/#rc4",
+      "source": "src/packs/stream",
+      "htmlBytes": 44708,
+      "player": {
+        "calls": 1,
+        "steps": [
+          34
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 26,
+        "pressedToggles": 8,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 2,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "chacha20",
+      "area": "crypto",
+      "group": "Stream ciphers",
+      "name": "ChaCha20",
+      "summary": "A 4 by 4 grid of words holding the key, a counter and a nonce, stirred by 20 rounds of add, XOR and rotate into 64 bytes of keystream. Used in TLS 1.3 and WireGuard.",
+      "route": "/#chacha20",
+      "source": "src/packs/stream",
+      "htmlBytes": 99540,
+      "player": {
+        "calls": 1,
+        "steps": [
+          41
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 4,
+        "number": 1,
+        "range": 2,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 3,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "s-des",
+      "area": "crypto",
+      "group": "Block ciphers",
+      "name": "Simplified DES",
+      "summary": "The classroom DES: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
+      "route": "/#s-des",
+      "source": "src/packs/block",
+      "htmlBytes": 96669,
+      "player": {
+        "calls": 1,
+        "steps": [
+          18
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 13,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "aes",
+      "area": "crypto",
+      "group": "Block ciphers",
+      "name": "AES",
+      "summary": "The block cipher behind most encrypted traffic today. Watch 16 bytes go through the key expansion and 10 rounds of SubBytes, ShiftRows, MixColumns and AddRoundKey.",
+      "route": "/#aes",
+      "source": "src/packs/block",
+      "htmlBytes": 37145,
+      "player": {
+        "calls": 1,
+        "steps": [
+          57
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "block-modes",
+      "area": "crypto",
+      "group": "Block ciphers",
+      "name": "Block cipher modes",
+      "summary": "ECB, CBC and CTR: three ways to use a 16-byte block cipher on a longer message. See why ECB leaks the picture while CBC and CTR hide it.",
+      "route": "/#block-modes",
+      "source": "src/packs/block",
+      "htmlBytes": 108480,
+      "player": {
+        "calls": 1,
+        "steps": [
+          10
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 3,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 3,
+        "buttons": 20,
+        "pressedToggles": 3,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 5,
+        "liveRegion": 1,
+        "roleImg": 17,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "rsa",
+      "area": "crypto",
+      "group": "Public-key cryptography",
+      "name": "RSA",
+      "summary": "Two keys made from two primes: anyone can lock a message with the public key, and only the private key opens it.",
+      "route": "/#rsa",
+      "source": "src/labs",
+      "htmlBytes": 42106,
+      "player": {
+        "calls": 1,
+        "steps": [
+          8
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 4,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 23,
+        "pressedToggles": 0,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "diffie-hellman",
+      "area": "crypto",
+      "group": "Public-key cryptography",
+      "name": "Diffie-Hellman key exchange",
+      "summary": "Two people agree on a shared secret over a line that anyone can listen to, without ever sending the secret.",
+      "route": "/#diffie-hellman",
+      "source": "src/labs",
+      "htmlBytes": 30333,
+      "player": {
+        "calls": 1,
+        "steps": [
+          8
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 4,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 6
+      },
+      "picture": {
+        "svg": 10,
+        "svgNonIcon": 10,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "elgamal",
+      "area": "crypto",
+      "group": "Public-key cryptography",
+      "name": "ElGamal encryption",
+      "summary": "Public-key encryption built on Diffie-Hellman. A fresh random number goes into every message, so the same message never encrypts the same way twice.",
+      "route": "/#elgamal",
+      "source": "src/packs/publickey",
+      "htmlBytes": 52237,
+      "player": {
+        "calls": 1,
+        "steps": [
+          39
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 6,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 10,
+        "liveRegion": 2,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "elliptic-curves",
+      "area": "crypto",
+      "group": "Public-key cryptography",
+      "name": "Elliptic curves",
+      "summary": "Points on a curve over a small prime field can be added together. See every point on a grid, add and double them, and run a key exchange on the curve.",
+      "route": "/#elliptic-curves",
+      "source": "src/packs/publickey",
+      "htmlBytes": 58227,
+      "player": {
+        "calls": 2,
+        "steps": [
+          6,
+          5
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 5,
+        "range": 2,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 5,
+        "buttons": 24,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 13,
+        "svgNonIcon": 13,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "digital-signatures",
+      "area": "crypto",
+      "group": "Public-key cryptography",
+      "name": "Digital signatures",
+      "summary": "A number only the private key can make and anyone can check with the public key. It shows a message has not changed since it was signed, and who signed it.",
+      "route": "/#digital-signatures",
+      "source": "src/packs/publickey",
+      "htmlBytes": 54344,
+      "player": {
+        "calls": 1,
+        "steps": [
+          31
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 5,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "miller-rabin",
+      "area": "crypto",
+      "group": "Number theory",
+      "name": "Miller-Rabin primality test",
+      "summary": "Decides whether a large number is prime without factoring it, by squaring towards n − 1. It is how every RSA key finds its primes.",
+      "route": "/#miller-rabin",
+      "source": "src/packs/publickey",
+      "htmlBytes": 125381,
+      "player": {
+        "calls": 1,
+        "steps": [
+          13
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "chinese-remainder",
+      "area": "crypto",
+      "group": "Number theory",
+      "name": "Chinese remainder theorem",
+      "summary": "Rebuilds a number from its remainders after dividing by a few coprime moduli. RSA uses it to decrypt with p and q separately, about four times faster.",
+      "route": "/#chinese-remainder",
+      "source": "src/packs/publickey",
+      "htmlBytes": 74971,
+      "player": {
+        "calls": 1,
+        "steps": [
+          13
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 10,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 3,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 10,
+        "svgNonIcon": 10,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 4,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "secret-sharing",
+      "area": "crypto",
+      "group": "Secret sharing",
+      "name": "Shamir secret sharing",
+      "summary": "Splits a secret into n shares so that any k of them rebuild it and fewer reveal nothing. Each share is a point on a random polynomial.",
+      "route": "/#secret-sharing",
+      "source": "src/packs/publickey",
+      "htmlBytes": 61198,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 2,
+        "range": 2,
+        "checkbox": 5,
+        "textarea": 0,
+        "select": 4,
+        "buttons": 48,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sha-256",
+      "area": "crypto",
+      "group": "Hashes and integrity",
+      "name": "SHA-256 hashing",
+      "summary": "Turns a message of any length into a 256-bit fingerprint. Change one letter and about half the bits flip.",
+      "route": "/#sha-256",
+      "source": "src/labs",
+      "htmlBytes": 127562,
+      "player": {
+        "calls": 1,
+        "steps": [
+          64
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 14,
+        "pressedToggles": 0,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 2,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hmac",
+      "area": "crypto",
+      "group": "Hashes and integrity",
+      "name": "HMAC",
+      "summary": "A tag made from a message and a secret key with two rounds of hashing. It proves a message is genuine and unchanged to anyone who holds the same key.",
+      "route": "/#hmac",
+      "source": "src/packs/integrity",
+      "htmlBytes": 97809,
+      "player": {
+        "calls": 1,
+        "steps": [
+          17
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 3,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 10,
+        "svgNonIcon": 10,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 11,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "merkle-tree",
+      "area": "crypto",
+      "group": "Hashes and integrity",
+      "name": "Merkle tree",
+      "summary": "A tree of hashes whose single root stands for a whole list. Any item can be proved to be in the list with a few hashes. Used by Git, Bitcoin and certificate logs.",
+      "route": "/#merkle-tree",
+      "source": "src/packs/integrity",
+      "htmlBytes": 40653,
+      "player": {
+        "calls": 1,
+        "steps": [
+          21
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 6,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 20,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "vigenere-attack",
+      "area": "crypto",
+      "group": "Breaking ciphers",
+      "name": "Breaking Vigenère",
+      "summary": "How the \"unbreakable\" Vigenère cipher falls: repeated sequences and the index of coincidence give the key length, then letter counting finds each key letter.",
+      "route": "/#vigenere-attack",
+      "source": "src/packs/classical",
+      "htmlBytes": 125676,
+      "player": {
+        "calls": 1,
+        "steps": [
+          26
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 2,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 3,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "birthday-attack",
+      "area": "crypto",
+      "group": "Breaking ciphers",
+      "name": "Birthday attack",
+      "summary": "Two messages with the same hash turn up after about 2^(n/2) tries, not 2^n. This is why a hash needs twice as many bits as the security it promises.",
+      "route": "/#birthday-attack",
+      "source": "src/packs/integrity",
+      "htmlBytes": 35244,
+      "player": {
+        "calls": 1,
+        "steps": [
+          34
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 2,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 2,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "length-extension",
+      "area": "crypto",
+      "group": "Breaking ciphers",
+      "name": "Length extension attack",
+      "summary": "Why SHA-256(secret + message) is a bad tag: an attacker who sees the tag can carry the hash on and sign extra text without the secret. HMAC stops it.",
+      "route": "/#length-extension",
+      "source": "src/packs/integrity",
+      "htmlBytes": 75269,
+      "player": {
+        "calls": 1,
+        "steps": [
+          10
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 3,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 22,
+        "pressedToggles": 2,
+        "tabs": 9
+      },
+      "picture": {
+        "svg": 9,
+        "svgNonIcon": 9,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 8,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "password-storage",
+      "area": "security",
+      "group": "Passwords",
+      "name": "Storing passwords",
+      "summary": "A stolen user table kept as plain text, a fast hash, a salted hash and a slow salted hash. See how much work each one leaves a thief.",
+      "route": "/#password-storage",
+      "source": "src/packs/passwords",
+      "htmlBytes": 35639,
+      "player": {
+        "calls": 1,
+        "steps": [
+          13
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 23,
+        "pressedToggles": 7,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "rainbow-tables",
+      "area": "security",
+      "group": "Passwords",
+      "name": "Rainbow tables",
+      "summary": "Chains of hashes that let a thief look stolen password hashes up instead of guessing, trading memory for time. A salt makes them useless.",
+      "route": "/#rainbow-tables",
+      "source": "src/packs/passwords",
+      "htmlBytes": 48603,
+      "player": {
+        "calls": 1,
+        "steps": [
+          21
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "password-strength",
+      "area": "security",
+      "group": "Passwords",
+      "name": "Password strength",
+      "summary": "Count the bits a password is worth, then see how words, keyboard runs and years cut them down, and how long each guessing speed needs.",
+      "route": "/#password-strength",
+      "source": "src/packs/passwords",
+      "htmlBytes": 73661,
+      "player": {
+        "calls": 1,
+        "steps": [
+          24
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 6,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "brute-force",
+      "area": "security",
+      "group": "Passwords",
+      "name": "Brute force and lockouts",
+      "summary": "An attacker tries every PIN at a pretend login. Switch on a lockout, a growing delay or a rate limit and watch the same attack stall.",
+      "route": "/#brute-force",
+      "source": "src/packs/passwords",
+      "htmlBytes": 210632,
+      "player": {
+        "calls": 1,
+        "steps": [
+          28
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 27,
+        "pressedToggles": 10,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "totp",
+      "area": "security",
+      "group": "Authentication",
+      "name": "One-time codes (TOTP)",
+      "summary": "The six digits of an authenticator app: a shared secret and the clock go through HMAC-SHA1 and are cut down to a code that changes every 30 seconds.",
+      "route": "/#totp",
+      "source": "src/packs/auth",
+      "htmlBytes": 58724,
+      "player": {
+        "calls": 1,
+        "steps": [
+          10
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 2,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 26,
+        "pressedToggles": 5,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "jwt",
+      "area": "security",
+      "group": "Authentication",
+      "name": "JSON Web Tokens",
+      "summary": "A login token in three parts: header, payload and an HMAC signature. Edit the payload and the signature stops matching; see the classic mistakes that let forgeries in.",
+      "route": "/#jwt",
+      "source": "src/packs/auth",
+      "htmlBytes": 47445,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 3,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 24,
+        "pressedToggles": 7,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "timing-attack",
+      "area": "security",
+      "group": "Authentication",
+      "name": "Timing attack",
+      "summary": "A token check that stops at the first wrong byte answers a little later when more of the guess is right. Time it and the secret falls one byte at a time.",
+      "route": "/#timing-attack",
+      "source": "src/packs/auth",
+      "htmlBytes": 36945,
+      "player": {
+        "calls": 1,
+        "steps": [
+          67
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 28,
+        "pressedToggles": 2,
+        "tabs": 13
+      },
+      "picture": {
+        "svg": 9,
+        "svgNonIcon": 9,
+        "table": 3,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "replay-attack",
+      "area": "security",
+      "group": "Authentication",
+      "name": "Replay attacks and nonces",
+      "summary": "An eavesdropper records a valid message and sends it again. A fresh random challenge, a timestamp or a counter makes each message usable only once.",
+      "route": "/#replay-attack",
+      "source": "src/packs/auth",
+      "htmlBytes": 24485,
+      "player": {
+        "calls": 1,
+        "steps": [
+          9
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 8,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 0,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sql-injection",
+      "area": "security",
+      "group": "Web attacks",
+      "name": "SQL injection",
+      "summary": "A login form that glues your input into a database query lets you rewrite the query. Watch a quote mark log in without a password, then watch placeholders stop it.",
+      "route": "/#sql-injection",
+      "source": "src/packs/web",
+      "htmlBytes": 36750,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 28,
+        "pressedToggles": 2,
+        "tabs": 13
+      },
+      "picture": {
+        "svg": 9,
+        "svgNonIcon": 9,
+        "table": 3,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "xss",
+      "area": "security",
+      "group": "Web attacks",
+      "name": "Cross-site scripting",
+      "summary": "A comment pasted into a page as it was typed can carry a script that runs in every reader's browser. Watch it steal a session, then watch escaping turn it into text.",
+      "route": "/#xss",
+      "source": "src/packs/web",
+      "htmlBytes": 31245,
+      "player": {
+        "calls": 1,
+        "steps": [
+          17
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 29,
+        "pressedToggles": 3,
+        "tabs": 13
+      },
+      "picture": {
+        "svg": 9,
+        "svgNonIcon": 9,
+        "table": 3,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "csrf",
+      "area": "security",
+      "group": "Web attacks",
+      "name": "Cross-site request forgery",
+      "summary": "Another site can make your browser send a request to your bank, and the browser attaches your bank cookie. Watch a forged transfer, then stop it with a token or SameSite.",
+      "route": "/#csrf",
+      "source": "src/packs/web",
+      "htmlBytes": 41949,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 35,
+        "pressedToggles": 8,
+        "tabs": 13
+      },
+      "picture": {
+        "svg": 9,
+        "svgNonIcon": 9,
+        "table": 3,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "buffer-overflow",
+      "area": "security",
+      "group": "Memory safety",
+      "name": "Buffer overflow",
+      "summary": "A copy into an 8-byte buffer that never checks the end runs on into the return address. Watch it send a program somewhere else, then stop it with a bounds check or a canary.",
+      "route": "/#buffer-overflow",
+      "source": "src/packs/web",
+      "htmlBytes": 47062,
+      "player": {
+        "calls": 1,
+        "steps": [
+          24
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 31,
+        "pressedToggles": 4,
+        "tabs": 13
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 3,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "tcp-handshake",
+      "area": "security",
+      "group": "Networks",
+      "name": "TCP handshake and SYN flood",
+      "summary": "How TCP opens a connection with three segments, how a flood of fake openings fills the server's queue, and how SYN cookies keep it working.",
+      "route": "/#tcp-handshake",
+      "source": "src/packs/network",
+      "htmlBytes": 20839,
+      "player": {
+        "calls": 1,
+        "steps": [
+          18
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 3,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 11,
+        "pressedToggles": 2,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 0,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 4,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "port-scanning",
+      "area": "security",
+      "group": "Networks",
+      "name": "Port scanning",
+      "summary": "Knocking on every numbered port of a pretend host to see which services answer. Compares connect and SYN scans, what the defender sees, and how to show less.",
+      "route": "/#port-scanning",
+      "source": "src/packs/network",
+      "htmlBytes": 41650,
+      "player": {
+        "calls": 1,
+        "steps": [
+          37
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 29,
+        "pressedToggles": 8,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 0,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 7,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "firewall",
+      "area": "security",
+      "group": "Networks",
+      "name": "Firewall rules",
+      "summary": "An ordered table of rules where the first match decides whether a packet gets in. Reorder the rules and watch a shadowed rule, or a leaky default, let the wrong packet through.",
+      "route": "/#firewall",
+      "source": "src/packs/network",
+      "htmlBytes": 38024,
+      "player": {
+        "calls": 1,
+        "steps": [
+          40
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 30,
+        "pressedToggles": 4,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 14,
+        "svgNonIcon": 14,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "arp-spoofing",
+      "area": "security",
+      "group": "Networks",
+      "name": "ARP spoofing",
+      "summary": "Machines on a local network find each other by asking out loud and believing any answer. Forged answers send the traffic through an attacker, unless the switch checks them.",
+      "route": "/#arp-spoofing",
+      "source": "src/packs/network",
+      "htmlBytes": 28525,
+      "player": {
+        "calls": 1,
+        "steps": [
+          12
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 6,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 22,
+        "svgNonIcon": 22,
+        "table": 0,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "dns-poisoning",
+      "area": "security",
+      "group": "Networks",
+      "name": "DNS lookup and cache poisoning",
+      "summary": "How a resolver turns a name into an address by asking down a chain of servers, and how forged answers that guess the right ID poison its cache for everyone.",
+      "route": "/#dns-poisoning",
+      "source": "src/packs/network",
+      "htmlBytes": 26434,
+      "player": {
+        "calls": 1,
+        "steps": [
+          27
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 3,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 14,
+        "pressedToggles": 4,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 0,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "tls-handshake",
+      "area": "security",
+      "group": "Secure channels",
+      "name": "TLS handshake",
+      "summary": "How a browser and a server agree on a fresh key and check who is who, one message at a time. Everything after the first two messages is encrypted.",
+      "route": "/#tls-handshake",
+      "source": "src/packs/channels",
+      "htmlBytes": 38214,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 4,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 3,
+        "tabs": 0
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 0,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "man-in-the-middle",
+      "area": "security",
+      "group": "Secure channels",
+      "name": "Man in the middle",
+      "summary": "An attacker on the wire swaps in her own key-exchange values and ends up sharing one key with each side. Signed key shares catch the swap.",
+      "route": "/#man-in-the-middle",
+      "source": "src/packs/channels",
+      "htmlBytes": 46328,
+      "player": {
+        "calls": 1,
+        "steps": [
+          16
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 5,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 2,
+        "tabs": 4
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": false,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "certificate-chain",
+      "area": "security",
+      "group": "Secure channels",
+      "name": "Certificate chains",
+      "summary": "How a browser decides to trust a site: it follows signatures from the site certificate up to a root it already has, checking names and dates on the way.",
+      "route": "/#certificate-chain",
+      "source": "src/packs/channels",
+      "htmlBytes": 29034,
+      "player": {
+        "calls": 1,
+        "steps": [
+          12
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "forward-secrecy",
+      "area": "security",
+      "group": "Secure channels",
+      "name": "Forward secrecy",
+      "summary": "Why a key stolen today should not unlock traffic recorded last year: fresh Diffie-Hellman keys per session, compared with sending the key under RSA.",
+      "route": "/#forward-secrecy",
+      "source": "src/packs/channels",
+      "htmlBytes": 49633,
+      "player": {
+        "calls": 1,
+        "steps": [
+          17
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 3,
+        "number": 3,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 22,
+        "pressedToggles": 5,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 6,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "base64",
+      "area": "security",
+      "group": "Encoding and hiding",
+      "name": "Base64",
+      "summary": "Writes any bytes with 64 safe characters: three bytes become four letters. It is a change of spelling, not a lock, so anyone can turn it back.",
+      "route": "/#base64",
+      "source": "src/packs/encoding",
+      "htmlBytes": 56224,
+      "player": {
+        "calls": 1,
+        "steps": [
+          21
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "steganography",
+      "area": "security",
+      "group": "Encoding and hiding",
+      "name": "Steganography",
+      "summary": "Hides a message in the lowest bits of a picture, where no eye can see the change. Hiding is not encrypting: whoever finds it can read it.",
+      "route": "/#steganography",
+      "source": "src/packs/encoding",
+      "htmlBytes": 220376,
+      "player": {
+        "calls": 1,
+        "steps": [
+          66
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 12,
+        "svgNonIcon": 12,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 6,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "check-digits",
+      "area": "security",
+      "group": "Error detection",
+      "name": "Parity and check digits",
+      "summary": "One extra bit or digit, worked out from the rest, lets the receiver notice a slip. Parity guards bytes, and the Luhn digit guards card numbers.",
+      "route": "/#check-digits",
+      "source": "src/packs/encoding",
+      "htmlBytes": 34766,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 30,
+        "pressedToggles": 13,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "crc",
+      "area": "security",
+      "group": "Error detection",
+      "name": "Cyclic redundancy check",
+      "summary": "Divides the message bits by a fixed pattern with XOR and sends the remainder along. Networks and file formats use it to catch bursts of damaged bits.",
+      "route": "/#crc",
+      "source": "src/packs/encoding",
+      "htmlBytes": 38359,
+      "player": {
+        "calls": 1,
+        "steps": [
+          33
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 35,
+        "pressedToggles": 17,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hamming-code",
+      "area": "security",
+      "group": "Error detection",
+      "name": "Hamming code",
+      "summary": "Three parity bits in overlapping groups guard four data bits. When one bit flips, the failing groups spell out its position, so it can be put right.",
+      "route": "/#hamming-code",
+      "source": "src/packs/encoding",
+      "htmlBytes": 41442,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 26,
+        "pressedToggles": 9,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "stack",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Stack",
+      "summary": "A stack is a pile: the last value put on is the first one taken off (last in, first out). Function calls, undo buttons and depth-first search all run on a stack.",
+      "route": "/#stack",
+      "source": "src/structures",
+      "htmlBytes": 21440,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "queue",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Queue",
+      "summary": "A queue is a line: the first value to join is the first to leave (first in, first out). Printers, message buffers and breadth-first search all run on a queue.",
+      "route": "/#queue",
+      "source": "src/structures",
+      "htmlBytes": 23356,
+      "player": {
+        "calls": 1,
+        "steps": [
+          15
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "linked-list",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Linked list",
+      "summary": "A chain of nodes, each holding a value and a link to the next node. Adding at the front is instant, but reaching a value means walking the chain from the start.",
+      "route": "/#linked-list",
+      "source": "src/structures",
+      "htmlBytes": 21782,
+      "player": {
+        "calls": 1,
+        "steps": [
+          15
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "dynamic-array",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Dynamic array",
+      "summary": "An array that grows: it keeps spare room at the end, and when that runs out it copies everything into a bigger array. Python lists, Java's ArrayList and C++ vectors work like this.",
+      "route": "/#dynamic-array",
+      "source": "src/packs/linear",
+      "htmlBytes": 25269,
+      "player": {
+        "calls": 1,
+        "steps": [
+          26
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "doubly-linked-list",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Doubly linked list",
+      "summary": "A chain of nodes where each one points at the node after it and the node before it. Both ends can be reached at once, and a node in hand can be removed without a walk.",
+      "route": "/#doubly-linked-list",
+      "source": "src/packs/linear",
+      "htmlBytes": 25556,
+      "player": {
+        "calls": 1,
+        "steps": [
+          32
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 22,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "deque",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Deque",
+      "summary": "A queue that is open at both ends: values can join or leave at the front and at the back, each in one step. It can stand in for a stack or a queue.",
+      "route": "/#deque",
+      "source": "src/packs/linear",
+      "htmlBytes": 26713,
+      "player": {
+        "calls": 1,
+        "steps": [
+          18
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "circular-queue",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Circular queue",
+      "summary": "A queue in a fixed array whose end joins its start, so freed slots are used again. Keyboard buffers, audio streams and network cards all use one.",
+      "route": "/#circular-queue",
+      "source": "src/packs/linear",
+      "htmlBytes": 28388,
+      "player": {
+        "calls": 1,
+        "steps": [
+          26
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "lru-cache",
+      "area": "structures",
+      "group": "Linear",
+      "name": "LRU cache",
+      "summary": "A small, fast store that throws out whatever was used longest ago when it is full. A hash map finds a key in one step; a linked list keeps the order of use.",
+      "route": "/#lru-cache",
+      "source": "src/packs/linear",
+      "htmlBytes": 24147,
+      "player": {
+        "calls": 1,
+        "steps": [
+          35
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "skip-list",
+      "area": "structures",
+      "group": "Linear",
+      "name": "Skip list",
+      "summary": "A sorted linked list with express lanes: extra pointers that jump over many nodes at once. Coin flips decide the lanes, and search takes about log n steps.",
+      "route": "/#skip-list",
+      "source": "src/packs/linear",
+      "htmlBytes": 27803,
+      "player": {
+        "calls": 1,
+        "steps": [
+          113
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hash-table-chaining",
+      "area": "structures",
+      "group": "Hashing and sets",
+      "name": "Hash table: chaining",
+      "summary": "An array of buckets, each a short linked list. The key picks its bucket, so a search walks one short chain instead of the whole table.",
+      "route": "/#hash-table-chaining",
+      "source": "src/packs/hashing",
+      "htmlBytes": 25235,
+      "player": {
+        "calls": 1,
+        "steps": [
+          34
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hash-table-probing",
+      "area": "structures",
+      "group": "Hashing and sets",
+      "name": "Hash table: open addressing",
+      "summary": "Every key lives in the array itself. When its slot is taken, it walks to the next free one. Fast and compact, as long as the table stays well under full.",
+      "route": "/#hash-table-probing",
+      "source": "src/packs/hashing",
+      "htmlBytes": 29864,
+      "player": {
+        "calls": 1,
+        "steps": [
+          37
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "bloom-filter",
+      "area": "structures",
+      "group": "Hashing and sets",
+      "name": "Bloom filter",
+      "summary": "A row of bits that answers \"have I seen this?\" in a few steps and very little memory. It can wrongly say yes, but it never wrongly says no.",
+      "route": "/#bloom-filter",
+      "source": "src/packs/hashing",
+      "htmlBytes": 37495,
+      "player": {
+        "calls": 1,
+        "steps": [
+          24
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 3,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 8,
+        "svgNonIcon": 8,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "union-find",
+      "area": "structures",
+      "group": "Hashing and sets",
+      "name": "Union-find",
+      "summary": "Keeps track of which items are in the same group, as a forest of trees. Two shortcuts make every union and find take almost constant time.",
+      "route": "/#union-find",
+      "source": "src/packs/hashing",
+      "htmlBytes": 32550,
+      "player": {
+        "calls": 1,
+        "steps": [
+          41
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "hash-set",
+      "area": "structures",
+      "group": "Hashing and sets",
+      "name": "Hash set",
+      "summary": "A collection that holds each value once and can say in one step whether a value is in it. The everyday use: removing repeats from a list.",
+      "route": "/#hash-set",
+      "source": "src/packs/hashing",
+      "htmlBytes": 30214,
+      "player": {
+        "calls": 1,
+        "steps": [
+          19
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 11,
+        "svgNonIcon": 11,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 2,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "binary-search-tree",
+      "area": "structures",
+      "group": "Trees",
+      "name": "Binary search tree",
+      "summary": "A tree where everything to the left of a node is smaller and everything to the right is larger. Each comparison throws away a whole subtree, like binary search on a structure that can grow.",
+      "route": "/#binary-search-tree",
+      "source": "src/structures",
+      "htmlBytes": 20665,
+      "player": {
+        "calls": 1,
+        "steps": [
+          25
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "min-heap",
+      "area": "structures",
+      "group": "Trees",
+      "name": "Min-heap (priority queue)",
+      "summary": "A heap always knows its smallest value. It is how a priority queue works: put values in in any order, and take them out smallest first. Dijkstra, Prim and task schedulers all rely on it.",
+      "route": "/#min-heap",
+      "source": "src/structures",
+      "htmlBytes": 18479,
+      "player": {
+        "calls": 1,
+        "steps": [
+          30
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "trie",
+      "area": "structures",
+      "group": "Trees",
+      "name": "Trie",
+      "summary": "A tree of letters where every word is a path from the root. Words that start the same share nodes, so looking up a word or a prefix takes one step per letter.",
+      "route": "/#trie",
+      "source": "src/packs/range",
+      "htmlBytes": 24330,
+      "player": {
+        "calls": 1,
+        "steps": [
+          47
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "tree-traversals",
+      "area": "structures",
+      "group": "Trees",
+      "name": "Tree traversals",
+      "summary": "Four ways to visit every node of a binary tree once: inorder, preorder, postorder and level order. Each order suits a different job, from sorting to copying a tree.",
+      "route": "/#tree-traversals",
+      "source": "src/packs/range",
+      "htmlBytes": 24235,
+      "player": {
+        "calls": 1,
+        "steps": [
+          38
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 22,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "max-heap",
+      "area": "structures",
+      "group": "Trees",
+      "name": "Max-heap and heapify",
+      "summary": "A tree kept in an array where every parent is at least as large as its children. Sifting down from the last parent turns any array into a heap in O(n) time.",
+      "route": "/#max-heap",
+      "source": "src/packs/range",
+      "htmlBytes": 32906,
+      "player": {
+        "calls": 1,
+        "steps": [
+          40
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "avl-tree",
+      "area": "structures",
+      "group": "Balanced trees",
+      "name": "AVL tree",
+      "summary": "A binary search tree that rebalances itself with rotations after every insert and delete, so its height stays close to log n and every operation stays fast.",
+      "route": "/#avl-tree",
+      "source": "src/packs/balanced",
+      "htmlBytes": 30144,
+      "player": {
+        "calls": 1,
+        "steps": [
+          59
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "red-black-tree",
+      "area": "structures",
+      "group": "Balanced trees",
+      "name": "Red-black tree",
+      "summary": "A binary search tree that colours each node red or black and repairs the colours after every insert, so no path is ever more than twice as long as another.",
+      "route": "/#red-black-tree",
+      "source": "src/packs/balanced",
+      "htmlBytes": 27492,
+      "player": {
+        "calls": 1,
+        "steps": [
+          40
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "b-tree",
+      "area": "structures",
+      "group": "Balanced trees",
+      "name": "B-tree",
+      "summary": "A search tree whose nodes hold several keys and many children, so it stays very shallow. Databases and file systems use it to find data in few disk reads.",
+      "route": "/#b-tree",
+      "source": "src/packs/balanced",
+      "htmlBytes": 24371,
+      "player": {
+        "calls": 1,
+        "steps": [
+          27
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "segment-tree",
+      "area": "structures",
+      "group": "Range queries",
+      "name": "Segment tree",
+      "summary": "A tree where every node stores the sum of one stretch of the array. Any range sum is a few stored nodes added together, and changing a value touches one path.",
+      "route": "/#segment-tree",
+      "source": "src/packs/range",
+      "htmlBytes": 33579,
+      "player": {
+        "calls": 1,
+        "steps": [
+          55
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "fenwick-tree",
+      "area": "structures",
+      "group": "Range queries",
+      "name": "Fenwick tree",
+      "summary": "One array where cell i holds the sum of the last (i & −i) values up to i. Prefix sums and changes both take O(log n) jumps, found by flipping bits.",
+      "route": "/#fenwick-tree",
+      "source": "src/packs/range",
+      "htmlBytes": 30476,
+      "player": {
+        "calls": 1,
+        "steps": [
+          42
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sparse-table",
+      "area": "structures",
+      "group": "Range queries",
+      "name": "Sparse table",
+      "summary": "Precompute the minimum of every stretch whose length is a power of two. Then the minimum of any range comes from two overlapping stretches in O(1).",
+      "route": "/#sparse-table",
+      "source": "src/packs/range",
+      "htmlBytes": 32413,
+      "player": {
+        "calls": 1,
+        "steps": [
+          36
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "linear-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Linear search",
+      "summary": "Check every value in turn until the target turns up or the array runs out. It works on any array, sorted or not.",
+      "route": "/#linear-search",
+      "source": "src/dsa",
+      "htmlBytes": 19186,
+      "player": {
+        "calls": 1,
+        "steps": [
+          5
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "binary-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Binary search",
+      "summary": "On a sorted array, look at the middle value. If the target is smaller, throw away the right half; if larger, the left half. Each step halves what is left.",
+      "route": "/#binary-search",
+      "source": "src/dsa",
+      "htmlBytes": 27630,
+      "player": {
+        "calls": 1,
+        "steps": [
+          4
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 14,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "jump-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Jump search",
+      "summary": "On a sorted array, leap ahead a block at a time until a block ends at or past the target, then walk through that one block. It needs about √n looks.",
+      "route": "/#jump-search",
+      "source": "src/packs/arrays",
+      "htmlBytes": 25363,
+      "player": {
+        "calls": 1,
+        "steps": [
+          8
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "interpolation-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Interpolation search",
+      "summary": "Guess where the target should be from its value, the way you open a dictionary near the back for a word starting with T. On evenly spread data it needs very few looks.",
+      "route": "/#interpolation-search",
+      "source": "src/packs/arrays",
+      "htmlBytes": 25188,
+      "player": {
+        "calls": 1,
+        "steps": [
+          7
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "exponential-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Exponential search",
+      "summary": "Look at positions 1, 2, 4, 8 and so on until one reaches the target, then binary search between the last two. It is quick when the target sits near the front.",
+      "route": "/#exponential-search",
+      "source": "src/packs/arrays",
+      "htmlBytes": 27087,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "ternary-search",
+      "area": "algorithms",
+      "group": "Searching",
+      "name": "Ternary search",
+      "summary": "Like binary search, but with two middle points that cut the range into three parts. Each round keeps one third and throws two thirds away.",
+      "route": "/#ternary-search",
+      "source": "src/packs/arrays",
+      "htmlBytes": 26398,
+      "player": {
+        "calls": 1,
+        "steps": [
+          7
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "bubble-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Bubble sort",
+      "summary": "Walk along the array comparing neighbours and swap any pair that is out of order. After each pass the largest remaining value has \"bubbled\" to the end.",
+      "route": "/#bubble-sort",
+      "source": "src/dsa",
+      "htmlBytes": 20746,
+      "player": {
+        "calls": 1,
+        "steps": [
+          78
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "selection-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Selection sort",
+      "summary": "Find the smallest value in the unsorted part and swap it to the front. Repeat with the rest. It makes few swaps but always scans everything.",
+      "route": "/#selection-sort",
+      "source": "src/dsa",
+      "htmlBytes": 20099,
+      "player": {
+        "calls": 1,
+        "steps": [
+          64
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "insertion-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Insertion sort",
+      "summary": "Grow a sorted section at the front. Take the next value and slide it left until it sits in the right place, the way people sort a hand of cards.",
+      "route": "/#insertion-sort",
+      "source": "src/dsa",
+      "htmlBytes": 20055,
+      "player": {
+        "calls": 1,
+        "steps": [
+          63
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "merge-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Merge sort",
+      "summary": "Split the array in half, sort each half, then merge the two sorted halves. Merging is easy because only the front of each half needs comparing.",
+      "route": "/#merge-sort",
+      "source": "src/dsa",
+      "htmlBytes": 21294,
+      "player": {
+        "calls": 1,
+        "steps": [
+          55
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "quick-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Quick sort",
+      "summary": "Pick a pivot, move everything smaller to its left and everything larger to its right, then sort each side the same way. The pivot lands in its final position.",
+      "route": "/#quick-sort",
+      "source": "src/dsa",
+      "htmlBytes": 21728,
+      "player": {
+        "calls": 1,
+        "steps": [
+          50
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "heap-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Heap sort",
+      "summary": "Arrange the array as a max-heap, where every parent is at least as large as its children. Then repeatedly move the largest value, at the front, to the end.",
+      "route": "/#heap-sort",
+      "source": "src/dsa",
+      "htmlBytes": 27833,
+      "player": {
+        "calls": 1,
+        "steps": [
+          68
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "shell-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Shell sort",
+      "summary": "Insertion sort is slow because a value moves one place at a time. Shell sort first sorts values that are a wide gap apart, then shrinks the gap until it is 1.",
+      "route": "/#shell-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 27336,
+      "player": {
+        "calls": 1,
+        "steps": [
+          105
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "cocktail-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Cocktail shaker sort",
+      "summary": "Bubble sort that sweeps both ways. A sweep to the right carries the largest value to the back, then a sweep to the left carries the smallest to the front.",
+      "route": "/#cocktail-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 22626,
+      "player": {
+        "calls": 1,
+        "steps": [
+          67
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "comb-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Comb sort",
+      "summary": "Bubble sort with a gap. It compares values far apart first and divides the gap by 1.3 each pass, which clears out the small values that bubble sort leaves stuck near the end.",
+      "route": "/#comb-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 21856,
+      "player": {
+        "calls": 1,
+        "steps": [
+          62
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "counting-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Counting sort",
+      "summary": "Sorts small whole numbers without comparing them. It counts how often each value appears, turns the counts into positions and drops every value straight into its place.",
+      "route": "/#counting-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 31348,
+      "player": {
+        "calls": 1,
+        "steps": [
+          38
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "radix-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Radix sort",
+      "summary": "Sorts numbers one digit at a time, starting with the last digit. Each pass deals the values into ten buckets and collects them again, and no two values are ever compared.",
+      "route": "/#radix-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 26320,
+      "player": {
+        "calls": 1,
+        "steps": [
+          46
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "bucket-sort",
+      "area": "algorithms",
+      "group": "Sorting",
+      "name": "Bucket sort",
+      "summary": "Scatter the values into buckets that each cover a range, sort each small bucket, then read the buckets back in order. It is fast when the values are spread evenly.",
+      "route": "/#bucket-sort",
+      "source": "src/packs/sorting",
+      "htmlBytes": 26934,
+      "player": {
+        "calls": 1,
+        "steps": [
+          32
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "two-pointers",
+      "area": "algorithms",
+      "group": "Arrays",
+      "name": "Two pointers",
+      "summary": "Find two values in a sorted array that add up to a target. A pointer starts at each end and they walk inwards, so each value is looked at once instead of trying every pair.",
+      "route": "/#two-pointers",
+      "source": "src/packs/arrays",
+      "htmlBytes": 24126,
+      "player": {
+        "calls": 1,
+        "steps": [
+          11
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sliding-window",
+      "area": "algorithms",
+      "group": "Arrays",
+      "name": "Sliding window",
+      "summary": "Find the largest sum of any k neighbours. Add up the first k once, then slide the window along: add the value that comes in and subtract the one that goes out.",
+      "route": "/#sliding-window",
+      "source": "src/packs/arrays",
+      "htmlBytes": 23399,
+      "player": {
+        "calls": 1,
+        "steps": [
+          22
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "kadane",
+      "area": "algorithms",
+      "group": "Arrays",
+      "name": "Kadane's algorithm",
+      "summary": "Find the run of neighbouring values with the largest sum, even when some values are negative. One pass is enough: at each value, either extend the run or start again.",
+      "route": "/#kadane",
+      "source": "src/packs/arrays",
+      "htmlBytes": 27429,
+      "player": {
+        "calls": 1,
+        "steps": [
+          24
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "prefix-sums",
+      "area": "algorithms",
+      "group": "Arrays",
+      "name": "Prefix sums",
+      "summary": "Add up the array once into a table of running totals. After that, the sum of any stretch of the array is a single subtraction, however long the stretch is.",
+      "route": "/#prefix-sums",
+      "source": "src/packs/arrays",
+      "htmlBytes": 26074,
+      "player": {
+        "calls": 1,
+        "steps": [
+          20
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "bfs",
+      "area": "algorithms",
+      "group": "Graphs",
+      "name": "Breadth-first search",
+      "summary": "Visit the start node, then all of its neighbours, then all of their neighbours, spreading out one ring at a time. The nodes waiting to be visited sit in a queue.",
+      "route": "/#bfs",
+      "source": "src/graphs",
+      "htmlBytes": 18444,
+      "player": {
+        "calls": 1,
+        "steps": [
+          23
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 14,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "dfs",
+      "area": "algorithms",
+      "group": "Graphs",
+      "name": "Depth-first search",
+      "summary": "Follow one path as far as it goes, and only back up when it runs out. The nodes waiting to be visited sit on a stack, so the newest one found is the next one visited.",
+      "route": "/#dfs",
+      "source": "src/graphs",
+      "htmlBytes": 18828,
+      "player": {
+        "calls": 1,
+        "steps": [
+          32
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 14,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "topological-sort",
+      "area": "algorithms",
+      "group": "Graphs",
+      "name": "Topological sort",
+      "summary": "Order the nodes of a directed graph so every arrow points forward, like tasks placed after the tasks they need. Kahn's algorithm uses in-degrees and a queue.",
+      "route": "/#topological-sort",
+      "source": "src/packs/graphs",
+      "htmlBytes": 25186,
+      "player": {
+        "calls": 1,
+        "steps": [
+          21
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "strongly-connected-components",
+      "area": "algorithms",
+      "group": "Graphs",
+      "name": "Strongly connected components",
+      "summary": "Split a directed graph into groups where every node can reach every other. Kosaraju's algorithm needs just two depth-first searches, the second on the reversed graph.",
+      "route": "/#strongly-connected-components",
+      "source": "src/packs/graphs",
+      "htmlBytes": 28033,
+      "player": {
+        "calls": 1,
+        "steps": [
+          49
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "dijkstra",
+      "area": "algorithms",
+      "group": "Shortest paths",
+      "name": "Dijkstra's algorithm",
+      "summary": "The shortest route from one node to every other, when no weight is negative. It always finishes the closest waiting node next, so each distance is final once found.",
+      "route": "/#dijkstra",
+      "source": "src/packs/graphs",
+      "htmlBytes": 27191,
+      "player": {
+        "calls": 1,
+        "steps": [
+          34
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 14,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "bellman-ford",
+      "area": "algorithms",
+      "group": "Shortest paths",
+      "name": "Bellman-Ford",
+      "summary": "Shortest routes from one node even when some weights are negative. It relaxes every edge n − 1 times, then once more to catch a negative cycle.",
+      "route": "/#bellman-ford",
+      "source": "src/packs/graphs",
+      "htmlBytes": 31298,
+      "player": {
+        "calls": 1,
+        "steps": [
+          61
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "floyd-warshall",
+      "area": "algorithms",
+      "group": "Shortest paths",
+      "name": "Floyd-Warshall",
+      "summary": "Shortest distances between every pair of nodes at once. Each node in turn is allowed as a stop, and the table of distances is improved through it.",
+      "route": "/#floyd-warshall",
+      "source": "src/packs/graphs",
+      "htmlBytes": 32530,
+      "player": {
+        "calls": 1,
+        "steps": [
+          44
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 2,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "prim",
+      "area": "algorithms",
+      "group": "Spanning trees",
+      "name": "Prim's algorithm",
+      "summary": "Grow a minimum spanning tree from one node: the cheapest set of edges that joins every node. Each step adds the cheapest edge leaving the tree.",
+      "route": "/#prim",
+      "source": "src/packs/graphs",
+      "htmlBytes": 29048,
+      "player": {
+        "calls": 1,
+        "steps": [
+          21
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "kruskal",
+      "area": "algorithms",
+      "group": "Spanning trees",
+      "name": "Kruskal's algorithm",
+      "summary": "Build a minimum spanning tree by taking edges from cheapest to dearest, skipping any that would close a loop. Union-find tells whether two nodes are already joined.",
+      "route": "/#kruskal",
+      "source": "src/packs/graphs",
+      "htmlBytes": 32925,
+      "player": {
+        "calls": 1,
+        "steps": [
+          14
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 15,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "grid-pathfinding",
+      "area": "algorithms",
+      "group": "Grids and mazes",
+      "name": "Pathfinding on a grid",
+      "summary": "Find a route across a grid around walls and through mud. Five searches differ only in which waiting square they look at next, and that one choice changes everything.",
+      "route": "/#grid-pathfinding",
+      "source": "src/packs/grid",
+      "htmlBytes": 78023,
+      "player": {
+        "calls": 1,
+        "steps": [
+          157
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 26,
+        "pressedToggles": 9,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "a-star",
+      "area": "algorithms",
+      "group": "Grids and mazes",
+      "name": "A* search",
+      "summary": "The shortest path, found by always looking next at the square with the lowest f = g + h: the cost so far plus a guess of the cost left. A good guess saves most of the work.",
+      "route": "/#a-star",
+      "source": "src/packs/grid",
+      "htmlBytes": 73554,
+      "player": {
+        "calls": 1,
+        "steps": [
+          42
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 3,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "flood-fill",
+      "area": "algorithms",
+      "group": "Grids and mazes",
+      "name": "Flood fill",
+      "summary": "The paint-bucket tool: repaint one square and every square of the same colour joined to it. A to-do list of squares decides the order, as a queue or a stack.",
+      "route": "/#flood-fill",
+      "source": "src/packs/grid",
+      "htmlBytes": 84610,
+      "player": {
+        "calls": 1,
+        "steps": [
+          76
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 2,
+        "buttons": 21,
+        "pressedToggles": 6,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 3,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "maze-generation",
+      "area": "algorithms",
+      "group": "Grids and mazes",
+      "name": "Maze generation",
+      "summary": "Carve a maze with exactly one route between any two cells, using a random walk that backs up from dead ends, or a maze that grows outwards. Then solve it.",
+      "route": "/#maze-generation",
+      "source": "src/packs/grid",
+      "htmlBytes": 102140,
+      "player": {
+        "calls": 1,
+        "steps": [
+          98
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 21,
+        "pressedToggles": 5,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 3,
+        "liveRegion": 1,
+        "roleImg": 3,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "recursion",
+      "area": "algorithms",
+      "group": "Recursion and backtracking",
+      "name": "Recursion and the call stack",
+      "summary": "A function that calls itself on a smaller problem, until it reaches one it can answer at once. Watch the calls pile up on the stack, then return one by one.",
+      "route": "/#recursion",
+      "source": "src/packs/backtracking",
+      "htmlBytes": 18190,
+      "player": {
+        "calls": 1,
+        "steps": [
+          10
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "tower-of-hanoi",
+      "area": "algorithms",
+      "group": "Recursion and backtracking",
+      "name": "Tower of Hanoi",
+      "summary": "Move a tower of discs to another peg, one disc at a time, never putting a bigger disc on a smaller one. Recursion solves it in 2ⁿ − 1 moves.",
+      "route": "/#tower-of-hanoi",
+      "source": "src/packs/backtracking",
+      "htmlBytes": 19203,
+      "player": {
+        "calls": 1,
+        "steps": [
+          45
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "permutations",
+      "area": "algorithms",
+      "group": "Recursion and backtracking",
+      "name": "Subsets and permutations",
+      "summary": "List every subset of a few items, then every ordering of them. One recursive function makes a choice, calls itself for the rest, and undoes the choice on the way back.",
+      "route": "/#permutations",
+      "source": "src/packs/backtracking",
+      "htmlBytes": 27280,
+      "player": {
+        "calls": 1,
+        "steps": [
+          28
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "n-queens",
+      "area": "algorithms",
+      "group": "Recursion and backtracking",
+      "name": "N-Queens",
+      "summary": "Place N queens on an N by N chessboard so that no two attack each other. Backtracking tries a square, and undoes it when a row runs out of safe squares.",
+      "route": "/#n-queens",
+      "source": "src/packs/backtracking",
+      "htmlBytes": 21224,
+      "player": {
+        "calls": 1,
+        "steps": [
+          79
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sudoku",
+      "area": "algorithms",
+      "group": "Recursion and backtracking",
+      "name": "Sudoku solver",
+      "summary": "Fill a 9 by 9 grid so every row, column and box holds 1 to 9. Backtracking tries each digit in turn and rubs out its last choice when it gets stuck.",
+      "route": "/#sudoku",
+      "source": "src/packs/backtracking",
+      "htmlBytes": 39564,
+      "player": {
+        "calls": 1,
+        "steps": [
+          234
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 1,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "fibonacci",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "Fibonacci three ways",
+      "summary": "Work out Fibonacci numbers by plain recursion, by recursion with a memo, and by filling a table. The same answer, but the call counts differ enormously.",
+      "route": "/#fibonacci",
+      "source": "src/packs/dp",
+      "htmlBytes": 31736,
+      "player": {
+        "calls": 1,
+        "steps": [
+          37
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 0,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 3,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "longest-common-subsequence",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "Longest common subsequence",
+      "summary": "Find the longest run of letters that two words share in the same order, gaps allowed. It is the idea behind tools that compare files and line up DNA.",
+      "route": "/#longest-common-subsequence",
+      "source": "src/packs/dp",
+      "htmlBytes": 44090,
+      "player": {
+        "calls": 1,
+        "steps": [
+          53
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "edit-distance",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "Edit distance",
+      "summary": "Count the fewest one-letter inserts, deletes and replacements that turn one word into another. Spell checkers use it to suggest the word you meant.",
+      "route": "/#edit-distance",
+      "source": "src/packs/dp",
+      "htmlBytes": 44674,
+      "player": {
+        "calls": 1,
+        "steps": [
+          53
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "knapsack",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "0/1 knapsack",
+      "summary": "Choose items to fill a bag that holds a limited weight, so their total value is as large as possible. Each item goes in whole or not at all.",
+      "route": "/#knapsack",
+      "source": "src/packs/dp",
+      "htmlBytes": 37471,
+      "player": {
+        "calls": 1,
+        "steps": [
+          39
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "coin-change",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "Coin change",
+      "summary": "Find the fewest coins that add up to an amount. Always grabbing the biggest coin can fail; a table of every smaller amount never does.",
+      "route": "/#coin-change",
+      "source": "src/packs/dp",
+      "htmlBytes": 27142,
+      "player": {
+        "calls": 1,
+        "steps": [
+          33
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "longest-increasing-subsequence",
+      "area": "algorithms",
+      "group": "Dynamic programming",
+      "name": "Longest increasing subsequence",
+      "summary": "Find the longest run of values that keep rising, picked from a list in order but not necessarily side by side. Each position learns from every earlier one.",
+      "route": "/#longest-increasing-subsequence",
+      "source": "src/packs/dp",
+      "htmlBytes": 30017,
+      "player": {
+        "calls": 1,
+        "steps": [
+          53
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "naive-string-search",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Naive string search",
+      "summary": "Try the pattern at every position of the text and compare letter by letter. Simple and often fast enough, but repetitive text can make it check the same letters over and over.",
+      "route": "/#naive-string-search",
+      "source": "src/packs/strings",
+      "htmlBytes": 25915,
+      "player": {
+        "calls": 1,
+        "steps": [
+          53
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "kmp",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Knuth-Morris-Pratt",
+      "summary": "Find a pattern without ever stepping back in the text. A small table, built from the pattern alone, says how far the pattern can jump after a mismatch.",
+      "route": "/#kmp",
+      "source": "src/packs/strings",
+      "htmlBytes": 29883,
+      "player": {
+        "calls": 1,
+        "steps": [
+          42
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "rabin-karp",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Rabin-Karp",
+      "summary": "Compare numbers instead of letters: each window of the text gets a hash that is updated in a few sums as the window slides. Letters are checked only when the hashes agree.",
+      "route": "/#rabin-karp",
+      "source": "src/packs/strings",
+      "htmlBytes": 36033,
+      "player": {
+        "calls": 1,
+        "steps": [
+          40
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 2,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "boyer-moore-horspool",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Boyer-Moore-Horspool",
+      "summary": "Compare the pattern from its right end, then jump ahead by a table of letters. On ordinary text most letters are skipped without ever being read.",
+      "route": "/#boyer-moore-horspool",
+      "source": "src/packs/strings",
+      "htmlBytes": 31762,
+      "player": {
+        "calls": 1,
+        "steps": [
+          30
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "longest-palindrome",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Longest palindrome",
+      "summary": "Find the longest stretch of a text that reads the same both ways, by growing outwards from every possible centre. Simple, needs no extra memory, and takes O(n²) at worst.",
+      "route": "/#longest-palindrome",
+      "source": "src/packs/strings",
+      "htmlBytes": 20533,
+      "player": {
+        "calls": 1,
+        "steps": [
+          34
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "run-length-encoding",
+      "area": "algorithms",
+      "group": "Strings",
+      "name": "Run-length encoding",
+      "summary": "The simplest compression: a run of the same letter becomes a count and the letter, so aaaab becomes 4a1b. Great for long runs, and worse than nothing without them.",
+      "route": "/#run-length-encoding",
+      "source": "src/packs/strings",
+      "htmlBytes": 26999,
+      "player": {
+        "calls": 1,
+        "steps": [
+          30
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "huffman-coding",
+      "area": "algorithms",
+      "group": "Greedy",
+      "name": "Huffman coding",
+      "summary": "Gives common letters short codes and rare ones long codes, built by joining the two rarest letters again and again. No code starts another, so the bits need no gaps.",
+      "route": "/#huffman-coding",
+      "source": "src/packs/greedy",
+      "htmlBytes": 23976,
+      "player": {
+        "calls": 1,
+        "steps": [
+          31
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "activity-selection",
+      "area": "algorithms",
+      "group": "Greedy",
+      "name": "Activity selection",
+      "summary": "Fit as many activities as possible into one room, none overlapping. Sorting by finish time and taking each one that fits gives the most, every time.",
+      "route": "/#activity-selection",
+      "source": "src/packs/greedy",
+      "htmlBytes": 33661,
+      "player": {
+        "calls": 1,
+        "steps": [
+          14
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 10,
+        "svgNonIcon": 10,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 4,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "fractional-knapsack",
+      "area": "algorithms",
+      "group": "Greedy",
+      "name": "Fractional knapsack",
+      "summary": "Fill a bag with the most value when items can be cut: take them in order of value per unit of weight and cut the last one to fit. Greedy is best here, unlike the 0/1 version.",
+      "route": "/#fractional-knapsack",
+      "source": "src/packs/greedy",
+      "htmlBytes": 25437,
+      "player": {
+        "calls": 1,
+        "steps": [
+          13
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 1,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "job-scheduling",
+      "area": "algorithms",
+      "group": "Greedy",
+      "name": "Job scheduling with deadlines",
+      "summary": "Each job takes one time slot and pays only if done by its deadline. Take jobs from the best paid down, each in the latest free slot before its deadline.",
+      "route": "/#job-scheduling",
+      "source": "src/packs/greedy",
+      "htmlBytes": 24809,
+      "player": {
+        "calls": 1,
+        "steps": [
+          16
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 16,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "sieve-of-eratosthenes",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Sieve of Eratosthenes",
+      "summary": "Finds every prime up to n by crossing off the multiples of each prime in turn. Whatever is never crossed off is prime, and no division is needed.",
+      "route": "/#sieve-of-eratosthenes",
+      "source": "src/packs/numbers",
+      "htmlBytes": 39856,
+      "player": {
+        "calls": 1,
+        "steps": [
+          116
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "euclid-gcd",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Euclid's algorithm",
+      "summary": "Finds the greatest common divisor of two numbers by repeated remainders, pictured as cutting a rectangle into squares. The extended version also finds the x and y that RSA needs.",
+      "route": "/#euclid-gcd",
+      "source": "src/packs/numbers",
+      "htmlBytes": 17991,
+      "player": {
+        "calls": 1,
+        "steps": [
+          16
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 2,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "fast-exponentiation",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Fast exponentiation",
+      "summary": "Works out base^exponent mod m with a handful of multiplications by squaring once per bit of the exponent. RSA and Diffie-Hellman could not work without it.",
+      "route": "/#fast-exponentiation",
+      "source": "src/packs/numbers",
+      "htmlBytes": 23927,
+      "player": {
+        "calls": 1,
+        "steps": [
+          17
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 3,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 0,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "number-bases",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Binary and hexadecimal",
+      "summary": "Writes a number in base 2 and base 16 by dividing and keeping the remainders, and reads it back by adding place values. Computers store everything as bits.",
+      "route": "/#number-bases",
+      "source": "src/packs/numbers",
+      "htmlBytes": 24573,
+      "player": {
+        "calls": 1,
+        "steps": [
+          17
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 20,
+        "pressedToggles": 3,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "twos-complement",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Two's complement",
+      "summary": "Stores negative numbers in bits by flipping the bits and adding one, so the same adder handles both signs. Overflow is what happens when an answer does not fit.",
+      "route": "/#twos-complement",
+      "source": "src/packs/numbers",
+      "htmlBytes": 114633,
+      "player": {
+        "calls": 1,
+        "steps": [
+          15
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 22,
+        "pressedToggles": 4,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "binary-search-answer",
+      "area": "algorithms",
+      "group": "Numbers",
+      "name": "Square roots by bisection",
+      "summary": "Finds a square root by trapping it between low and high and halving the gap each time. The same idea as binary search, and the simplest way to solve an equation by computer.",
+      "route": "/#binary-search-answer",
+      "source": "src/packs/numbers",
+      "htmlBytes": 25164,
+      "player": {
+        "calls": 1,
+        "steps": [
+          24
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 2,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 17,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 6,
+        "svgNonIcon": 6,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 2,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "convex-hull",
+      "area": "algorithms",
+      "group": "Geometry",
+      "name": "Convex hull",
+      "summary": "The convex hull is the outline a rubber band makes around a set of points. The Graham scan finds it by sorting the points by angle and keeping only left turns.",
+      "route": "/#convex-hull",
+      "source": "src/packs/greedy",
+      "htmlBytes": 30656,
+      "player": {
+        "calls": 1,
+        "steps": [
+          23
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 18,
+        "pressedToggles": 0,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    },
+    {
+      "id": "closest-pair",
+      "area": "algorithms",
+      "group": "Geometry",
+      "name": "Closest pair of points",
+      "summary": "Find the two points nearest each other. Measuring every pair takes n² time; splitting the plane in half and checking only a thin strip by the line is far quicker.",
+      "route": "/#closest-pair",
+      "source": "src/packs/greedy",
+      "htmlBytes": 32053,
+      "player": {
+        "calls": 1,
+        "steps": [
+          50
+        ]
+      },
+      "controls": {
+        "play": true,
+        "previous": true,
+        "next": true,
+        "restart": true,
+        "end": true,
+        "scrub": true,
+        "speed": true
+      },
+      "inputs": {
+        "text": 1,
+        "number": 0,
+        "range": 1,
+        "checkbox": 0,
+        "textarea": 0,
+        "select": 1,
+        "buttons": 19,
+        "pressedToggles": 2,
+        "tabs": 5
+      },
+      "picture": {
+        "svg": 7,
+        "svgNonIcon": 7,
+        "table": 1,
+        "stageGrid": 1,
+        "liveRegion": 1,
+        "roleImg": 1,
+        "codeTabs": true,
+        "errorNote": 0
+      }
+    }
+  ]
+}

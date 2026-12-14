@@ -1,0 +1,6890 @@
+{
+  "schema": "R5",
+  "generatedBy": "docs/audit/extract-catalog.test.tsx + docs/audit/build-inventory.mjs",
+  "session": "S0",
+  "totals": {
+    "topics": 149,
+    "byCategory": {
+      "crypto": 34,
+      "security": 26,
+      "structures": 25,
+      "algorithms": 64
+    },
+    "byExistingExperience": {
+      "interactive-sim": 149
+    },
+    "byExistingLevel": {
+      "L3": 149
+    },
+    "byAdapterFeasibility": {
+      "moderate": 20,
+      "easy": 129
+    },
+    "byFamily": {
+      "text-transform": 14,
+      "bit-block-state": 19,
+      "number-theory": 11,
+      "tree": 13,
+      "attack-defense-panel": 8,
+      "protocol-sequence": 7,
+      "memory-layout": 1,
+      "packet-network-flow": 4,
+      "pointer-structures": 9,
+      "hash-structures": 4,
+      "grid-table": 12,
+      "array-bars": 23,
+      "graph": 9,
+      "call-stack-recursion": 4,
+      "string-processing": 6,
+      "interval-timeline": 3,
+      "geometry": 2
+    },
+    "byFamilyFit": {
+      "clean": 136,
+      "partial": 13
+    },
+    "byStatus": {
+      "not-started": 149
+    },
+    "withR8Oracle": 37
+  },
+  "categories": [
+    {
+      "id": "crypto",
+      "name": "Cryptography",
+      "topics": 34,
+      "subcategories": [
+        {
+          "name": "Monoalphabetic substitution",
+          "topics": 5
+        },
+        {
+          "name": "Polyalphabetic substitution",
+          "topics": 4
+        },
+        {
+          "name": "Transposition",
+          "topics": 3
+        },
+        {
+          "name": "Rotor machines",
+          "topics": 1
+        },
+        {
+          "name": "Stream ciphers",
+          "topics": 4
+        },
+        {
+          "name": "Block ciphers",
+          "topics": 3
+        },
+        {
+          "name": "Public-key cryptography",
+          "topics": 5
+        },
+        {
+          "name": "Number theory",
+          "topics": 2
+        },
+        {
+          "name": "Secret sharing",
+          "topics": 1
+        },
+        {
+          "name": "Hashes and integrity",
+          "topics": 3
+        },
+        {
+          "name": "Breaking ciphers",
+          "topics": 3
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "topics": 26,
+      "subcategories": [
+        {
+          "name": "Passwords",
+          "topics": 4
+        },
+        {
+          "name": "Authentication",
+          "topics": 4
+        },
+        {
+          "name": "Web attacks",
+          "topics": 3
+        },
+        {
+          "name": "Memory safety",
+          "topics": 1
+        },
+        {
+          "name": "Networks",
+          "topics": 5
+        },
+        {
+          "name": "Secure channels",
+          "topics": 4
+        },
+        {
+          "name": "Encoding and hiding",
+          "topics": 2
+        },
+        {
+          "name": "Error detection",
+          "topics": 3
+        }
+      ]
+    },
+    {
+      "id": "structures",
+      "name": "Data structures",
+      "topics": 25,
+      "subcategories": [
+        {
+          "name": "Linear",
+          "topics": 9
+        },
+        {
+          "name": "Hashing and sets",
+          "topics": 5
+        },
+        {
+          "name": "Trees",
+          "topics": 5
+        },
+        {
+          "name": "Balanced trees",
+          "topics": 3
+        },
+        {
+          "name": "Range queries",
+          "topics": 3
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms",
+      "topics": 64,
+      "subcategories": [
+        {
+          "name": "Searching",
+          "topics": 6
+        },
+        {
+          "name": "Sorting",
+          "topics": 12
+        },
+        {
+          "name": "Arrays",
+          "topics": 4
+        },
+        {
+          "name": "Graphs",
+          "topics": 4
+        },
+        {
+          "name": "Shortest paths",
+          "topics": 3
+        },
+        {
+          "name": "Spanning trees",
+          "topics": 2
+        },
+        {
+          "name": "Grids and mazes",
+          "topics": 4
+        },
+        {
+          "name": "Recursion and backtracking",
+          "topics": 5
+        },
+        {
+          "name": "Dynamic programming",
+          "topics": 6
+        },
+        {
+          "name": "Strings",
+          "topics": 6
+        },
+        {
+          "name": "Greedy",
+          "topics": 4
+        },
+        {
+          "name": "Numbers",
+          "topics": 6
+        },
+        {
+          "name": "Geometry",
+          "topics": 2
+        }
+      ]
+    }
+  ],
+  "families": {
+    "array-bars": "Array bars and linear scan",
+    "grid-table": "Grid and table",
+    "graph": "Graph",
+    "tree": "Tree",
+    "pointer-structures": "Pointer structures",
+    "hash-structures": "Hash structures",
+    "call-stack-recursion": "Call stack and recursion tree",
+    "string-processing": "String processing",
+    "text-transform": "Text-transform ciphers",
+    "bit-block-state": "Bit, block and state",
+    "number-theory": "Number theory",
+    "protocol-sequence": "Protocol sequence",
+    "attack-defense-panel": "Attack and defense panel",
+    "packet-network-flow": "Packet and network flow",
+    "memory-layout": "Memory layout",
+    "geometry": "Computational geometry",
+    "interval-timeline": "Interval timeline (PROPOSED by the audit, not in R2)"
+  },
+  "topics": [
+    {
+      "id": "additive",
+      "category": "crypto",
+      "subcategory": "Monoalphabetic substitution",
+      "name": "Additive cipher",
+      "description": "Every letter is moved the same number of places along the alphabet. The key is that number, from 0 to 25. Julius Caesar used a key of 3.",
+      "route": "/#additive",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          5
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "caesar-roundtrip"
+      },
+      "limitations": []
+    },
+    {
+      "id": "multiplicative",
+      "category": "crypto",
+      "subcategory": "Monoalphabetic substitution",
+      "name": "Multiplicative cipher",
+      "description": "Every letter is multiplied by the key. Only 12 keys work, because the key needs a multiplicative inverse modulo 26 for decryption to be possible.",
+      "route": "/#multiplicative",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          5
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "affine",
+      "category": "crypto",
+      "subcategory": "Monoalphabetic substitution",
+      "name": "Affine cipher",
+      "description": "A multiplicative cipher followed by an additive cipher. The key is a pair: k₁ multiplies and k₂ adds. That gives 12 × 26 = 312 possible keys.",
+      "route": "/#affine",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          5
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "substitution",
+      "category": "crypto",
+      "subcategory": "Monoalphabetic substitution",
+      "name": "Monoalphabetic substitution cipher",
+      "description": "Alice and Bob agree on a table that maps each plaintext letter to a ciphertext letter. The key is the whole table, so there are 26! possible keys, far too many to try one by one.",
+      "route": "/#substitution",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          45
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "atbash",
+      "category": "crypto",
+      "subcategory": "Monoalphabetic substitution",
+      "name": "Atbash and ROT13",
+      "description": "Two keyless ciphers that undo themselves: Atbash mirrors the alphabet and ROT13 shifts it half way round. Run either one twice and the message comes back.",
+      "route": "/#atbash",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          22
+        ],
+        "source": "src/packs/classical",
+        "tests": [
+          "src/packs/classical/classical.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "Two alphabet strips joined by wires.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "autokey",
+      "category": "crypto",
+      "subcategory": "Polyalphabetic substitution",
+      "name": "Autokey cipher",
+      "description": "An additive cipher whose key changes for every letter. The first key is agreed in advance; after that, each plaintext letter becomes the key for the next one.",
+      "route": "/#autokey",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          13
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "playfair",
+      "category": "crypto",
+      "subcategory": "Polyalphabetic substitution",
+      "name": "Playfair cipher",
+      "description": "Letters are encrypted two at a time using a 5×5 key square. Where the two letters sit in the square decides which rule applies.",
+      "route": "/#playfair",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          6
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "5 × 5 key square view.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "vigenere",
+      "category": "crypto",
+      "subcategory": "Polyalphabetic substitution",
+      "name": "Vigenère cipher",
+      "description": "A keyword is repeated along the message, and each letter is shifted by the keyword letter above it. It is several additive ciphers taking turns.",
+      "route": "/#vigenere",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          14
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "hill-cipher",
+      "category": "crypto",
+      "subcategory": "Polyalphabetic substitution",
+      "name": "Hill cipher",
+      "description": "Blocks of letters are multiplied by a key matrix modulo 26, so each letter of a block changes the whole result. Simple algebra, and broken by it too.",
+      "route": "/#hill-cipher",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/classical",
+        "tests": [
+          "src/packs/classical/classical.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "Key matrix times letter blocks.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "rail-fence",
+      "category": "crypto",
+      "subcategory": "Transposition",
+      "name": "Rail fence cipher",
+      "description": "The letters are not replaced, only moved. The message is written in a zigzag across two or more rows, then read off one row at a time.",
+      "route": "/#rail-fence",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          30
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "Zig-zag grid view.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "columnar",
+      "category": "crypto",
+      "subcategory": "Transposition",
+      "name": "Columnar transposition",
+      "description": "The message is written row by row into a table with an agreed number of columns, then read off column by column.",
+      "route": "/#columnar",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          30
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "Column grid view.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "keyed-transposition",
+      "category": "crypto",
+      "subcategory": "Transposition",
+      "name": "Keyed transposition cipher",
+      "description": "The message is cut into blocks of a fixed size, and the letters inside every block are shuffled in the same way. The key is the shuffle.",
+      "route": "/#keyed-transposition",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/ciphers",
+        "tests": [
+          "src/ciphers/ciphers.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "A step holds one letter of work; the four views draw every step up to the current one, and the page has a second \"Break it\" tab."
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "clean",
+        "familyNote": "Permutation view.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "enigma",
+      "category": "crypto",
+      "subcategory": "Rotor machines",
+      "name": "Enigma machine",
+      "description": "The German rotor machine of the Second World War. Every key press turns the rotors, so each letter gets a new substitution, and the same settings both lock and unlock.",
+      "route": "/#enigma",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          40
+        ],
+        "source": "src/packs/classical",
+        "tests": [
+          "src/packs/classical/classical.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "partial",
+        "familyNote": "One-off SVG: the current path through plugboard, rotors and reflector.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "one-time-pad",
+      "category": "crypto",
+      "subcategory": "Stream ciphers",
+      "name": "One-time pad",
+      "description": "XOR every message bit with a random pad bit. Unbreakable when the pad is as long as the message and used once, and easy to break when it is used twice.",
+      "route": "/#one-time-pad",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          46
+        ],
+        "source": "src/packs/stream",
+        "tests": [
+          "src/packs/stream/stream.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "lfsr",
+      "category": "crypto",
+      "subcategory": "Stream ciphers",
+      "name": "Linear feedback shift register",
+      "description": "A row of bits that shifts on every clock and feeds an XOR of its taps back in. It makes a long keystream from a few bits, and shows why linear is not secure.",
+      "route": "/#lfsr",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          19
+        ],
+        "source": "src/packs/stream",
+        "tests": [
+          "src/packs/stream/stream.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "Register drawn as a circuit.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "rc4",
+      "category": "crypto",
+      "subcategory": "Stream ciphers",
+      "name": "RC4",
+      "description": "A shuffled list of 0 to 255 that the key stirs, then stirs again for every keystream byte. Fast and once everywhere, it is now broken and no longer used.",
+      "route": "/#rc4",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          34
+        ],
+        "source": "src/packs/stream",
+        "tests": [
+          "src/packs/stream/stream.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "S array with i and j pointers.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "chacha20",
+      "category": "crypto",
+      "subcategory": "Stream ciphers",
+      "name": "ChaCha20",
+      "description": "A 4 by 4 grid of words holding the key, a counter and a nonce, stirred by 20 rounds of add, XOR and rotate into 64 bytes of keystream. Used in TLS 1.3 and WireGuard.",
+      "route": "/#chacha20",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          41
+        ],
+        "source": "src/packs/stream",
+        "tests": [
+          "src/packs/stream/stream.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "s-des",
+      "category": "crypto",
+      "subcategory": "Block ciphers",
+      "name": "Simplified DES",
+      "description": "The classroom DES: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
+      "route": "/#s-des",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          18
+        ],
+        "source": "src/packs/block",
+        "tests": [
+          "src/packs/block/block.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "Feistel ladder. R8 gives a vector for full DES; this topic is Simplified DES, so that vector does not apply.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "aes",
+      "category": "crypto",
+      "subcategory": "Block ciphers",
+      "name": "AES",
+      "description": "The block cipher behind most encrypted traffic today. Watch 16 bytes go through the key expansion and 10 rounds of SubBytes, ShiftRows, MixColumns and AddRoundKey.",
+      "route": "/#aes",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          57
+        ],
+        "source": "src/packs/block",
+        "tests": [
+          "src/packs/block/block.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "aes128-fips-197-appendix-b"
+      },
+      "limitations": []
+    },
+    {
+      "id": "block-modes",
+      "category": "crypto",
+      "subcategory": "Block ciphers",
+      "name": "Block cipher modes",
+      "description": "ECB, CBC and CTR: three ways to use a 16-byte block cipher on a longer message. See why ECB leaks the picture while CBC and CTR hide it.",
+      "route": "/#block-modes",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          10
+        ],
+        "source": "src/packs/block",
+        "tests": [
+          "src/packs/block/block.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "rsa",
+      "category": "crypto",
+      "subcategory": "Public-key cryptography",
+      "name": "RSA",
+      "description": "Two keys made from two primes: anyone can lock a message with the public key, and only the private key opens it.",
+      "route": "/#rsa",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          8
+        ],
+        "source": "src/labs",
+        "tests": [
+          "src/labs/labs.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "One 1,100-line page file with two tabs; steps are built for the page layout."
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "rsa-toy-textbook"
+      },
+      "limitations": []
+    },
+    {
+      "id": "diffie-hellman",
+      "category": "crypto",
+      "subcategory": "Public-key cryptography",
+      "name": "Diffie-Hellman key exchange",
+      "description": "Two people agree on a shared secret over a line that anyone can listen to, without ever sending the secret.",
+      "route": "/#diffie-hellman",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          8
+        ],
+        "source": "src/labs",
+        "tests": [
+          "src/labs/labs.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "One 540-line page file; steps are built for the page layout."
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "dh-toy"
+      },
+      "limitations": []
+    },
+    {
+      "id": "elgamal",
+      "category": "crypto",
+      "subcategory": "Public-key cryptography",
+      "name": "ElGamal encryption",
+      "description": "Public-key encryption built on Diffie-Hellman. A fresh random number goes into every message, so the same message never encrypts the same way twice.",
+      "route": "/#elgamal",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          39
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "elliptic-curves",
+      "category": "crypto",
+      "subcategory": "Public-key cryptography",
+      "name": "Elliptic curves",
+      "description": "Points on a curve over a small prime field can be added together. See every point on a grid, add and double them, and run a key exchange on the curve.",
+      "route": "/#elliptic-curves",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          6,
+          5
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "Two players on one page."
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "partial",
+        "familyNote": "One-off point plot of the curve; the page has two players.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "digital-signatures",
+      "category": "crypto",
+      "subcategory": "Public-key cryptography",
+      "name": "Digital signatures",
+      "description": "A number only the private key can make and anyone can check with the public key. It shows a message has not changed since it was signed, and who signed it.",
+      "route": "/#digital-signatures",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          31
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "miller-rabin",
+      "category": "crypto",
+      "subcategory": "Number theory",
+      "name": "Miller-Rabin primality test",
+      "description": "Decides whether a large number is prime without factoring it, by squaring towards n − 1. It is how every RSA key finds its primes.",
+      "route": "/#miller-rabin",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          13
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "chinese-remainder",
+      "category": "crypto",
+      "subcategory": "Number theory",
+      "name": "Chinese remainder theorem",
+      "description": "Rebuilds a number from its remainders after dividing by a few coprime moduli. RSA uses it to decrypt with p and q separately, about four times faster.",
+      "route": "/#chinese-remainder",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          13
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "partial",
+        "familyNote": "Wheels and a narrowing number grid.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "secret-sharing",
+      "category": "crypto",
+      "subcategory": "Secret sharing",
+      "name": "Shamir secret sharing",
+      "description": "Splits a secret into n shares so that any k of them rebuild it and fewer reveal nothing. Each share is a point on a random polynomial.",
+      "route": "/#secret-sharing",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/publickey",
+        "tests": [
+          "src/packs/publickey/publickey.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "partial",
+        "familyNote": "One-off polynomial plot.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sha-256",
+      "category": "crypto",
+      "subcategory": "Hashes and integrity",
+      "name": "SHA-256 hashing",
+      "description": "Turns a message of any length into a 256-bit fingerprint. Change one letter and about half the bits flip.",
+      "route": "/#sha-256",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          64
+        ],
+        "source": "src/labs",
+        "tests": [
+          "src/labs/labs.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "No list of steps: the step number is mapped by arithmetic onto blocks × 64 rounds."
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sha256-fips-180-4"
+      },
+      "limitations": []
+    },
+    {
+      "id": "hmac",
+      "category": "crypto",
+      "subcategory": "Hashes and integrity",
+      "name": "HMAC",
+      "description": "A tag made from a message and a secret key with two rounds of hashing. It proves a message is genuine and unchanged to anyone who holds the same key.",
+      "route": "/#hmac",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          17
+        ],
+        "source": "src/packs/integrity",
+        "tests": [
+          "src/packs/integrity/integrity.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "hmac-sha256-rfc-4231-case-2"
+      },
+      "limitations": []
+    },
+    {
+      "id": "merkle-tree",
+      "category": "crypto",
+      "subcategory": "Hashes and integrity",
+      "name": "Merkle tree",
+      "description": "A tree of hashes whose single root stands for a whole list. Any item can be proved to be in the list with a few hashes. Used by Git, Bitcoin and certificate logs.",
+      "route": "/#merkle-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          21
+        ],
+        "source": "src/packs/integrity",
+        "tests": [
+          "src/packs/integrity/integrity.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under bit/block/state, but the page draws a tree of hashes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "vigenere-attack",
+      "category": "crypto",
+      "subcategory": "Breaking ciphers",
+      "name": "Breaking Vigenère",
+      "description": "How the \"unbreakable\" Vigenère cipher falls: repeated sequences and the index of coincidence give the key length, then letter counting finds each key letter.",
+      "route": "/#vigenere-attack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          26
+        ],
+        "source": "src/packs/classical",
+        "tests": [
+          "src/packs/classical/classical.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "text-transform",
+        "familyFit": "partial",
+        "familyNote": "Letter grid plus frequency and index-of-coincidence charts.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "birthday-attack",
+      "category": "crypto",
+      "subcategory": "Breaking ciphers",
+      "name": "Birthday attack",
+      "description": "Two messages with the same hash turn up after about 2^(n/2) tries, not 2^n. This is why a hash needs twice as many bits as the security it promises.",
+      "route": "/#birthday-attack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          34
+        ],
+        "source": "src/packs/integrity",
+        "tests": [
+          "src/packs/integrity/integrity.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "partial",
+        "familyNote": "Value map plus a probability chart.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "length-extension",
+      "category": "crypto",
+      "subcategory": "Breaking ciphers",
+      "name": "Length extension attack",
+      "description": "Why SHA-256(secret + message) is a bad tag: an attacker who sees the tag can carry the hash on and sign extra text without the secret. HMAC stops it.",
+      "route": "/#length-extension",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          10
+        ],
+        "source": "src/packs/integrity",
+        "tests": [
+          "src/packs/integrity/integrity.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "password-storage",
+      "category": "security",
+      "subcategory": "Passwords",
+      "name": "Storing passwords",
+      "description": "A stolen user table kept as plain text, a fast hash, a salted hash and a slow salted hash. See how much work each one leaves a thief.",
+      "route": "/#password-storage",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          13
+        ],
+        "source": "src/packs/passwords",
+        "tests": [
+          "src/packs/passwords/passwords.test.tsx",
+          "src/packs/passwords/steps.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "rainbow-tables",
+      "category": "security",
+      "subcategory": "Passwords",
+      "name": "Rainbow tables",
+      "description": "Chains of hashes that let a thief look stolen password hashes up instead of guessing, trading memory for time. A salt makes them useless.",
+      "route": "/#rainbow-tables",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          21
+        ],
+        "source": "src/packs/passwords",
+        "tests": [
+          "src/packs/passwords/passwords.test.tsx",
+          "src/packs/passwords/steps.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "familyNote": "Chains of PINs and hashes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "password-strength",
+      "category": "security",
+      "subcategory": "Passwords",
+      "name": "Password strength",
+      "description": "Count the bits a password is worth, then see how words, keyboard runs and years cut them down, and how long each guessing speed needs.",
+      "route": "/#password-strength",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          24
+        ],
+        "source": "src/packs/passwords",
+        "tests": [
+          "src/packs/passwords/passwords.test.tsx",
+          "src/packs/passwords/steps.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "partial",
+        "familyNote": "No attack/defence switch: an analysis of the typed password with a time scale.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "brute-force",
+      "category": "security",
+      "subcategory": "Passwords",
+      "name": "Brute force and lockouts",
+      "description": "An attacker tries every PIN at a pretend login. Switch on a lockout, a growing delay or a rate limit and watch the same attack stall.",
+      "route": "/#brute-force",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          28
+        ],
+        "source": "src/packs/passwords",
+        "tests": [
+          "src/packs/passwords/passwords.test.tsx",
+          "src/packs/passwords/steps.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "familyNote": "Grid of every PIN.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "totp",
+      "category": "security",
+      "subcategory": "Authentication",
+      "name": "One-time codes (TOTP)",
+      "description": "The six digits of an authenticator app: a shared secret and the clock go through HMAC-SHA1 and are cut down to a code that changes every 30 seconds.",
+      "route": "/#totp",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          10
+        ],
+        "source": "src/packs/auth",
+        "tests": [
+          "src/packs/auth/auth.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under protocol sequence, but the page shows the bytes of each stage from secret to six digits.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "jwt",
+      "category": "security",
+      "subcategory": "Authentication",
+      "name": "JSON Web Tokens",
+      "description": "A login token in three parts: header, payload and an HMAC signature. Edit the payload and the signature stops matching; see the classic mistakes that let forgeries in.",
+      "route": "/#jwt",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/packs/auth",
+        "tests": [
+          "src/packs/auth/auth.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under protocol sequence, but the page is a token, the server checks and attack presets.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "timing-attack",
+      "category": "security",
+      "subcategory": "Authentication",
+      "name": "Timing attack",
+      "description": "A token check that stops at the first wrong byte answers a little later when more of the guess is right. Time it and the secret falls one byte at a time.",
+      "route": "/#timing-attack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          67
+        ],
+        "source": "src/packs/auth",
+        "tests": [
+          "src/packs/auth/auth.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "familyNote": "Bar chart of timings per guess.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "replay-attack",
+      "category": "security",
+      "subcategory": "Authentication",
+      "name": "Replay attacks and nonces",
+      "description": "An eavesdropper records a valid message and sends it again. A fresh random challenge, a timestamp or a counter makes each message usable only once.",
+      "route": "/#replay-attack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          9
+        ],
+        "source": "src/packs/auth",
+        "tests": [
+          "src/packs/auth/auth.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under attack/defense, but the page is a sequence diagram with defence switches.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sql-injection",
+      "category": "security",
+      "subcategory": "Web attacks",
+      "name": "SQL injection",
+      "description": "A login form that glues your input into a database query lets you rewrite the query. Watch a quote mark log in without a password, then watch placeholders stop it.",
+      "route": "/#sql-injection",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/web",
+        "tests": [
+          "src/packs/web/web.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "xss",
+      "category": "security",
+      "subcategory": "Web attacks",
+      "name": "Cross-site scripting",
+      "description": "A comment pasted into a page as it was typed can carry a script that runs in every reader's browser. Watch it steal a session, then watch escaping turn it into text.",
+      "route": "/#xss",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          17
+        ],
+        "source": "src/packs/web",
+        "tests": [
+          "src/packs/web/web.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "attack-defense-panel",
+        "familyFit": "clean",
+        "familyNote": "Draws the element tree as boxes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "csrf",
+      "category": "security",
+      "subcategory": "Web attacks",
+      "name": "Cross-site request forgery",
+      "description": "Another site can make your browser send a request to your bank, and the browser attaches your bank cookie. Watch a forged transfer, then stop it with a token or SameSite.",
+      "route": "/#csrf",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/packs/web",
+        "tests": [
+          "src/packs/web/web.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under attack/defense, but the page is a sequence diagram with cookie jar and ledger.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "buffer-overflow",
+      "category": "security",
+      "subcategory": "Memory safety",
+      "name": "Buffer overflow",
+      "description": "A copy into an 8-byte buffer that never checks the end runs on into the return address. Watch it send a program somewhere else, then stop it with a bounds check or a canary.",
+      "route": "/#buffer-overflow",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          24
+        ],
+        "source": "src/packs/web",
+        "tests": [
+          "src/packs/web/web.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "memory-layout",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "tcp-handshake",
+      "category": "security",
+      "subcategory": "Networks",
+      "name": "TCP handshake and SYN flood",
+      "description": "How TCP opens a connection with three segments, how a flood of fake openings fills the server's queue, and how SYN cookies keep it working.",
+      "route": "/#tcp-handshake",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          18
+        ],
+        "source": "src/packs/network",
+        "tests": [
+          "src/packs/network/network.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "port-scanning",
+      "category": "security",
+      "subcategory": "Networks",
+      "name": "Port scanning",
+      "description": "Knocking on every numbered port of a pretend host to see which services answer. Compares connect and SYN scans, what the defender sees, and how to show less.",
+      "route": "/#port-scanning",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          37
+        ],
+        "source": "src/packs/network",
+        "tests": [
+          "src/packs/network/network.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "packet-network-flow",
+        "familyFit": "clean",
+        "familyNote": "Port squares plus probe packets.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "firewall",
+      "category": "security",
+      "subcategory": "Networks",
+      "name": "Firewall rules",
+      "description": "An ordered table of rules where the first match decides whether a packet gets in. Reorder the rules and watch a shadowed rule, or a leaky default, let the wrong packet through.",
+      "route": "/#firewall",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          40
+        ],
+        "source": "src/packs/network",
+        "tests": [
+          "src/packs/network/network.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "packet-network-flow",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "arp-spoofing",
+      "category": "security",
+      "subcategory": "Networks",
+      "name": "ARP spoofing",
+      "description": "Machines on a local network find each other by asking out loud and believing any answer. Forged answers send the traffic through an attacker, unless the switch checks them.",
+      "route": "/#arp-spoofing",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          12
+        ],
+        "source": "src/packs/network",
+        "tests": [
+          "src/packs/network/network.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "packet-network-flow",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under protocol sequence, but the page is a network of boxes and wires.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "dns-poisoning",
+      "category": "security",
+      "subcategory": "Networks",
+      "name": "DNS lookup and cache poisoning",
+      "description": "How a resolver turns a name into an address by asking down a chain of servers, and how forged answers that guess the right ID poison its cache for everyone.",
+      "route": "/#dns-poisoning",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          27
+        ],
+        "source": "src/packs/network",
+        "tests": [
+          "src/packs/network/network.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "packet-network-flow",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under protocol sequence, but the page is a network of boxes and wires.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "tls-handshake",
+      "category": "security",
+      "subcategory": "Secure channels",
+      "name": "TLS handshake",
+      "description": "How a browser and a server agree on a fresh key and check who is who, one message at a time. Everything after the first two messages is encrypted.",
+      "route": "/#tls-handshake",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/channels",
+        "tests": [
+          "src/packs/channels/channels.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "man-in-the-middle",
+      "category": "security",
+      "subcategory": "Secure channels",
+      "name": "Man in the middle",
+      "description": "An attacker on the wire swaps in her own key-exchange values and ends up sharing one key with each side. Signed key shares catch the swap.",
+      "route": "/#man-in-the-middle",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          16
+        ],
+        "source": "src/packs/channels",
+        "tests": [
+          "src/packs/channels/channels.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "clean",
+        "familyNote": "Three lanes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "certificate-chain",
+      "category": "security",
+      "subcategory": "Secure channels",
+      "name": "Certificate chains",
+      "description": "How a browser decides to trust a site: it follows signatures from the site certificate up to a root it already has, checking names and dates on the way.",
+      "route": "/#certificate-chain",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          12
+        ],
+        "source": "src/packs/channels",
+        "tests": [
+          "src/packs/channels/channels.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "partial",
+        "familyNote": "Linked certificate boxes, not message arrows.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "forward-secrecy",
+      "category": "security",
+      "subcategory": "Secure channels",
+      "name": "Forward secrecy",
+      "description": "Why a key stolen today should not unlock traffic recorded last year: fresh Diffie-Hellman keys per session, compared with sending the key under RSA.",
+      "route": "/#forward-secrecy",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          17
+        ],
+        "source": "src/packs/channels",
+        "tests": [
+          "src/packs/channels/channels.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "protocol-sequence",
+        "familyFit": "partial",
+        "familyNote": "A timeline of recorded sessions.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "base64",
+      "category": "security",
+      "subcategory": "Encoding and hiding",
+      "name": "Base64",
+      "description": "Writes any bytes with 64 safe characters: three bytes become four letters. It is a change of spelling, not a lock, so anyone can turn it back.",
+      "route": "/#base64",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          21
+        ],
+        "source": "src/packs/encoding",
+        "tests": [
+          "src/packs/encoding/encoding.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "steganography",
+      "category": "security",
+      "subcategory": "Encoding and hiding",
+      "name": "Steganography",
+      "description": "Hides a message in the lowest bits of a picture, where no eye can see the change. Hiding is not encrypting: whoever finds it can read it.",
+      "route": "/#steganography",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          66
+        ],
+        "source": "src/packs/encoding",
+        "tests": [
+          "src/packs/encoding/encoding.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "partial",
+        "familyNote": "16 × 16 pixel picture.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "check-digits",
+      "category": "security",
+      "subcategory": "Error detection",
+      "name": "Parity and check digits",
+      "description": "One extra bit or digit, worked out from the rest, lets the receiver notice a slip. Parity guards bytes, and the Luhn digit guards card numbers.",
+      "route": "/#check-digits",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/encoding",
+        "tests": [
+          "src/packs/encoding/encoding.test.tsx"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "Two players on one page."
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "The page has two players (parity, Luhn).",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "crc",
+      "category": "security",
+      "subcategory": "Error detection",
+      "name": "Cyclic redundancy check",
+      "description": "Divides the message bits by a fixed pattern with XOR and sends the remainder along. Networks and file formats use it to catch bursts of damaged bits.",
+      "route": "/#crc",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          33
+        ],
+        "source": "src/packs/encoding",
+        "tests": [
+          "src/packs/encoding/encoding.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "hamming-code",
+      "category": "security",
+      "subcategory": "Error detection",
+      "name": "Hamming code",
+      "description": "Three parity bits in overlapping groups guard four data bits. When one bit flips, the failing groups spell out its position, so it can be put right.",
+      "route": "/#hamming-code",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/packs/encoding",
+        "tests": [
+          "src/packs/encoding/encoding.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "stack",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Stack",
+      "description": "A stack is a pile: the last value put on is the first one taken off (last in, first out). Function calls, undo buttons and depth-first search all run on a stack.",
+      "route": "/#stack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/structures",
+        "tests": [
+          "src/structures/structures.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "The step generator is pure but lives in the same .tsx file as its picture."
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "queue",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Queue",
+      "description": "A queue is a line: the first value to join is the first to leave (first in, first out). Printers, message buffers and breadth-first search all run on a queue.",
+      "route": "/#queue",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          15
+        ],
+        "source": "src/structures",
+        "tests": [
+          "src/structures/structures.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "The step generator is pure but lives in the same .tsx file as its picture."
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "linked-list",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Linked list",
+      "description": "A chain of nodes, each holding a value and a link to the next node. Adding at the front is instant, but reaching a value means walking the chain from the start.",
+      "route": "/#linked-list",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          15
+        ],
+        "source": "src/structures",
+        "tests": [
+          "src/structures/structures.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "The step generator is pure but lives in the same .tsx file as its picture."
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "dynamic-array",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Dynamic array",
+      "description": "An array that grows: it keeps spare room at the end, and when that runs out it copies everything into a bigger array. Python lists, Java's ArrayList and C++ vectors work like this.",
+      "route": "/#dynamic-array",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          26
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "doubly-linked-list",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Doubly linked list",
+      "description": "A chain of nodes where each one points at the node after it and the node before it. Both ends can be reached at once, and a node in hand can be removed without a walk.",
+      "route": "/#doubly-linked-list",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          32
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "deque",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Deque",
+      "description": "A queue that is open at both ends: values can join or leave at the front and at the back, each in one step. It can stand in for a stack or a queue.",
+      "route": "/#deque",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          18
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "circular-queue",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Circular queue",
+      "description": "A queue in a fixed array whose end joins its start, so freed slots are used again. Keyboard buffers, audio streams and network cards all use one.",
+      "route": "/#circular-queue",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          26
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "familyNote": "Slots drawn as a ring.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "lru-cache",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "LRU cache",
+      "description": "A small, fast store that throws out whatever was used longest ago when it is full. A hash map finds a key in one step; a linked list keeps the order of use.",
+      "route": "/#lru-cache",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          35
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "skip-list",
+      "category": "structures",
+      "subcategory": "Linear",
+      "name": "Skip list",
+      "description": "A sorted linked list with express lanes: extra pointers that jump over many nodes at once. Coin flips decide the lanes, and search takes about log n steps.",
+      "route": "/#skip-list",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          113
+        ],
+        "source": "src/packs/linear",
+        "tests": [
+          "src/packs/linear/linear.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "pointer-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "hash-table-chaining",
+      "category": "structures",
+      "subcategory": "Hashing and sets",
+      "name": "Hash table: chaining",
+      "description": "An array of buckets, each a short linked list. The key picks its bucket, so a search walks one short chain instead of the whole table.",
+      "route": "/#hash-table-chaining",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          34
+        ],
+        "source": "src/packs/hashing",
+        "tests": [
+          "src/packs/hashing/hashing.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "hash-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "hash-table-probing",
+      "category": "structures",
+      "subcategory": "Hashing and sets",
+      "name": "Hash table: open addressing",
+      "description": "Every key lives in the array itself. When its slot is taken, it walks to the next free one. Fast and compact, as long as the table stays well under full.",
+      "route": "/#hash-table-probing",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          37
+        ],
+        "source": "src/packs/hashing",
+        "tests": [
+          "src/packs/hashing/hashing.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "hash-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "bloom-filter",
+      "category": "structures",
+      "subcategory": "Hashing and sets",
+      "name": "Bloom filter",
+      "description": "A row of bits that answers \"have I seen this?\" in a few steps and very little memory. It can wrongly say yes, but it never wrongly says no.",
+      "route": "/#bloom-filter",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          24
+        ],
+        "source": "src/packs/hashing",
+        "tests": [
+          "src/packs/hashing/hashing.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "hash-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "union-find",
+      "category": "structures",
+      "subcategory": "Hashing and sets",
+      "name": "Union-find",
+      "description": "Keeps track of which items are in the same group, as a forest of trees. Two shortcuts make every union and find take almost constant time.",
+      "route": "/#union-find",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          41
+        ],
+        "source": "src/packs/hashing",
+        "tests": [
+          "src/packs/hashing/hashing.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "familyNote": "R2: not listed. A forest plus the parent and rank arrays.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "hash-set",
+      "category": "structures",
+      "subcategory": "Hashing and sets",
+      "name": "Hash set",
+      "description": "A collection that holds each value once and can say in one step whether a value is in it. The everyday use: removing repeats from a list.",
+      "route": "/#hash-set",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          19
+        ],
+        "source": "src/packs/hashing",
+        "tests": [
+          "src/packs/hashing/hashing.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "hash-structures",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "binary-search-tree",
+      "category": "structures",
+      "subcategory": "Trees",
+      "name": "Binary search tree",
+      "description": "A tree where everything to the left of a node is smaller and everything to the right is larger. Each comparison throws away a whole subtree, like binary search on a structure that can grow.",
+      "route": "/#binary-search-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          25
+        ],
+        "source": "src/structures",
+        "tests": [
+          "src/structures/structures.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "The step generator is pure but lives in the same .tsx file as its picture."
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "bst-invariants"
+      },
+      "limitations": []
+    },
+    {
+      "id": "min-heap",
+      "category": "structures",
+      "subcategory": "Trees",
+      "name": "Min-heap (priority queue)",
+      "description": "A heap always knows its smallest value. It is how a priority queue works: put values in in any order, and take them out smallest first. Dijkstra, Prim and task schedulers all rely on it.",
+      "route": "/#min-heap",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          30
+        ],
+        "source": "src/structures",
+        "tests": [
+          "src/structures/structures.test.ts"
+        ],
+        "adapterFeasibility": "moderate",
+        "adapterNote": "The step generator is pure but lives in the same .tsx file as its picture."
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "heap-invariants"
+      },
+      "limitations": []
+    },
+    {
+      "id": "trie",
+      "category": "structures",
+      "subcategory": "Trees",
+      "name": "Trie",
+      "description": "A tree of letters where every word is a path from the root. Words that start the same share nodes, so looking up a word or a prefix takes one step per letter.",
+      "route": "/#trie",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          47
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "tree-traversals",
+      "category": "structures",
+      "subcategory": "Trees",
+      "name": "Tree traversals",
+      "description": "Four ways to visit every node of a binary tree once: inorder, preorder, postorder and level order. Each order suits a different job, from sorting to copying a tree.",
+      "route": "/#tree-traversals",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          38
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "max-heap",
+      "category": "structures",
+      "subcategory": "Trees",
+      "name": "Max-heap and heapify",
+      "description": "A tree kept in an array where every parent is at least as large as its children. Sifting down from the last parent turns any array into a heap in O(n) time.",
+      "route": "/#max-heap",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          40
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "heap-invariants"
+      },
+      "limitations": []
+    },
+    {
+      "id": "avl-tree",
+      "category": "structures",
+      "subcategory": "Balanced trees",
+      "name": "AVL tree",
+      "description": "A binary search tree that rebalances itself with rotations after every insert and delete, so its height stays close to log n and every operation stays fast.",
+      "route": "/#avl-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          59
+        ],
+        "source": "src/packs/balanced",
+        "tests": [
+          "src/packs/balanced/balanced.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "avl-invariants"
+      },
+      "limitations": []
+    },
+    {
+      "id": "red-black-tree",
+      "category": "structures",
+      "subcategory": "Balanced trees",
+      "name": "Red-black tree",
+      "description": "A binary search tree that colours each node red or black and repairs the colours after every insert, so no path is ever more than twice as long as another.",
+      "route": "/#red-black-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          40
+        ],
+        "source": "src/packs/balanced",
+        "tests": [
+          "src/packs/balanced/balanced.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "b-tree",
+      "category": "structures",
+      "subcategory": "Balanced trees",
+      "name": "B-tree",
+      "description": "A search tree whose nodes hold several keys and many children, so it stays very shallow. Databases and file systems use it to find data in few disk reads.",
+      "route": "/#b-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          27
+        ],
+        "source": "src/packs/balanced",
+        "tests": [
+          "src/packs/balanced/balanced.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "familyNote": "Multi-key nodes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "segment-tree",
+      "category": "structures",
+      "subcategory": "Range queries",
+      "name": "Segment tree",
+      "description": "A tree where every node stores the sum of one stretch of the array. Any range sum is a few stored nodes added together, and changing a value touches one path.",
+      "route": "/#segment-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          55
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "familyNote": "Nodes as wide as the stretch they cover.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "fenwick-tree",
+      "category": "structures",
+      "subcategory": "Range queries",
+      "name": "Fenwick tree",
+      "description": "One array where cell i holds the sum of the last (i & −i) values up to i. Prefix sums and changes both take O(log n) jumps, found by flipping bits.",
+      "route": "/#fenwick-tree",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          42
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "partial",
+        "familyNote": "Drawn as bars over array stretches, not as nodes and edges.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sparse-table",
+      "category": "structures",
+      "subcategory": "Range queries",
+      "name": "Sparse table",
+      "description": "Precompute the minimum of every stretch whose length is a power of two. Then the minimum of any range comes from two overlapping stretches in O(1).",
+      "route": "/#sparse-table",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          36
+        ],
+        "source": "src/packs/range",
+        "tests": [
+          "src/packs/range/range.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "familyNote": "R2: not listed.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "linear-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Linear search",
+      "description": "Check every value in turn until the target turns up or the array runs out. It works on any array, sorted or not.",
+      "route": "/#linear-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          5
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "binary-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Binary search",
+      "description": "On a sorted array, look at the middle value. If the target is smaller, throw away the right half; if larger, the left half. Each step halves what is left.",
+      "route": "/#binary-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          4
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "jump-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Jump search",
+      "description": "On a sorted array, leap ahead a block at a time until a block ends at or past the target, then walk through that one block. It needs about √n looks.",
+      "route": "/#jump-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          8
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "interpolation-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Interpolation search",
+      "description": "Guess where the target should be from its value, the way you open a dictionary near the back for a word starting with T. On evenly spread data it needs very few looks.",
+      "route": "/#interpolation-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          7
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "exponential-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Exponential search",
+      "description": "Look at positions 1, 2, 4, 8 and so on until one reaches the target, then binary search between the last two. It is quick when the target sits near the front.",
+      "route": "/#exponential-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "ternary-search",
+      "category": "algorithms",
+      "subcategory": "Searching",
+      "name": "Ternary search",
+      "description": "Like binary search, but with two middle points that cut the range into three parts. Each round keeps one third and throws two thirds away.",
+      "route": "/#ternary-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          7
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "search-reference"
+      },
+      "limitations": []
+    },
+    {
+      "id": "bubble-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Bubble sort",
+      "description": "Walk along the array comparing neighbours and swap any pair that is out of order. After each pass the largest remaining value has \"bubbled\" to the end.",
+      "route": "/#bubble-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          78
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "selection-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Selection sort",
+      "description": "Find the smallest value in the unsorted part and swap it to the front. Repeat with the rest. It makes few swaps but always scans everything.",
+      "route": "/#selection-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          64
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "insertion-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Insertion sort",
+      "description": "Grow a sorted section at the front. Take the next value and slide it left until it sits in the right place, the way people sort a hand of cards.",
+      "route": "/#insertion-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          63
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "merge-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Merge sort",
+      "description": "Split the array in half, sort each half, then merge the two sorted halves. Merging is easy because only the front of each half needs comparing.",
+      "route": "/#merge-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          55
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "quick-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Quick sort",
+      "description": "Pick a pivot, move everything smaller to its left and everything larger to its right, then sort each side the same way. The pivot lands in its final position.",
+      "route": "/#quick-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          50
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "heap-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Heap sort",
+      "description": "Arrange the array as a max-heap, where every parent is at least as large as its children. Then repeatedly move the largest value, at the front, to the end.",
+      "route": "/#heap-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          68
+        ],
+        "source": "src/dsa",
+        "tests": [
+          "src/dsa/dsa.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Also draws the heap as a tree.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "shell-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Shell sort",
+      "description": "Insertion sort is slow because a value moves one place at a time. Shell sort first sorts values that are a wide gap apart, then shrinks the gap until it is 1.",
+      "route": "/#shell-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          105
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "cocktail-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Cocktail shaker sort",
+      "description": "Bubble sort that sweeps both ways. A sweep to the right carries the largest value to the back, then a sweep to the left carries the smallest to the front.",
+      "route": "/#cocktail-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          67
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "comb-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Comb sort",
+      "description": "Bubble sort with a gap. It compares values far apart first and divides the gap by 1.3 each pass, which clears out the small values that bubble sort leaves stuck near the end.",
+      "route": "/#comb-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          62
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "counting-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Counting sort",
+      "description": "Sorts small whole numbers without comparing them. It counts how often each value appears, turns the counts into positions and drops every value straight into its place.",
+      "route": "/#counting-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          38
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Cards moving between array, counts and output (DistributionPage).",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "radix-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Radix sort",
+      "description": "Sorts numbers one digit at a time, starting with the last digit. Each pass deals the values into ten buckets and collects them again, and no two values are ever compared.",
+      "route": "/#radix-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          46
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Cards moving between array, buckets and output (DistributionPage).",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "bucket-sort",
+      "category": "algorithms",
+      "subcategory": "Sorting",
+      "name": "Bucket sort",
+      "description": "Scatter the values into buckets that each cover a range, sort each small bucket, then read the buckets back in order. It is fast when the values are spread evenly.",
+      "route": "/#bucket-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          32
+        ],
+        "source": "src/packs/sorting",
+        "tests": [
+          "src/packs/sorting/sorting.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Cards moving between array, buckets and output (DistributionPage).",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "sort-property"
+      },
+      "limitations": []
+    },
+    {
+      "id": "two-pointers",
+      "category": "algorithms",
+      "subcategory": "Arrays",
+      "name": "Two pointers",
+      "description": "Find two values in a sorted array that add up to a target. A pointer starts at each end and they walk inwards, so each value is looked at once instead of trying every pair.",
+      "route": "/#two-pointers",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          11
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sliding-window",
+      "category": "algorithms",
+      "subcategory": "Arrays",
+      "name": "Sliding window",
+      "description": "Find the largest sum of any k neighbours. Add up the first k once, then slide the window along: add the value that comes in and subtract the one that goes out.",
+      "route": "/#sliding-window",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          22
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "kadane",
+      "category": "algorithms",
+      "subcategory": "Arrays",
+      "name": "Kadane's algorithm",
+      "description": "Find the run of neighbouring values with the largest sum, even when some values are negative. One pass is enough: at each value, either extend the run or start again.",
+      "route": "/#kadane",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          24
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Bars above and below a zero line.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "prefix-sums",
+      "category": "algorithms",
+      "subcategory": "Arrays",
+      "name": "Prefix sums",
+      "description": "Add up the array once into a table of running totals. After that, the sum of any stretch of the array is a single subtraction, however long the stretch is.",
+      "route": "/#prefix-sums",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          20
+        ],
+        "source": "src/packs/arrays",
+        "tests": [
+          "src/packs/arrays/arrays.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "Two rows of cells with tapes.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "bfs",
+      "category": "algorithms",
+      "subcategory": "Graphs",
+      "name": "Breadth-first search",
+      "description": "Visit the start node, then all of its neighbours, then all of their neighbours, spreading out one ring at a time. The nodes waiting to be visited sit in a queue.",
+      "route": "/#bfs",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          23
+        ],
+        "source": "src/graphs",
+        "tests": [
+          "src/graphs/graphs.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "dfs",
+      "category": "algorithms",
+      "subcategory": "Graphs",
+      "name": "Depth-first search",
+      "description": "Follow one path as far as it goes, and only back up when it runs out. The nodes waiting to be visited sit on a stack, so the newest one found is the next one visited.",
+      "route": "/#dfs",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          32
+        ],
+        "source": "src/graphs",
+        "tests": [
+          "src/graphs/graphs.test.ts"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "topological-sort",
+      "category": "algorithms",
+      "subcategory": "Graphs",
+      "name": "Topological sort",
+      "description": "Order the nodes of a directed graph so every arrow points forward, like tasks placed after the tasks they need. Kahn's algorithm uses in-degrees and a queue.",
+      "route": "/#topological-sort",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          21
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "strongly-connected-components",
+      "category": "algorithms",
+      "subcategory": "Graphs",
+      "name": "Strongly connected components",
+      "description": "Split a directed graph into groups where every node can reach every other. Kosaraju's algorithm needs just two depth-first searches, the second on the reversed graph.",
+      "route": "/#strongly-connected-components",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          49
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "dijkstra",
+      "category": "algorithms",
+      "subcategory": "Shortest paths",
+      "name": "Dijkstra's algorithm",
+      "description": "The shortest route from one node to every other, when no weight is negative. It always finishes the closest waiting node next, so each distance is final once found.",
+      "route": "/#dijkstra",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          34
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "bellman-ford",
+      "category": "algorithms",
+      "subcategory": "Shortest paths",
+      "name": "Bellman-Ford",
+      "description": "Shortest routes from one node even when some weights are negative. It relaxes every edge n − 1 times, then once more to catch a negative cycle.",
+      "route": "/#bellman-ford",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          61
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "floyd-warshall",
+      "category": "algorithms",
+      "subcategory": "Shortest paths",
+      "name": "Floyd-Warshall",
+      "description": "Shortest distances between every pair of nodes at once. Each node in turn is allowed as a stop, and the table of distances is improved through it.",
+      "route": "/#floyd-warshall",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          44
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "familyNote": "Graph plus distance matrix.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "prim",
+      "category": "algorithms",
+      "subcategory": "Spanning trees",
+      "name": "Prim's algorithm",
+      "description": "Grow a minimum spanning tree from one node: the cheapest set of edges that joins every node. Each step adds the cheapest edge leaving the tree.",
+      "route": "/#prim",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          21
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "kruskal",
+      "category": "algorithms",
+      "subcategory": "Spanning trees",
+      "name": "Kruskal's algorithm",
+      "description": "Build a minimum spanning tree by taking edges from cheapest to dearest, skipping any that would close a loop. Union-find tells whether two nodes are already joined.",
+      "route": "/#kruskal",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          14
+        ],
+        "source": "src/packs/graphs",
+        "tests": [
+          "src/packs/graphs/graphs.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "graph",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": "graph-cross-check"
+      },
+      "limitations": []
+    },
+    {
+      "id": "grid-pathfinding",
+      "category": "algorithms",
+      "subcategory": "Grids and mazes",
+      "name": "Pathfinding on a grid",
+      "description": "Find a route across a grid around walls and through mud. Five searches differ only in which waiting square they look at next, and that one choice changes everything.",
+      "route": "/#grid-pathfinding",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          157
+        ],
+        "source": "src/packs/grid",
+        "tests": [
+          "src/packs/grid/grid.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "a-star",
+      "category": "algorithms",
+      "subcategory": "Grids and mazes",
+      "name": "A* search",
+      "description": "The shortest path, found by always looking next at the square with the lowest f = g + h: the cost so far plus a guess of the cost left. A good guess saves most of the work.",
+      "route": "/#a-star",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          42
+        ],
+        "source": "src/packs/grid",
+        "tests": [
+          "src/packs/grid/grid.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under graph, but the page runs on a grid of squares.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "flood-fill",
+      "category": "algorithms",
+      "subcategory": "Grids and mazes",
+      "name": "Flood fill",
+      "description": "The paint-bucket tool: repaint one square and every square of the same colour joined to it. A to-do list of squares decides the order, as a queue or a stack.",
+      "route": "/#flood-fill",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          76
+        ],
+        "source": "src/packs/grid",
+        "tests": [
+          "src/packs/grid/grid.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "maze-generation",
+      "category": "algorithms",
+      "subcategory": "Grids and mazes",
+      "name": "Maze generation",
+      "description": "Carve a maze with exactly one route between any two cells, using a random walk that backs up from dead ends, or a maze that grows outwards. Then solve it.",
+      "route": "/#maze-generation",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          98
+        ],
+        "source": "src/packs/grid",
+        "tests": [
+          "src/packs/grid/grid.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "recursion",
+      "category": "algorithms",
+      "subcategory": "Recursion and backtracking",
+      "name": "Recursion and the call stack",
+      "description": "A function that calls itself on a smaller problem, until it reaches one it can answer at once. Watch the calls pile up on the stack, then return one by one.",
+      "route": "/#recursion",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          10
+        ],
+        "source": "src/packs/backtracking",
+        "tests": [
+          "src/packs/backtracking/backtracking.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "call-stack-recursion",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "tower-of-hanoi",
+      "category": "algorithms",
+      "subcategory": "Recursion and backtracking",
+      "name": "Tower of Hanoi",
+      "description": "Move a tower of discs to another peg, one disc at a time, never putting a bigger disc on a smaller one. Recursion solves it in 2ⁿ − 1 moves.",
+      "route": "/#tower-of-hanoi",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          45
+        ],
+        "source": "src/packs/backtracking",
+        "tests": [
+          "src/packs/backtracking/backtracking.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "call-stack-recursion",
+        "familyFit": "clean",
+        "familyNote": "Pegs and discs beside the call stack.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "permutations",
+      "category": "algorithms",
+      "subcategory": "Recursion and backtracking",
+      "name": "Subsets and permutations",
+      "description": "List every subset of a few items, then every ordering of them. One recursive function makes a choice, calls itself for the rest, and undoes the choice on the way back.",
+      "route": "/#permutations",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          28
+        ],
+        "source": "src/packs/backtracking",
+        "tests": [
+          "src/packs/backtracking/backtracking.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "call-stack-recursion",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "n-queens",
+      "category": "algorithms",
+      "subcategory": "Recursion and backtracking",
+      "name": "N-Queens",
+      "description": "Place N queens on an N by N chessboard so that no two attack each other. Backtracking tries a square, and undoes it when a row runs out of safe squares.",
+      "route": "/#n-queens",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          79
+        ],
+        "source": "src/packs/backtracking",
+        "tests": [
+          "src/packs/backtracking/backtracking.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sudoku",
+      "category": "algorithms",
+      "subcategory": "Recursion and backtracking",
+      "name": "Sudoku solver",
+      "description": "Fill a 9 by 9 grid so every row, column and box holds 1 to 9. Backtracking tries each digit in turn and rubs out its last choice when it gets stuck.",
+      "route": "/#sudoku",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          234
+        ],
+        "source": "src/packs/backtracking",
+        "tests": [
+          "src/packs/backtracking/backtracking.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "fibonacci",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "Fibonacci three ways",
+      "description": "Work out Fibonacci numbers by plain recursion, by recursion with a memo, and by filling a table. The same answer, but the call counts differ enormously.",
+      "route": "/#fibonacci",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          37
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "call-stack-recursion",
+        "familyFit": "clean",
+        "familyNote": "Tree of calls; the bottom-up version is a one-row table.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "longest-common-subsequence",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "Longest common subsequence",
+      "description": "Find the longest run of letters that two words share in the same order, gaps allowed. It is the idea behind tools that compare files and line up DNA.",
+      "route": "/#longest-common-subsequence",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          53
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "edit-distance",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "Edit distance",
+      "description": "Count the fewest one-letter inserts, deletes and replacements that turn one word into another. Spell checkers use it to suggest the word you meant.",
+      "route": "/#edit-distance",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          53
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "knapsack",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "0/1 knapsack",
+      "description": "Choose items to fill a bag that holds a limited weight, so their total value is as large as possible. Each item goes in whole or not at all.",
+      "route": "/#knapsack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          39
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "coin-change",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "Coin change",
+      "description": "Find the fewest coins that add up to an amount. Always grabbing the biggest coin can fail; a table of every smaller amount never does.",
+      "route": "/#coin-change",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          33
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "longest-increasing-subsequence",
+      "category": "algorithms",
+      "subcategory": "Dynamic programming",
+      "name": "Longest increasing subsequence",
+      "description": "Find the longest run of values that keep rising, picked from a list in order but not necessarily side by side. Each position learns from every earlier one.",
+      "route": "/#longest-increasing-subsequence",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          53
+        ],
+        "source": "src/packs/dp",
+        "tests": [
+          "src/packs/dp/dp.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "array-bars",
+        "familyFit": "clean",
+        "familyNote": "R2: not listed. Bars above a two-row table.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "naive-string-search",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Naive string search",
+      "description": "Try the pattern at every position of the text and compare letter by letter. Simple and often fast enough, but repetitive text can make it check the same letters over and over.",
+      "route": "/#naive-string-search",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          53
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "kmp",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Knuth-Morris-Pratt",
+      "description": "Find a pattern without ever stepping back in the text. A small table, built from the pattern alone, says how far the pattern can jump after a mismatch.",
+      "route": "/#kmp",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          42
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "rabin-karp",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Rabin-Karp",
+      "description": "Compare numbers instead of letters: each window of the text gets a hash that is updated in a few sums as the window slides. Letters are checked only when the hashes agree.",
+      "route": "/#rabin-karp",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          40
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "boyer-moore-horspool",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Boyer-Moore-Horspool",
+      "description": "Compare the pattern from its right end, then jump ahead by a table of letters. On ordinary text most letters are skipped without ever being read.",
+      "route": "/#boyer-moore-horspool",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          30
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "longest-palindrome",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Longest palindrome",
+      "description": "Find the longest stretch of a text that reads the same both ways, by growing outwards from every possible centre. Simple, needs no extra memory, and takes O(n²) at worst.",
+      "route": "/#longest-palindrome",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          34
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "run-length-encoding",
+      "category": "algorithms",
+      "subcategory": "Strings",
+      "name": "Run-length encoding",
+      "description": "The simplest compression: a run of the same letter becomes a count and the letter, so aaaab becomes 4a1b. Great for long runs, and worse than nothing without them.",
+      "route": "/#run-length-encoding",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          30
+        ],
+        "source": "src/packs/strings",
+        "tests": [
+          "src/packs/strings/strings.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "string-processing",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "huffman-coding",
+      "category": "algorithms",
+      "subcategory": "Greedy",
+      "name": "Huffman coding",
+      "description": "Gives common letters short codes and rare ones long codes, built by joining the two rarest letters again and again. No code starts another, so the bits need no gaps.",
+      "route": "/#huffman-coding",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          31
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "tree",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under string processing, but the main picture is a forest joining into a code tree.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "activity-selection",
+      "category": "algorithms",
+      "subcategory": "Greedy",
+      "name": "Activity selection",
+      "description": "Fit as many activities as possible into one room, none overlapping. Sorting by finish time and taking each one that fits gives the most, every time.",
+      "route": "/#activity-selection",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          14
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "interval-timeline",
+        "familyFit": "clean",
+        "familyNote": "R2: no family fits. Bars on a timeline.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "fractional-knapsack",
+      "category": "algorithms",
+      "subcategory": "Greedy",
+      "name": "Fractional knapsack",
+      "description": "Fill a bag with the most value when items can be cut: take them in order of value per unit of weight and cut the last one to fit. Greedy is best here, unlike the 0/1 version.",
+      "route": "/#fractional-knapsack",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          13
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "interval-timeline",
+        "familyFit": "partial",
+        "familyNote": "R2: no family fits. Item bars and a bag filling up.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "job-scheduling",
+      "category": "algorithms",
+      "subcategory": "Greedy",
+      "name": "Job scheduling with deadlines",
+      "description": "Each job takes one time slot and pays only if done by its deadline. Take jobs from the best paid down, each in the latest free slot before its deadline.",
+      "route": "/#job-scheduling",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          16
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "interval-timeline",
+        "familyFit": "clean",
+        "familyNote": "R2: no family fits. Time slots per job.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "sieve-of-eratosthenes",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Sieve of Eratosthenes",
+      "description": "Finds every prime up to n by crossing off the multiples of each prime in turn. Whatever is never crossed off is prime, and no division is needed.",
+      "route": "/#sieve-of-eratosthenes",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          116
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "grid-table",
+        "familyFit": "clean",
+        "familyNote": "R2: listed under number theory, but the page is a grid of numbers.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "euclid-gcd",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Euclid's algorithm",
+      "description": "Finds the greatest common divisor of two numbers by repeated remainders, pictured as cutting a rectangle into squares. The extended version also finds the x and y that RSA needs.",
+      "route": "/#euclid-gcd",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          16
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "familyNote": "Rectangle cut into squares beside the remainder table.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "fast-exponentiation",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Fast exponentiation",
+      "description": "Works out base^exponent mod m with a handful of multiplications by squaring once per bit of the exponent. RSA and Diffie-Hellman could not work without it.",
+      "route": "/#fast-exponentiation",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          17
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "number-bases",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Binary and hexadecimal",
+      "description": "Writes a number in base 2 and base 16 by dividing and keeping the remainders, and reads it back by adding place values. Computers store everything as bits.",
+      "route": "/#number-bases",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          17
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "R2: not listed.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "twos-complement",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Two's complement",
+      "description": "Stores negative numbers in bits by flipping the bits and adding one, so the same adder handles both signs. Overflow is what happens when an answer does not fit.",
+      "route": "/#twos-complement",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          15
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "bit-block-state",
+        "familyFit": "clean",
+        "familyNote": "R2: not listed. Number wheel plus adder.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "binary-search-answer",
+      "category": "algorithms",
+      "subcategory": "Numbers",
+      "name": "Square roots by bisection",
+      "description": "Finds a square root by trapping it between low and high and halving the gap each time. The same idea as binary search, and the simplest way to solve an equation by computer.",
+      "route": "/#binary-search-answer",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          24
+        ],
+        "source": "src/packs/numbers",
+        "tests": [
+          "src/packs/numbers/numbers.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "number-theory",
+        "familyFit": "partial",
+        "familyNote": "R2: not listed. Two number lines.",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "convex-hull",
+      "category": "algorithms",
+      "subcategory": "Geometry",
+      "name": "Convex hull",
+      "description": "The convex hull is the outline a rubber band makes around a set of points. The Graham scan finds it by sorting the points by angle and keeping only left turns.",
+      "route": "/#convex-hull",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          23
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "geometry",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    },
+    {
+      "id": "closest-pair",
+      "category": "algorithms",
+      "subcategory": "Geometry",
+      "name": "Closest pair of points",
+      "description": "Find the two points nearest each other. Measuring every pair takes n² time; splitting the plane in half and checking only a thin strip by the line is far quicker.",
+      "route": "/#closest-pair",
+      "existing": {
+        "experience": "interactive-sim",
+        "level": 3,
+        "controls": [
+          "play",
+          "pause",
+          "step",
+          "rewind",
+          "skip-to-end",
+          "scrub",
+          "speed",
+          "input"
+        ],
+        "defaultRunSteps": [
+          50
+        ],
+        "source": "src/packs/greedy",
+        "tests": [
+          "src/packs/greedy/greedy.test.tsx"
+        ],
+        "adapterFeasibility": "easy"
+      },
+      "target": {
+        "level": 3,
+        "family": "geometry",
+        "familyFit": "clean",
+        "preview": "mini-trace",
+        "retained": true
+      },
+      "status": "not-started",
+      "evidence": {
+        "tests": [],
+        "screenshots": [],
+        "oracle": null
+      },
+      "limitations": []
+    }
+  ]
+}
