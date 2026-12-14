@@ -3,6 +3,7 @@
 // or added back up (from binary or hex).
 
 import { useMemo, useState } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import { Card, ErrorNote, HowItWorks, Legend, PageHeader, Panel, Segmented, SimLayout, StepNote, Swatch, TextField, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
@@ -208,11 +209,13 @@ function DivisionLadder({ trace, step }: { trace: BaseTrace; step?: BaseStep }) 
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-muted">{trace.value === 0 ? '0 needs no division.' : 'Each division adds a row.'}</p>
       ) : (
-        <ol className="scroll-thin m-0 flex list-none flex-col gap-1 overflow-x-auto p-0">
+        <ol className="scroll-thin relative isolate m-0 flex list-none flex-col gap-1 overflow-x-auto p-0">
+          {/* Marks the division just done: it glides down to each new row. */}
+          <GlideBand as="li" watch={`${step?.line}:${rows.length}`} className="rounded-md border border-compare bg-compare/20" />
           {rows.map((row, index) => {
             const now = step?.line === 3 && index === rows.length - 1;
             return (
-              <li key={index} className={cx('flex w-max min-w-full items-center gap-3 rounded-md border px-2 py-1 font-mono text-base text-ink tabular-nums transition-colors duration-200', now ? 'border-compare bg-compare/20' : 'border-transparent')}>
+              <li key={index} data-now={now ? '' : undefined} className="flex w-max min-w-full items-center gap-3 rounded-md border border-transparent px-2 py-1 font-mono text-base text-ink tabular-nums">
                 <span className="w-52 shrink-0 whitespace-nowrap text-ink-2">
                   {fmt(row.n)} ÷ 2 = {fmt(row.q)}
                 </span>
@@ -237,11 +240,13 @@ function PlaceSum({ trace, step }: { trace: BaseTrace; step?: BaseStep }) {
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-muted">Each digit adds a row, starting from the right.</p>
       ) : (
-        <ol className="scroll-thin m-0 flex max-h-80 list-none flex-col gap-1 overflow-y-auto p-0">
+        <ol className="scroll-thin relative isolate m-0 flex max-h-80 list-none flex-col gap-1 overflow-y-auto p-0">
+          {/* Marks the digit just added to the total: it glides down to each new row. */}
+          <GlideBand as="li" watch={`${step?.line}:${rows.length}`} className="rounded-md border border-compare bg-compare/20" />
           {rows.map((row, index) => {
             const now = step?.line === 9 && index === rows.length - 1;
             return (
-              <li key={index} className={cx('flex flex-wrap items-center gap-x-3 rounded-md border px-2 py-1 font-mono text-base text-ink tabular-nums transition-colors duration-200', now ? 'border-compare bg-compare/20' : 'border-transparent')}>
+              <li key={index} data-now={now ? '' : undefined} className="flex flex-wrap items-center gap-x-3 rounded-md border border-transparent px-2 py-1 font-mono text-base text-ink tabular-nums">
                 <span className="w-32 text-sm text-muted">
                   {name} {row.place}
                 </span>

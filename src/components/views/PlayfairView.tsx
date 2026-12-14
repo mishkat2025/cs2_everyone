@@ -4,6 +4,7 @@
 import { motion } from 'motion/react';
 import type { Mode, PlayfairStep, PlayfairTrace, Pos } from '../../ciphers/types';
 import { Stage } from '../../structures/parts';
+import { GlideBand } from '../GlideBand';
 import { ArrowRightIcon } from '../Icons';
 import { Chip, Panel, StepNote, cx, inputTone, outputTone, ringTone, softTone } from '../ui';
 
@@ -133,14 +134,15 @@ export function PlayfairView({ trace, step, mode }: { trace: PlayfairTrace; step
 
           {/* Every pair in the message */}
           <Panel title="All the pairs" hint={`${Math.min(step, total)} of ${total} done`}>
-            <ol className="m-0 flex list-none flex-wrap gap-2 p-0">
+            <ol className="relative isolate m-0 flex list-none flex-wrap gap-2 p-0">
+              {/* Marks the pair being worked on, and glides from pair to pair. */}
+              <GlideBand as="li" watch={`${step}:${total}`} className="rounded-lg border border-compare bg-compare/20" />
               {trace.steps.map((s, i) => (
                 <li
                   key={i}
-                  className={cx(
-                    'flex items-center gap-2 rounded-lg border px-2 py-1.5 transition-colors',
-                    i === step - 1 ? 'border-compare bg-compare/20' : 'border-line',
-                  )}
+                  data-now={i === step - 1 ? '' : undefined}
+                  // The current pair's own border goes clear, so the band's yellow one shows in its place.
+                  className={cx('flex items-center gap-2 rounded-lg border px-2 py-1.5 transition-colors', i === step - 1 ? 'border-transparent' : 'border-line')}
                 >
                   <Chip tone={inTone} large>
                     {s.input}

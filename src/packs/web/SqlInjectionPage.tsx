@@ -2,6 +2,7 @@
 // condition the database reads out of that query, and the rows it keeps.
 
 import { useMemo, useState } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import {
   Card,
@@ -190,7 +191,9 @@ export function Tokens({ tokens }: { tokens: Token[] }) {
 
 export function UsersTable({ step }: { step: SqlStep }) {
   return (
-    <div className="scroll-thin overflow-x-auto">
+    <div className="scroll-thin relative isolate overflow-x-auto">
+      {/* The yellow outline marks the row being checked. It lies over the row's own border; the row keeps its tint. */}
+      <GlideBand watch={`${step.row}:${USERS.length}`} over className="rounded-md border-2 border-compare" />
       <div className="grid min-w-[23rem] gap-1.5" role="table" aria-label="The users table">
         <div className="grid grid-cols-[2rem_minmax(3rem,1fr)_minmax(6.5rem,1.4fr)_minmax(3.5rem,0.9fr)_4.25rem] gap-2 px-2.5 text-sm text-muted" role="row">
           {COLUMNS.map((column) => (
@@ -207,9 +210,10 @@ export function UsersTable({ step }: { step: SqlStep }) {
             <div
               key={row.id}
               role="row"
+              data-now={current ? '' : undefined}
               className={cx(
                 'grid h-11 grid-cols-[2rem_minmax(3rem,1fr)_minmax(6.5rem,1.4fr)_minmax(3.5rem,0.9fr)_4.25rem] items-center gap-2 rounded-md border-2 px-2 font-mono text-sm font-semibold text-ink transition-colors duration-200',
-                current ? 'border-compare' : verdict ? 'border-done' : 'border-line',
+                verdict ? 'border-done' : 'border-line',
                 verdict ? 'bg-done/15' : current ? 'bg-compare/15' : verdict === false ? 'bg-sunken' : 'bg-raised',
               )}
             >

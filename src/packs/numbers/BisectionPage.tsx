@@ -3,6 +3,7 @@
 // mid and high), the square of the middle against n, and every try so far.
 
 import { useMemo, useState, type ReactNode } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
@@ -256,7 +257,9 @@ export function History({ trace, step }: { trace: BisectTrace; step?: BisectStep
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-muted">Nothing yet. Each try of the middle adds a line here.</p>
       ) : (
-        <div className="scroll-thin max-h-72 overflow-auto">
+        <div className="scroll-thin relative isolate max-h-72 overflow-auto">
+          {/* Marks the try being made in this step: it glides down from one row to the next. */}
+          <GlideBand watch={`${step?.probe ? trace.probes.indexOf(step.probe) : -1}:${rows.length}`} className="bg-compare/20" />
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-line">
@@ -272,7 +275,7 @@ export function History({ trace, step }: { trace: BisectTrace; step?: BisectStep
               {rows.map((row, index) => {
                 const now = step?.probe === row;
                 return (
-                  <tr key={index} className={cx('border-b border-line transition-colors duration-200', now && 'bg-compare/20')}>
+                  <tr key={index} data-now={now ? '' : undefined} className="border-b border-line">
                     <td className={td}>{index + 1}</td>
                     <td className={td}>{showDyadic(row.low, places)}</td>
                     <td className={cx(td, 'font-semibold')}>{showDyadic(row.mid, places)}</td>

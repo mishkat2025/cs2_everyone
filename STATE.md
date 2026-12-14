@@ -120,8 +120,12 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
   worked out term by term (`src/labs/HashLab.tsx`; four fields added to the trace in `src/labs/sha256.ts`).
   Wording was checked against FIPS 180-4 by an independent review.
 - **Cipher message table:** the yellow tint of the current letter is one band that glides
-  (`src/components/views/StripView.tsx`). The same jumping tint still exists in other views
-  (`PermutationView`, `PlayfairView` and several packs); not changed yet.
+  through the shared `src/components/GlideBand.tsx`. Also applied to: Playfair and the transposition ciphers
+  (block lists), the Vigenère attack (stage strip, repeats), firewall rules, number bases, fast
+  exponentiation, binary search on the answer and SQL injection. Left as colour fades, because several items
+  are lit at once or the tint is a state, not a moving marker: hash tables, the shared structure cells, the
+  circular queue, ChaCha20, password storage, certificates, Euclid. Bucket sort was tried and undone: a
+  positioned box around the buckets made flying cards pass under them.
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 

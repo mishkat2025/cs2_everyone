@@ -6,12 +6,13 @@
 //   2. the whole message as a table that fills in from left to right,
 //   3. the calculation for the current letter.
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { getMotionPreference } from '../../motion';
 import { motion } from 'motion/react';
 import type { Mode, StripTrace } from '../../ciphers/types';
 import { ALPHABET, two } from '../../ciphers/util';
 import { Stage } from '../../structures/parts';
+import { GlideBand } from '../GlideBand';
 import { ArrowRightIcon } from '../Icons';
 import { Chip, Panel, StepNote, cx, inputName, inputTone, outputName, outputTone } from '../ui';
 
@@ -173,29 +174,8 @@ function MessageTable({ trace, step, mode }: Props) {
     box.scrollTo({ left: cell.offsetLeft - box.clientWidth / 2 + cell.clientWidth / 2, behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [step]);
 
-  // The column of the letter being worked on is tinted yellow from top to bottom. The tint is one band laid
-  // behind the table, so it can glide from letter to letter (a cell's own background could only jump).
-  const table = useRef<HTMLTableElement>(null);
-  const [band, setBand] = useState<{ left: number; width: number; height: number; glide: boolean }>();
-  const placed = useRef(false);
-  useLayoutEffect(() => {
-    // glide: move there smoothly. Only from one letter to the next; a first appearance or a resize just places it.
-    const place = (glide: boolean) => {
-      const cell = currentCell.current;
-      const whole = table.current;
-      const next = cell && whole ? { left: whole.offsetLeft + cell.offsetLeft, width: cell.offsetWidth, height: whole.offsetHeight, glide } : undefined;
-      placed.current = !!next;
-      // Keep the band as it is when nothing moved (the resize watcher also reports once when it starts).
-      setBand((old) => (old && next && old.left === next.left && old.width === next.width && old.height === next.height ? old : next));
-    };
-    place(placed.current);
-    // The columns change width with the board, so measure again when it is resized.
-    if (!table.current || typeof ResizeObserver !== 'function') return;
-    const watcher = new ResizeObserver(() => place(false));
-    watcher.observe(table.current);
-    return () => watcher.disconnect();
-  }, [step, trace]);
-
+  // The column of the letter being worked on is tinted yellow from top to bottom, by a band that glides from
+  // letter to letter (GlideBand). The top cell of the column is marked; the band runs from there to the foot of the table.
   const done = (i: number) => i < step;
   const columnClass = (_i: number) => 'w-14 px-0 py-1.5 text-center';
   // w-px with nowrap keeps the name column as narrow as its words, so any spare width goes to the letters.
@@ -204,22 +184,13 @@ function MessageTable({ trace, step, mode }: Props) {
 
   return (
     <div ref={scroller} className="scroll-thin relative isolate overflow-x-auto pb-2">
-      <span
-        aria-hidden="true"
-        className={cx(
-          'pointer-events-none absolute top-0 left-0 -z-10 bg-compare/20 ease-(--ease-standard)',
-          band?.glide && 'transition-[translate] duration-(--step-transition,var(--duration-base))',
-          !band && 'opacity-0',
-        )}
-        style={band && { width: band.width, height: band.height, translate: band.left + 'px 0' }}
-      />
+      <GlideBand watch={step + ':' + trace.steps.length} column="table" />
       {/*
         The table fills the board, but each column stops growing at about 4.5rem,
         so a short message is spread out without its letters drifting apart.
         A long message is wider than the board and scrolls.
       */}
       <table
-        ref={table}
         className="w-full border-collapse font-mono text-base"
         style={{ maxWidth: `${9 + trace.steps.length * 4.5}rem` }}
         aria-label="The message, one column for each letter"
@@ -230,7 +201,7 @@ function MessageTable({ trace, step, mode }: Props) {
               {inputName(mode)}
             </th>
             {trace.steps.map((s, i) => (
-              <td key={i} ref={i === step - 1 ? currentCell : undefined} className={columnClass(i)}>
+              <td key={i} ref={i === step - 1 ? currentCell : undefined} data-now={i === step - 1 ? '' : undefined} className={columnClass(i)}>
                 <Chip tone={inputTone(mode)} large>
                   {s.inChar}
                 </Chip>

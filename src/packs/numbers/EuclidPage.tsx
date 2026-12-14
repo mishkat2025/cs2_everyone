@@ -270,7 +270,7 @@ function RemainderTable({ trace, step }: { trace: EuclidTrace; step?: EuclidStep
             const now = step !== undefined && step.line === 3 && step.division === index;
             const last = step?.done && index === rows.length - 1;
             return (
-              <tr key={index} className={cx('border-b border-line last:border-b-0', now && 'bg-compare/20')}>
+              <tr key={index} className={cx('border-b border-line transition-colors duration-(--duration-fast) last:border-b-0', now && 'bg-compare/20')}>
                 <td className={td}>{row.a}</td>
                 <td className={cx(td, last && 'font-bold')}>
                   {row.b}

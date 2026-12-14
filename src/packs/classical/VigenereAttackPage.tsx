@@ -4,6 +4,7 @@
 // length, and the frequency match that gives each key letter.
 
 import { useMemo, useState } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import {
   Button,
@@ -76,14 +77,17 @@ function stageOf(step?: AttackStep): number {
 
 function StageStrip({ stage }: { stage: number }) {
   return (
-    <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-3" aria-label="The three stages of the attack">
+    <ol className="relative isolate m-0 grid list-none gap-2 p-0 sm:grid-cols-3" aria-label="The three stages of the attack">
+      {/* Marks the stage the attack is in now. It carries the yellow border and tint, so that stage's own border is clear. */}
+      <GlideBand as="li" watch={stage} className="rounded-lg border border-compare bg-compare/15" />
       {STAGES.map((name, i) => (
         <li
           key={name}
           aria-current={i === stage ? 'step' : undefined}
+          data-now={i === stage ? '' : undefined}
           className={cx(
             'flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-colors duration-200',
-            i === stage ? 'border-compare bg-compare/15 text-ink' : i < stage ? 'border-done text-ink-2' : 'border-line text-muted',
+            i === stage ? 'border-transparent text-ink' : i < stage ? 'border-done text-ink-2' : 'border-line text-muted',
           )}
         >
           <span
@@ -206,7 +210,9 @@ function RepeatsPanel({ trace, step, board }: { trace: AttackTrace; step?: Attac
         <p className="m-0 text-sm text-muted">No sequence of three or more letters appears twice in this text.</p>
       ) : (
         <div className="scroll-thin overflow-x-auto">
-          <div className="grid w-max items-center gap-x-1 gap-y-1" style={columns} role="table" aria-label="Each repeat, the distance between its copies, and the key lengths that divide it">
+          <div className="relative isolate grid w-max items-center gap-x-1 gap-y-1" style={columns} role="table" aria-label="Each repeat, the distance between its copies, and the key lengths that divide it">
+            {/* Marks the repeat being looked at now. */}
+            <GlideBand watch={`${current}:${trace.shown.length}`} className="rounded-sm bg-compare/30" />
             <div role="row" className="contents">
               <span role="columnheader" className="text-sm text-muted">
                 Repeat
@@ -228,7 +234,7 @@ function RepeatsPanel({ trace, step, board }: { trace: AttackTrace; step?: Attac
               const found = r < board.repeatsShown;
               return (
                 <div key={`${repeat.first}-${repeat.second}`} role="row" className="contents">
-                  <span role="cell" className={cx('h-6 truncate rounded-sm px-1 font-mono text-sm leading-6 font-semibold text-ink', r === current && 'bg-compare/30')}>
+                  <span role="cell" data-now={r === current ? '' : undefined} className="h-6 truncate rounded-sm px-1 font-mono text-sm leading-6 font-semibold text-ink">
                     {found ? repeat.sequence : ''}
                   </span>
                   <span role="cell" className="font-mono text-sm text-ink-2 tabular-nums">

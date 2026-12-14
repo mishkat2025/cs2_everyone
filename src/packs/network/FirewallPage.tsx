@@ -4,6 +4,7 @@
 
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import {
   Button,
@@ -82,7 +83,8 @@ const rowClass: Record<RowState, string> = {
   idle: 'border-line-strong bg-raised',
   off: 'border-dashed border-line-strong bg-sunken opacity-60',
   missed: 'border-line bg-sunken',
-  looking: 'border-compare bg-compare/15',
+  // The yellow border and tint of the row being tested are drawn by the band that glides between the rows.
+  looking: 'border-transparent',
   allow: 'border-done bg-key-soft',
   deny: 'border-danger bg-danger-soft',
 };
@@ -169,7 +171,9 @@ function FirewallPicture({
       </ol>
 
       <div className="scroll-thin overflow-x-auto">
-        <div className="flex min-w-[30rem] flex-col gap-1.5" role="group" aria-label="The rule table, with the packet being judged above it">
+        <div className="relative isolate flex min-w-[30rem] flex-col gap-1.5" role="group" aria-label="The rule table, with the packet being judged above it">
+          {/* Marks the rule, or the default, that the packet is being tested against now. */}
+          <GlideBand watch={`${at}:${p}:${rules.length}`} className="rounded-lg border border-l-4 border-compare bg-compare/15" />
           <div className={cx(COLUMNS, 'px-3 text-sm text-muted')}>
             <span>Rule</span>
             <span>Protocol</span>
@@ -197,7 +201,7 @@ function FirewallPicture({
             const all = tests && tests.protocol && tests.source && tests.port;
             const shadow = shadows[rule.id];
             return (
-              <div key={rule.id} className={cx('rounded-lg border border-l-4 px-2 py-1.5 transition-colors duration-200', rowClass[state])}>
+              <div key={rule.id} data-now={looking ? '' : undefined} className={cx('rounded-lg border border-l-4 px-2 py-1.5 transition-colors duration-200', rowClass[state])}>
                 <div className={cx(COLUMNS, 'items-center')}>
                   <span className="flex items-center gap-1.5">
                     <span className="w-5 font-mono text-base font-semibold text-ink">{r + 1}</span>
@@ -224,7 +228,7 @@ function FirewallPicture({
             );
           })}
 
-          <div className={cx('rounded-lg border border-l-4 px-2 py-1.5 transition-colors duration-200', rowClass[defaultState])}>
+          <div data-now={defaultState === 'looking' ? '' : undefined} className={cx('rounded-lg border border-l-4 px-2 py-1.5 transition-colors duration-200', rowClass[defaultState])}>
             <div className={cx(COLUMNS, 'items-center')}>
               <span className="flex items-center gap-1.5">
                 <span className="text-sm font-semibold text-ink">End</span>

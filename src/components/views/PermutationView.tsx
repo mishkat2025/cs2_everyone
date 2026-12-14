@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react';
 import type { Mode, PermutationTrace } from '../../ciphers/types';
 import { Stage } from '../../structures/parts';
+import { GlideBand } from '../GlideBand';
 import { ArrowRightIcon } from '../Icons';
 import { Chip, Panel, StepNote, cx, inputName, inputTone, outputName, outputTone, softTone, type Tone } from '../ui';
 
@@ -99,14 +100,15 @@ export function PermutationView({ trace, step, mode }: { trace: PermutationTrace
 
           {/* Every block in the message */}
           <Panel title="All the blocks" hint={current ? `Block ${blockIndex + 1} of ${trace.blocks.length}` : undefined}>
-            <ol className="m-0 flex list-none flex-wrap gap-2 p-0">
+            <ol className="relative isolate m-0 flex list-none flex-wrap gap-2 p-0">
+              {/* Marks the block being worked on, and glides from block to block. */}
+              <GlideBand as="li" watch={`${current ? blockIndex : -1}:${trace.blocks.length}`} className="rounded-lg border border-compare bg-compare/20" />
               {trace.blocks.map((b, i) => (
                 <li
                   key={i}
-                  className={cx(
-                    'flex items-center gap-2 rounded-lg border px-2 py-1.5 transition-colors',
-                    i === blockIndex && current ? 'border-compare bg-compare/20' : 'border-line',
-                  )}
+                  data-now={i === blockIndex && current ? '' : undefined}
+                  // The current block's own border goes clear, so the band's yellow one shows in its place.
+                  className={cx('flex items-center gap-2 rounded-lg border px-2 py-1.5 transition-colors', i === blockIndex && current ? 'border-transparent' : 'border-line')}
                 >
                   <Chip tone={inTone} large>
                     {b.input}

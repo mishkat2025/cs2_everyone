@@ -3,6 +3,7 @@
 // multiplications against doing them one at a time.
 
 import { useMemo, useState } from 'react';
+import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
@@ -204,11 +205,13 @@ function Ladder({ trace, step }: { trace: PowerTrace; step?: PowerStep }) {
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-muted">Nothing yet. Each square and multiply adds a line here.</p>
       ) : (
-        <ol className="scroll-thin m-0 max-h-72 list-none space-y-1 overflow-y-auto p-0">
+        <ol className="scroll-thin relative isolate m-0 max-h-72 list-none space-y-1 overflow-y-auto p-0">
+          {/* Marks the multiplication just done: it glides down to each new row. */}
+          <GlideBand as="li" watch={`${step?.op}:${rows.length}`} className="rounded-md border border-compare bg-compare/20" />
           {rows.map((row, index) => {
             const now = index === rows.length - 1 && step?.op !== 'done';
             return (
-              <li key={index} className={cx('flex flex-wrap items-center gap-x-2 rounded-md border px-2 py-1 font-mono text-sm text-ink transition-colors duration-200', now ? 'border-compare bg-compare/20' : 'border-transparent')}>
+              <li key={index} data-now={now ? '' : undefined} className="flex flex-wrap items-center gap-x-2 rounded-md border border-transparent px-2 py-1 font-mono text-sm text-ink">
                 <span className="w-20 shrink-0">
                   <Tag>{row.op}</Tag>
                 </span>
