@@ -9,6 +9,7 @@ import { CodeCard } from './CodeCard';
 import { CopyIcon, SwapIcon } from './Icons';
 import { KeyInputs } from './KeyInputs';
 import { PlayerControls } from './PlayerControls';
+import { StepLog } from './StepLog';
 import { GridView } from './views/GridView';
 import { PermutationView } from './views/PermutationView';
 import { PlayfairView } from './views/PlayfairView';
@@ -34,6 +35,8 @@ import {
 } from './ui';
 import type { Cipher, Example, KeyValues, Mode, Trace } from '../ciphers/types';
 import { KeyError } from '../ciphers/util';
+import { letterTrace } from '../ciphers/trace';
+import { PILOTS } from '../engine/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 
 type Tab = 'steps' | 'attack';
@@ -63,6 +66,12 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
   const { trace, error } = result;
   const player = usePlayer(trace?.steps.length ?? 0, trace);
   usePlayerKeys(player, tab === 'steps');
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(
+    () => (PILOTS.includes(cipher.id) && trace?.view === 'strip' && trace.steps.length > 0 ? letterTrace(cipher.id, trace, mode) : undefined),
+    // The trace is made again whenever the mode changes, so it stands for both.
+    [cipher, trace],
+  );
 
   const output = trace?.output ?? '';
   // How much of the output the steps so far have produced.
@@ -175,12 +184,13 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
             }
           >
             {trace && trace.steps.length > 0 ? (
-              <div className="flex flex-col gap-5">
+              <div role="region" aria-label={`${cipher.name}, step by step`} className="flex flex-col gap-5">
                 <PlayerControls player={player} />
                 {trace.view === 'strip' && <StripView trace={trace} step={player.step} mode={mode} />}
                 {trace.view === 'playfair' && <PlayfairView trace={trace} step={player.step} mode={mode} />}
                 {trace.view === 'grid' && <GridView trace={trace} step={player.step} mode={mode} />}
                 {trace.view === 'permutation' && <PermutationView trace={trace} step={player.step} mode={mode} />}
+                {log && <StepLog trace={log} player={player} />}
               </div>
             ) : (
               <p className="m-0 text-base text-ink-2">

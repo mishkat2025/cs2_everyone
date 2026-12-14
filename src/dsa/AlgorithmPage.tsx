@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../components/PlayerControls';
+import { StepLog } from '../components/StepLog';
 import {
   Card,
   Counter,
@@ -18,6 +19,7 @@ import {
   cx,
   inputClass,
 } from '../components/ui';
+import { PILOTS } from '../engine/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 import { ArrayBars } from './ArrayBars';
 import { CallStack } from './CallStack';
@@ -25,6 +27,7 @@ import { code } from './code';
 import { CodePanel } from './CodePanel';
 import { HeapTree } from './HeapTree';
 import { SearchTree } from './SearchTree';
+import { arrayTrace, initialStep } from './trace';
 import type { Algorithm, AuxCell, AuxRow } from './types';
 
 const MAX_VALUES = 16;
@@ -95,21 +98,12 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
 
   // Before the first step, show the untouched input.
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
-  const shown = current ?? {
-    array: values ?? [],
-    ids: (values ?? []).map((_, i) => i),
-    compare: [],
-    moved: [],
-    sorted: [],
-    stack: [],
-    pointers: {},
-    note: '',
-    line: -1,
-    comparisons: 0,
-    moves: 0,
-    // Extra rows keep their place from the start, so nothing below them jumps when play is pressed.
-    aux: steps[0]?.aux?.map((row) => ({ ...row, cells: row.cells.map((cell) => ({ ...cell, state: 'idle' as const })) })),
-  };
+  const shown = current ?? initialStep(values ?? [], steps);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const trace = useMemo(
+    () => (PILOTS.includes(algorithm.id) && values && steps.length > 0 ? arrayTrace(algorithm, values, steps, target) : undefined),
+    [algorithm, values, steps, target],
+  );
   const isSort = algorithm.sorts ?? algorithm.group === 'Sorting';
   const sources = algorithm.sources ?? code[algorithm.id];
 
@@ -196,7 +190,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
         }
       >
         {values && steps.length > 0 ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${algorithm.name}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={sources} pseudocode={algorithm.pseudocode} line={current ? shown.line : -1} />}>
@@ -213,6 +207,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
               {/* Last in the column: it grows and shrinks, and nothing below it has to move. */}
               {algorithm.showCallStack && <CallStack frames={shown.stack} />}
             </SimLayout>
+            {trace && <StepLog trace={trace} player={player} />}
           </div>
         ) : (
           <p className="m-0 text-base text-ink-2">Fix the input above to see the steps.</p>

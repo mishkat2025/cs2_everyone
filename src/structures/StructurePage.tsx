@@ -5,7 +5,10 @@ import { useMemo, useState } from 'react';
 import { PlayerControls } from '../components/PlayerControls';
 import { Card, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, SimLayout, StepNote, Swatch, cx } from '../components/ui';
 import { CodePanel } from '../dsa/CodePanel';
+import { StepLog } from '../components/StepLog';
+import { PILOTS } from '../engine/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
+import { structureTrace } from './trace';
 import { MAX_OPS, MAX_VALUE, opText, parseOps, type OpDef, type Structure } from './types';
 
 const WORDS = ['cat', 'car', 'cart', 'dog', 'do', 'dot', 'ten', 'tea', 'to', 'in', 'inn'];
@@ -34,6 +37,11 @@ export function StructurePage({
   const steps = useMemo(() => (parsed.ops ? structure.run(parsed.ops) : []), [structure, parsed.ops]);
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const trace = useMemo(
+    () => (PILOTS.includes(structure.id) && parsed.ops && steps.length > 0 ? structureTrace(structure, parsed.ops, steps) : undefined),
+    [structure, parsed.ops, steps],
+  );
 
   // Before the first step, show the empty structure.
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -112,7 +120,7 @@ export function StructurePage({
         }
       >
         {parsed.ops && steps.length > 0 ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${structure.name}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout
@@ -158,6 +166,7 @@ export function StructurePage({
                   )}
                 </Panel>
             </SimLayout>
+            {trace && <StepLog trace={trace} player={player} />}
           </div>
         ) : (
           <p className="m-0 text-base text-ink-2">Fix the operations above to see the steps.</p>
