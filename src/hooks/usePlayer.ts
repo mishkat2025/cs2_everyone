@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { SPEEDS, createPlayer, statusOf } from '../engine/player';
 
 /**
  * Keeps track of how far through the steps we are, and plays them on a timer.
@@ -7,70 +8,66 @@ import { useEffect, useState } from 'react';
  * happened yet, and `total` means the whole message is done.
  * `resetKey` is any value that changes when the steps change (the trace);
  * the player goes back to the start whenever it does.
+ *
+ * The work is done by the player in src/engine/player.ts. This hook gives a page its own player and keeps the
+ * page drawn in step with it.
  */
 export function usePlayer(total: number, resetKey: unknown) {
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
+  // The player knows the number of steps from the first drawing on, so the page is not drawn twice when it opens.
+  const [core] = useState(() => {
+    const player = createPlayer();
+    player.load(total);
+    return player;
+  });
+  const state = useSyncExternalStore(core.subscribe, core.getState, core.getState);
 
   // New message or key: start again from the beginning.
   useEffect(() => {
-    setStep(0);
-    setPlaying(false);
-  }, [resetKey]);
+    core.load(total);
+    // Only a new resetKey starts again. A change of total alone is handled below.
+  }, [core, resetKey]);
 
-  // While playing, move one step forward on every tick.
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(() => setStep((s) => Math.min(s + 1, total)), 1000 / speed);
-    return () => clearInterval(timer);
-  }, [playing, speed, total]);
+  // The same steps, but more or fewer of them: keep the place.
+  useEffect(() => core.setTotal(total), [core, total]);
 
-  // Stop the timer once the last step has been shown.
-  useEffect(() => {
-    if (playing && step >= total) setPlaying(false);
-  }, [playing, step, total]);
+  // The page is closed: stop the timer.
+  useEffect(() => () => core.pause(), [core]);
 
+  // Until the effects above have run, the player may still hold the old steps' count.
+  const step = Math.min(state.step, total);
+  const playing = state.playing && state.step < total;
   return {
-    step: Math.min(step, total),
+    step,
     total,
     playing,
-    speed,
-    setSpeed,
-    goTo: (target: number) => {
-      setPlaying(false);
-      setStep(Math.max(0, Math.min(target, total)));
-    },
-    next: () => {
-      setPlaying(false);
-      setStep((s) => Math.min(s + 1, total));
-    },
-    previous: () => {
-      setPlaying(false);
-      setStep((s) => Math.max(s - 1, 0));
-    },
-    toggle: () => {
-      if (playing) {
-        setPlaying(false);
-      } else {
-        // Pressing play at the end starts again from the beginning.
-        if (step >= total) setStep(0);
-        setPlaying(true);
-      }
+    speed: state.speed,
+    status: statusOf(step, total, playing),
+    setSpeed: core.setSpeed,
+    goTo: core.goTo,
+    next: core.next,
+    previous: core.previous,
+    toggle: core.toggle,
+    reset: core.reset,
+    /** One speed slower (-1) or faster (1), within the speeds on offer. */
+    changeSpeed: (direction: -1 | 1) => {
+      const at = SPEEDS.indexOf(core.getState().speed);
+      core.setSpeed(SPEEDS[Math.max(0, Math.min((at < 0 ? SPEEDS.indexOf(1) : at) + direction, SPEEDS.length - 1))]);
     },
   };
 }
 
 export type Player = ReturnType<typeof usePlayer>;
 
-/** Keyboard shortcuts for a player: arrow keys to step, space to play or pause. */
+/** Keyboard shortcuts for a player: arrow keys to step, space to play or pause, minus and plus for the speed. */
 export function usePlayerKeys(player: Player, enabled = true) {
   useEffect(() => {
     if (!enabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
       // Leave the keys alone while the user is typing or using a control.
       if ((event.target as HTMLElement).closest('input, textarea, select, button, summary')) return;
-      if (event.key === 'ArrowRight') player.next();
+      if (event.key === '-' && !event.ctrlKey && !event.metaKey && !event.altKey) player.changeSpeed(-1);
+      else if ((event.key === '+' || event.key === '=') && !event.ctrlKey && !event.metaKey && !event.altKey) player.changeSpeed(1);
+      else if (event.key === 'ArrowRight') player.next();
       else if (event.key === 'ArrowLeft') player.previous();
       else if (event.key === ' ') {
         event.preventDefault();
