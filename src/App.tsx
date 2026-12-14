@@ -99,7 +99,7 @@ export default function App() {
                 <NextAndPrevious topic={topic} />
               </>
             ) : (
-              <HomePage key={pictures} area={area} />
+              <HomePage area={area} />
             )}
           </ErrorBoundary>
         </main>
@@ -154,7 +154,7 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
               href={`#${item.id}`}
               aria-current={item.id === area?.id ? 'true' : undefined}
               className={cx(
-                'flex shrink-0 items-center gap-2 border-b-[3px] py-4 text-base font-semibold whitespace-nowrap no-underline transition-colors',
+                'flex shrink-0 items-center gap-2 border-b-[3px] py-4 text-base font-semibold whitespace-nowrap no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard)',
                 item.id === area?.id ? 'border-area text-ink' : 'border-transparent text-muted hover:text-ink',
               )}
             >
@@ -168,7 +168,9 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
           <button
             type="button"
             onClick={onSearch}
-            className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 text-sm text-muted transition-colors hover:border-muted hover:text-ink"
+            // On phones only the icon shows, so the name has to be given here.
+            aria-label="Find a topic (Ctrl K)"
+            className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 text-sm text-muted transition-[color,border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted hover:text-ink active:scale-[0.97] active:duration-(--duration-instant)"
           >
             <SearchIcon />
             <span className="hidden sm:inline">Find a topic</span>
@@ -198,9 +200,12 @@ function NextAndPrevious({ topic }: { topic: Topic }) {
       {previous ? (
         <a
           href={`#${previous.id}`}
-          className="flex items-center gap-3 rounded-2xl border border-line px-5 py-4 text-ink no-underline transition-colors hover:border-line-strong hover:bg-surface"
+          className="group flex items-center gap-3 rounded-2xl border border-line px-5 py-4 text-ink no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-line-strong hover:bg-surface focus-visible:border-line-strong focus-visible:bg-surface"
         >
-          <ArrowLeftIcon />
+          {/* The arrow leans the way the link goes. */}
+          <span className="flex transition-transform duration-(--duration-fast) ease-(--ease-standard) group-hover:-translate-x-1 group-focus-visible:-translate-x-1">
+            <ArrowLeftIcon />
+          </span>
           <span>
             <span className="block text-sm text-muted">Previous</span>
             <span className="block text-base font-semibold">{previous.name}</span>
@@ -212,13 +217,15 @@ function NextAndPrevious({ topic }: { topic: Topic }) {
       {next && (
         <a
           href={`#${next.id}`}
-          className="flex items-center justify-end gap-3 rounded-2xl border border-line px-5 py-4 text-right text-ink no-underline transition-colors hover:border-line-strong hover:bg-surface"
+          className="group flex items-center justify-end gap-3 rounded-2xl border border-line px-5 py-4 text-right text-ink no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-line-strong hover:bg-surface focus-visible:border-line-strong focus-visible:bg-surface"
         >
           <span>
             <span className="block text-sm text-muted">Next</span>
             <span className="block text-base font-semibold">{next.name}</span>
           </span>
-          <ArrowRightIcon />
+          <span className="flex transition-transform duration-(--duration-fast) ease-(--ease-standard) group-hover:translate-x-1 group-focus-visible:translate-x-1">
+            <ArrowRightIcon />
+          </span>
         </a>
       )}
     </nav>

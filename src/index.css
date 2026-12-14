@@ -279,6 +279,71 @@ select:hover {
 }
 
 /*
+  Interface motion. Only transform and opacity move, so nothing here can shift the layout.
+
+  .enter          plays once when the element is first drawn (the top of a page). --order staggers a group.
+  data-reveal     plays once when the element first scrolls into view (src/hooks/useInView.ts sets it).
+  .accent-line    the coloured rule under a heading, drawn from the left as its heading is revealed.
+
+  The rules are written per motion choice. With motion "off", or if data-motion was never set, none of them
+  applies and everything is simply there.
+*/
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, var(--distance-section)));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes draw-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+:root[data-motion='full'] .enter {
+  animation: rise-in var(--duration-enter) var(--ease-enter) both;
+  animation-delay: min(calc(var(--order, 0) * var(--stagger) * 2), var(--stagger-max));
+}
+:root:is([data-motion='full'], [data-motion='reduced']) [data-reveal='wait'] {
+  opacity: 0;
+}
+:root[data-motion='full'] [data-reveal='show'] {
+  --rise: var(--distance-card);
+  animation: rise-in var(--duration-slow) var(--ease-enter) both;
+}
+:root[data-motion='full'] [data-reveal='show'] .accent-line {
+  animation: draw-in var(--duration-enter) var(--ease-standard) both;
+}
+:root[data-motion='full'] .backdrop-in {
+  animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+.accent-line {
+  transform-origin: left;
+}
+
+/* Reduced: the same entrances as short fades, with no travel. These outrank the blanket rule below. */
+:root[data-motion='reduced'] .enter,
+:root[data-motion='reduced'] [data-reveal='show'] {
+  animation: fade-in var(--duration-fast) linear both;
+  animation-duration: var(--duration-fast) !important;
+}
+
+/* Paper has no scrolling: print everything. */
+@media print {
+  .enter,
+  [data-reveal],
+  .accent-line {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/*
   The visitor's motion choice (src/motion.ts) is written to data-motion on <html>: full, reduced or off.
   With no saved choice it follows the device, so someone who asked their system for less motion gets
   "reduced". Reduced and off both end CSS transitions at once; the animated pictures are handled in

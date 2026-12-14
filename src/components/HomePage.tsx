@@ -1,10 +1,12 @@
 // The front page and the overview of one area: every topic on the site, laid
 // out as a table of contents.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { findAlgorithm } from '../dsa';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { getMotionPreference, useMotionPreference } from '../motion';
 import { ArrayBars } from '../dsa/ArrayBars';
+// Only quick sort is needed here, so the front page does not carry the other algorithms.
+import { quickSort } from '../dsa/sorting';
+import { useIsWatched, useReveal } from '../hooks/useInView';
 import { areas, sectionsFor, topics, type Area } from '../topics';
 import { GroupGlyph } from './GroupGlyph';
 import { PauseIcon, PlayIcon } from './Icons';
@@ -22,22 +24,23 @@ export function HomePage({ area }: { area?: Area }) {
 }
 
 function Hero() {
+  const pictures = useMotionPreference() === 'full' ? 'full' : 'less';
   return (
     <section className="grid items-center gap-x-12 gap-y-8 pt-2 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div>
-        <h1 className="m-0 text-5xl leading-[1.02] font-extrabold tracking-tight text-ink sm:text-6xl 2xl:text-7xl">
+        <h1 className="enter m-0 text-5xl leading-[1.02] font-extrabold tracking-tight text-ink sm:text-6xl 2xl:text-7xl">
           Computer science, one step at a time
         </h1>
-        <p className="mt-6 mb-0 max-w-[58ch] text-xl leading-relaxed text-ink-2">
+        <p style={order(1)} className="enter mt-6 mb-0 max-w-[58ch] text-xl leading-relaxed text-ink-2">
           {topics.length} simulations you can play, pause and rewind. Give a cipher your own message, a sort your own
           numbers or an attack its own target, and watch every step happen with the code beside it.
         </p>
-        <ul className="m-0 mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
+        <ul style={order(2)} className="enter m-0 mt-8 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
           {areas.map((area) => (
             <li key={area.id} data-area={area.id}>
               <a href={`#${area.id}`} className="group flex items-center gap-2.5 text-lg font-semibold text-ink no-underline">
                 <span aria-hidden="true" className="h-4 w-4 rounded-sm bg-area" />
-                <span className="underline decoration-line-strong decoration-2 underline-offset-4 group-hover:decoration-area">
+                <span className="underline decoration-line-strong decoration-2 underline-offset-4 transition-colors duration-(--duration-fast) group-hover:decoration-area group-focus-visible:decoration-area">
                   {area.name}
                 </span>
                 <span className="font-mono text-sm font-normal text-muted">
@@ -48,16 +51,22 @@ function Hero() {
           ))}
         </ul>
       </div>
-      <LiveBoard />
+      {/* The entrance belongs to this box, not to the board, so it does not replay when the board is redrawn. */}
+      <div style={order(3)} className="enter min-w-0">
+        {/* The bars read the motion choice only when first drawn, so the board is redrawn when it changes. */}
+        <LiveBoard key={pictures} />
+      </div>
     </section>
   );
 }
+
+/** Where an element comes in a staggered entrance: 0 first, then 1, 2 ... (read by .enter in index.css). */
+const order = (place: number) => ({ '--order': place }) as CSSProperties;
 
 const BOARD_VALUES = [34, 12, 78, 5, 56, 91, 23, 67, 45, 8, 71, 29];
 
 /** Quick sort playing on a loop: the front page opens with the thing the site does. */
 function LiveBoard() {
-  const quickSort = findAlgorithm('quick-sort')!;
   const [round, setRound] = useState(0);
   // A different starting order each time round, so the loop does not look canned.
   const values = useMemo(() => BOARD_VALUES.map((_, i) => BOARD_VALUES[(i * 5 + round * 7) % BOARD_VALUES.length]), [round]);
@@ -72,8 +81,12 @@ function LiveBoard() {
     before.current = motion;
   }, [motion]);
 
+  // The loop rests while it is scrolled out of view or the tab is in the background.
+  const board = useRef<HTMLElement>(null);
+  const watched = useIsWatched(board);
+
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !watched) return;
     const atEnd = step >= steps.length;
     // Hold the finished array for a moment, then shuffle and go again.
     const timer = setTimeout(
@@ -86,7 +99,7 @@ function LiveBoard() {
       atEnd ? 2600 : 520,
     );
     return () => clearTimeout(timer);
-  }, [playing, step, steps.length]);
+  }, [playing, watched, step, steps.length]);
 
   const current = steps[Math.min(step, steps.length) - 1];
   const shown = current ?? {
@@ -104,7 +117,7 @@ function LiveBoard() {
   };
 
   return (
-    <figure className="m-0 min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+    <figure ref={board} className="m-0 min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <figcaption className="mb-3 flex items-center justify-between gap-3">
         <span className="text-base font-semibold text-ink">
           Quick sort, live
@@ -116,7 +129,7 @@ function LiveBoard() {
           type="button"
           onClick={() => setPlaying(!playing)}
           aria-label={playing ? 'Pause the animation' : 'Play the animation'}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-raised text-ink hover:border-muted"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-raised text-ink transition-[border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted active:scale-[0.96] active:duration-(--duration-instant)"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
@@ -139,7 +152,7 @@ function LiveBoard() {
 function AreaIntro({ area }: { area: Area }) {
   const count = topics.filter((topic) => topic.area === area.id).length;
   return (
-    <header>
+    <header className="enter">
       <p className="m-0 flex items-center gap-2 text-sm font-medium text-muted">
         <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-area" />
         {count} topics
@@ -156,18 +169,20 @@ function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) 
   return (
     <section data-area={area.id} aria-label={area.name}>
       {withHeading && (
-        <div className="mb-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 border-b-[3px] border-area pb-4">
+        <Revealed className="relative mb-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 border-b-[3px] border-transparent pb-4">
           <h2 className="m-0 text-4xl font-extrabold tracking-tight text-ink">
             <a href={`#${area.id}`} className="text-ink no-underline hover:underline">
               {area.name}
             </a>
           </h2>
           <p className="m-0 max-w-[62ch] text-base leading-relaxed text-ink-2">{area.blurb}</p>
-        </div>
+          {/* The rule in the area's colour, laid exactly over the box's own (clear) bottom border. It is drawn from the left when the heading comes into view. */}
+          <span aria-hidden="true" className="accent-line absolute inset-x-0 top-full border-b-[3px] border-area" />
+        </Revealed>
       )}
 
       {sections.map((section) => (
-        <div
+        <Revealed
           key={section.title}
           className="grid gap-x-8 gap-y-3 border-b border-line py-6 last:border-b-0 lg:grid-cols-[15rem_minmax(0,1fr)]"
         >
@@ -180,7 +195,7 @@ function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) 
               <li key={topic.id}>
                 <a
                   href={`#${topic.id}`}
-                  className="group block h-full rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors hover:border-area hover:bg-surface"
+                  className="group block h-full rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-area hover:bg-surface focus-visible:border-area focus-visible:bg-surface"
                 >
                   <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
                   <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
@@ -188,8 +203,18 @@ function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) 
               </li>
             ))}
           </ul>
-        </div>
+        </Revealed>
       ))}
     </section>
+  );
+}
+
+/** A block that fades up the first time it is scrolled into view, and then stays. */
+function Revealed({ className, children }: { className: string; children: ReactNode }) {
+  const reveal = useReveal<HTMLDivElement>();
+  return (
+    <div ref={reveal.ref} data-reveal={reveal.state} className={className}>
+      {children}
+    </div>
   );
 }

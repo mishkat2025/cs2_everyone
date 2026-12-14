@@ -133,7 +133,8 @@ export function Button({
       aria-label={label}
       title={label}
       className={cx(
-        'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-colors disabled:opacity-35',
+        // A button dips slightly while it is pressed, so a tap is felt even when nothing else changes.
+        'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-[color,background-color,border-color,scale] duration-(--duration-fast) ease-(--ease-standard) enabled:active:scale-[0.96] enabled:active:duration-(--duration-instant) disabled:opacity-35',
         primary
           ? 'border-accent bg-accent text-on-accent hover:brightness-105'
           : 'border-line-strong bg-raised text-ink hover:border-muted hover:bg-sunken',
