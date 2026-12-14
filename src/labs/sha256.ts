@@ -62,6 +62,11 @@ export interface RoundTrace {
   k: number;
   t1: number;
   t2: number;
+  /** The four pieces the two sums are built from: Σ1(e), Ch(e, f, g), Σ0(a) and Maj(a, b, c). */
+  sigma1: number;
+  choice: number;
+  sigma0: number;
+  majority: number;
   /** The eight working variables a-h before and after the round. */
   before: number[];
   after: number[];
@@ -103,10 +108,14 @@ export function sha256(text: string): Sha256Trace {
     const rounds: RoundTrace[] = [];
     for (let t = 0; t < 64; t++) {
       const [a, b, c, d, e, f, g, h] = state;
-      const t1 = add(h, bigSigma1(e), choose(e, f, g), ROUND_CONSTANTS[t], w[t]);
-      const t2 = add(bigSigma0(a), majority(a, b, c));
+      const sigma1 = bigSigma1(e);
+      const choice = choose(e, f, g);
+      const sigma0 = bigSigma0(a);
+      const maj = majority(a, b, c);
+      const t1 = add(h, sigma1, choice, ROUND_CONSTANTS[t], w[t]);
+      const t2 = add(sigma0, maj);
       const after = [add(t1, t2), a, b, c, add(d, t1), e, f, g];
-      rounds.push({ w: w[t], k: ROUND_CONSTANTS[t], t1, t2, before: state, after });
+      rounds.push({ w: w[t], k: ROUND_CONSTANTS[t], t1, t2, sigma1, choice, sigma0, majority: maj, before: state, after });
       state = after;
     }
 
