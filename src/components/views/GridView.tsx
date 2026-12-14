@@ -3,6 +3,7 @@
 // order, then read them out in a different order.
 
 import { useEffect, useRef } from 'react';
+import { getMotionPreference } from '../../motion';
 import type { GridTrace, Mode } from '../../ciphers/types';
 import { Stage } from '../../structures/parts';
 import { Panel, StepNote, cx, inputTone, outputName, outputTone, softTone } from '../ui';
@@ -29,7 +30,7 @@ export function GridView({ trace, step, mode }: { trace: GridTrace; step: number
     const cell = box?.querySelector<HTMLElement>('[data-current]');
     if (!box || !cell) return;
     const offset = cell.getBoundingClientRect().left - box.getBoundingClientRect().left;
-    box.scrollTo({ left: box.scrollLeft + offset - box.clientWidth / 2 + cell.clientWidth / 2, behavior: 'smooth' });
+    box.scrollTo({ left: box.scrollLeft + offset - box.clientWidth / 2 + cell.clientWidth / 2, behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [step]);
 
   const phase = current?.phase ?? 'write';

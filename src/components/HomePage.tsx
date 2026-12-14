@@ -1,8 +1,9 @@
 // The front page and the overview of one area: every topic on the site, laid
 // out as a table of contents.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { findAlgorithm } from '../dsa';
+import { getMotionPreference, useMotionPreference } from '../motion';
 import { ArrayBars } from '../dsa/ArrayBars';
 import { areas, sectionsFor, topics, type Area } from '../topics';
 import { GroupGlyph } from './GroupGlyph';
@@ -62,9 +63,14 @@ function LiveBoard() {
   const values = useMemo(() => BOARD_VALUES.map((_, i) => BOARD_VALUES[(i * 5 + round * 7) % BOARD_VALUES.length]), [round]);
   const steps = useMemo(() => quickSort.run(values), [quickSort, values]);
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(
-    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  // It starts by itself only for visitors who have motion fully on. Anyone can still press play.
+  const [playing, setPlaying] = useState(() => getMotionPreference() === 'full');
+  const motion = useMotionPreference();
+  const before = useRef(motion);
+  useEffect(() => {
+    if (before.current === 'full' && motion !== 'full') setPlaying(false);
+    before.current = motion;
+  }, [motion]);
 
   useEffect(() => {
     if (!playing) return;

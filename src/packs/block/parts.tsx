@@ -2,6 +2,7 @@
 // the small drawing helpers the SVG pictures are built from.
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { getMotionPreference } from '../../motion';
 import { cx } from '../../components/ui';
 
 /** The examples under an input card, each one a PresetButton. */
@@ -38,8 +39,7 @@ export function Board({ children, className, follow }: { children: ReactNode; cl
     if (!box || follow === undefined || box.scrollWidth <= box.clientWidth + 1) return;
     const target = Math.max(0, Math.min(follow * box.scrollWidth - box.clientWidth / 2, box.scrollWidth - box.clientWidth));
     if (Math.abs(target - box.scrollLeft) < 8) return;
-    const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    box.scrollTo({ left: target, behavior: still ? 'auto' : 'smooth' });
+    box.scrollTo({ left: target, behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [follow]);
   return (
     <div ref={ref} className={cx('stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-3 sm:p-4', className)}>

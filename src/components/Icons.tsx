@@ -103,3 +103,17 @@ export const ArrowLeftIcon = () => (
     <path d="M13 8H3M6.5 4.5L3 8l3.5 3.5" />
   </Icon>
 );
+
+/** How much is allowed to move: three lines for everything, two for less, a barred circle for nothing. */
+export const MotionIcon = ({ level }: { level: 'full' | 'reduced' | 'off' }) => (
+  <Icon>
+    {level === 'full' && <path d="M2 4h9M5 8h9M2 12h9" />}
+    {level === 'reduced' && <path d="M4 6h8M4 10h8" />}
+    {level === 'off' && (
+      <>
+        <circle cx="8" cy="8" r="5.5" />
+        <path d="M4.2 11.8l7.6-7.6" />
+      </>
+    )}
+  </Icon>
+);

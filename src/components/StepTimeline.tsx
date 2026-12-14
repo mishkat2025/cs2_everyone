@@ -2,6 +2,7 @@
 // where each step is a small calculation done by Alice or Bob.
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { getMotionPreference } from '../motion';
 import { motion } from 'motion/react';
 import { cx } from './ui';
 
@@ -19,7 +20,7 @@ export function StepTimeline({ steps, step }: { steps: TimelineStep[]; step: num
 
   // Bring the newly opened step into view, without jumping if it is already visible.
   useEffect(() => {
-    if (step > 0) current.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (step > 0) current.current?.scrollIntoView({ block: 'nearest', behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [step]);
 
   return (

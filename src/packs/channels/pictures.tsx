@@ -3,6 +3,7 @@
 // show what each party holds, and a strip of bytes.
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { getMotionPreference } from '../../motion';
 import { cx } from '../../components/ui';
 import { Tag } from '../../structures/parts';
 import type { Holding, SeqRow, SeqTone } from './seq';
@@ -53,7 +54,7 @@ export function SequenceDiagram({ lanes, rows, shown, label }: { lanes: Lane[]; 
     const frame = box.getBoundingClientRect();
     const headerHeight = header.current?.offsetHeight ?? 0;
     if (rowBox.top < frame.top + headerHeight || rowBox.bottom > frame.bottom) {
-      box.scrollTo({ top: Math.max(0, box.scrollTop + rowBox.top - frame.top - box.clientHeight / 2), behavior: 'smooth' });
+      box.scrollTo({ top: Math.max(0, box.scrollTop + rowBox.top - frame.top - box.clientHeight / 2), behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
     }
   }, [shown, rows]);
 

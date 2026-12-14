@@ -100,6 +100,25 @@
   --area: var(--area-algorithms);
 }
 
+/*
+  Motion tokens. The same values are in src/motion.ts for the animations written in JavaScript;
+  motion.test.ts fails if the two disagree. New motion uses these. Change them here and there only.
+*/
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-enter: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --distance-card: 8px;
+  --distance-section: 16px;
+  --stagger: 30ms;
+  --stagger-max: 400ms;
+}
+
 /* Makes the variables above available as Tailwind classes: bg-surface, text-ink-2, border-line ... */
 @theme inline {
   --color-page: var(--page);
@@ -259,10 +278,24 @@ select:hover {
   color: #0f7d4d;
 }
 
+/*
+  The visitor's motion choice (src/motion.ts) is written to data-motion on <html>: full, reduced or off.
+  With no saved choice it follows the device, so someone who asked their system for less motion gets
+  "reduced". Reduced and off both end CSS transitions at once; the animated pictures are handled in
+  main.tsx (reduced keeps short fades, off shows every change immediately).
+*/
+:root:is([data-motion='reduced'], [data-motion='off']) *,
+:root:is([data-motion='reduced'], [data-motion='off']) *::before,
+:root:is([data-motion='reduced'], [data-motion='off']) *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* If the script that sets data-motion did not run, fall back to the device setting. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion]) *,
+  :root:not([data-motion]) *::before,
+  :root:not([data-motion]) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

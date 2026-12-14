@@ -19,6 +19,17 @@
         else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
       } catch (e) {}
       document.documentElement.dataset.theme = theme;
+
+      // The same for motion: a saved choice wins, otherwise follow the device (see src/motion.ts).
+      var motion = 'full';
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'reduced';
+      } catch (e) {}
+      try {
+        var savedMotion = localStorage.getItem('motion');
+        if (savedMotion === 'full' || savedMotion === 'reduced' || savedMotion === 'off') motion = savedMotion;
+      } catch (e) {}
+      document.documentElement.dataset.motion = motion;
     </script>
   </head>
   <body>

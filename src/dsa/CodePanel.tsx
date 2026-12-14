@@ -2,6 +2,7 @@
 // C++ or C. The lines that belong to the current step are highlighted.
 
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { getMotionPreference } from '../motion';
 import { CheckIcon, CopyIcon } from '../components/Icons';
 import { cx } from '../components/ui';
 import { LANGUAGES, parseCode, type CodeLine, type Language, type Sources } from './code';
@@ -110,7 +111,7 @@ export function CodePanel({
     if (!box || !first) return;
     const top = first.offsetTop;
     if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - 40) {
-      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: 'smooth' });
+      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
     }
   }, [line, language]);
 

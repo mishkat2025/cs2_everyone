@@ -7,6 +7,7 @@
 //   3. the calculation for the current letter.
 
 import { useEffect, useRef } from 'react';
+import { getMotionPreference } from '../../motion';
 import { motion } from 'motion/react';
 import type { Mode, StripTrace } from '../../ciphers/types';
 import { ALPHABET, two } from '../../ciphers/util';
@@ -96,7 +97,7 @@ function AlphabetStrips({
     const activeCell = box?.querySelector<HTMLElement>('[data-active]');
     if (!box || !activeCell) return;
     const offset = activeCell.getBoundingClientRect().left - box.getBoundingClientRect().left;
-    box.scrollTo({ left: box.scrollLeft + offset - box.clientWidth / 2, behavior: 'smooth' });
+    box.scrollTo({ left: box.scrollLeft + offset - box.clientWidth / 2, behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [active]);
 
   return (
@@ -169,7 +170,7 @@ function MessageTable({ trace, step, mode }: Props) {
     const box = scroller.current;
     const cell = currentCell.current;
     if (!box || !cell) return;
-    box.scrollTo({ left: cell.offsetLeft - box.clientWidth / 2 + cell.clientWidth / 2, behavior: 'smooth' });
+    box.scrollTo({ left: cell.offsetLeft - box.clientWidth / 2 + cell.clientWidth / 2, behavior: getMotionPreference() === 'full' ? 'smooth' : 'auto' });
   }, [step]);
 
   const done = (i: number) => i < step;

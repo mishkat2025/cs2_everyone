@@ -5,12 +5,13 @@
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './components/HomePage';
-import { ArrowLeftIcon, ArrowRightIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './components/Icons';
+import { ArrowLeftIcon, ArrowRightIcon, MenuIcon, MoonIcon, MotionIcon, SearchIcon, SunIcon } from './components/Icons';
 import { Logo } from './components/Logo';
 import { SearchPalette } from './components/SearchPalette';
 import { Sidebar } from './components/Sidebar';
 import { Button, cx } from './components/ui';
 import { prefetchTopic, TopicView } from './loadTopic';
+import { motionPreferences, setMotionPreference, useMotionPreference } from './motion';
 import { areas, findArea, findTopic, neighbours, type Area, type Topic } from './topics';
 
 /** What the address bar asks for: the home page, one area's overview, or one topic. */
@@ -24,6 +25,9 @@ function routeFromAddress(): Route {
 }
 
 export default function App() {
+  // The animated pictures read the motion choice only when they are first drawn, so the page is drawn afresh
+  // when the choice moves between full and less. The step and any typed input go back to the start.
+  const pictures = useMotionPreference() === 'full' ? 'full' : 'less';
   const [route, setRoute] = useState(routeFromAddress);
   const [searching, setSearching] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -87,11 +91,11 @@ export default function App() {
           <ErrorBoundary>
             {topic ? (
               <>
-                <TopicView topic={topic} />
+                <TopicView key={pictures} topic={topic} />
                 <NextAndPrevious topic={topic} />
               </>
             ) : (
-              <HomePage area={area} />
+              <HomePage key={pictures} area={area} />
             )}
           </ErrorBoundary>
         </main>
@@ -123,6 +127,11 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
     }
     setDark(!dark);
   };
+
+  // One button steps through the three motion choices: full, reduced, off.
+  const motion = useMotionPreference();
+  const nextMotion = motionPreferences[(motionPreferences.indexOf(motion) + 1) % motionPreferences.length];
+  const motionName = { full: 'Full', reduced: 'Reduced', off: 'Off' };
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-header/90 backdrop-blur-md">
@@ -161,6 +170,13 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
             <span className="hidden sm:inline">Find a topic</span>
             <kbd className="hidden rounded border border-line-strong px-1.5 font-mono text-xs text-muted md:inline">Ctrl K</kbd>
           </button>
+          <Button
+            onClick={() => setMotionPreference(nextMotion)}
+            label={`Motion: ${motionName[motion].toLowerCase()}. Switch to ${motionName[nextMotion].toLowerCase()}`}
+          >
+            <MotionIcon level={motion} />
+            <span className="hidden xl:inline">Motion: {motionName[motion]}</span>
+          </Button>
           <Button onClick={toggleTheme} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}>
             {dark ? <SunIcon /> : <MoonIcon />}
           </Button>
