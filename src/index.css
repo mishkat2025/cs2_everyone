@@ -336,6 +336,23 @@ select:hover {
   --step-transition is set by a page from its playback speed (stepTransition in src/motion.ts), so the
   settling never outlasts the step.
 */
+/*
+  The small previews on the home page (src/previews). Their parts move only for visitors with motion fully on;
+  for everyone else a preview is a still picture.
+*/
+:root[data-motion='full'] .preview-move {
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    fill var(--duration-fast) var(--ease-standard);
+}
+:root[data-motion='full'] .preview-fade {
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+:root[data-motion='full'] .preview-colour {
+  transition: fill var(--duration-fast) var(--ease-standard);
+}
+
 @keyframes value-in {
   from {
     opacity: 0;

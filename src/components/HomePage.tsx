@@ -7,9 +7,11 @@ import { ArrayBars } from '../dsa/ArrayBars';
 // Only quick sort is needed here, so the front page does not carry the other algorithms.
 import { quickSort } from '../dsa/sorting';
 import { useIsWatched, useReveal } from '../hooks/useInView';
-import { areas, sectionsFor, topics, type Area } from '../topics';
+import { areas, sectionsFor, topics, type Area, type Topic } from '../topics';
+import { previewKind } from '../previews';
 import { GroupGlyph } from './GroupGlyph';
 import { PauseIcon, PlayIcon } from './Icons';
+import { TopicPreview } from './TopicPreview';
 import { StepNote } from './ui';
 
 export function HomePage({ area }: { area?: Area }) {
@@ -193,19 +195,39 @@ function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) 
           <ul className="m-0 grid list-none gap-x-6 gap-y-1 p-0 sm:grid-cols-2 2xl:grid-cols-3">
             {section.items.map((topic) => (
               <li key={topic.id}>
-                <a
-                  href={`#${topic.id}`}
-                  className="group block h-full rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-area hover:bg-surface focus-visible:border-area focus-visible:bg-surface"
-                >
-                  <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
-                </a>
+                <TopicRow topic={topic} />
               </li>
             ))}
           </ul>
         </Revealed>
       ))}
     </section>
+  );
+}
+
+/** One topic in the list: its name and summary, and its small live preview if it has one. */
+function TopicRow({ topic }: { topic: Topic }) {
+  const hasPreview = topic.id in previewKind;
+  // Pointing at the row, or moving the keyboard focus to it, plays the preview.
+  // The two are kept apart, so the preview goes on while either still holds.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  return (
+    <a
+      href={`#${topic.id}`}
+      // A finger that touches the row to scroll the page is not pointing at it.
+      onPointerEnter={hasPreview ? (event) => event.pointerType !== 'touch' && setHovered(true) : undefined}
+      onPointerLeave={hasPreview ? () => setHovered(false) : undefined}
+      onFocus={hasPreview ? () => setFocused(true) : undefined}
+      onBlur={hasPreview ? () => setFocused(false) : undefined}
+      className="group flex h-full gap-3 rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-area hover:bg-surface focus-visible:border-area focus-visible:bg-surface"
+    >
+      {hasPreview && <TopicPreview id={topic.id} asked={hovered || focused} />}
+      <span className="block min-w-0">
+        <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
+        <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
+      </span>
+    </a>
   );
 }
 

@@ -54,9 +54,13 @@ export function useReveal<T extends Element>(): { ref: RefObject<T | null>; stat
   return { ref, state };
 }
 
-/** True while the element is on screen and the tab is the one being looked at. */
-export function useIsWatched<T extends Element>(ref: RefObject<T | null>): boolean {
-  const [onScreen, setOnScreen] = useState(true);
+/**
+ * True while the element is on screen and the tab is the one being looked at.
+ * Until the browser has reported, the answer is `assume`: true suits a picture that should start at once,
+ * false one that must not do anything before it is really seen.
+ */
+export function useIsWatched<T extends Element>(ref: RefObject<T | null>, assume = true): boolean {
+  const [onScreen, setOnScreen] = useState(assume);
   const [tabShown, setTabShown] = useState(() => typeof document === 'undefined' || document.visibilityState !== 'hidden');
 
   useEffect(() => {
