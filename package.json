@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "catalog": "vitest run --config scripts/catalog.config.ts"
+    "catalog": "vitest run --config scripts/catalog.config.ts",
+    "check:size": "npm run build && node scripts/check-bundle.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
