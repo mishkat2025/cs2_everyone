@@ -112,6 +112,19 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - **NOT RUN:** watching the animations at full speed (the preview pane was in the background, so frames were
   throttled; computed styles and logic were checked instead), Lighthouse, other browsers, a screen reader.
 
+## Owner requests done on 2026-12-15 (outside the session plan)
+
+- **AES:** changed values settle in, pictures fade when they replace each other, and the key-expansion word
+  chain stays in place so the round keys no longer jump (`src/packs/block/AesPage.tsx`).
+- **SHA-256:** new five-step overview, new message-schedule card, plain-language rounds intro, and T1 and T2
+  worked out term by term (`src/labs/HashLab.tsx`; four fields added to the trace in `src/labs/sha256.ts`).
+  Wording was checked against FIPS 180-4 by an independent review.
+- **Cipher message table:** the yellow tint of the current letter is one band that glides
+  (`src/components/views/StripView.tsx`). The same jumping tint still exists in other views
+  (`PermutationView`, `PlayfairView` and several packs); not changed yet.
+- These are observable changes to existing simulations, made at the owner's request. The S0 record
+  `docs/audit/raw-catalog.json` was not regenerated.
+
 ## First action for the next session (S3)
 
 Owner looks at the side branch. Then read `docs/spec/SESSIONS.md` S3 and `docs/spec/R1-engine.md`; write
