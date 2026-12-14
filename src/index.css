@@ -326,8 +326,36 @@ select:hover {
   transform-origin: left;
 }
 
+/*
+  Inside the simulations.
+
+  .value-in   a value that has just changed (or just appeared) settles into its box, and does not snap.
+              Give the element a key made from the value, so it is drawn afresh when the value changes.
+  .panel-in   a whole picture that has just replaced another fades in.
+
+  --step-transition is set by a page from its playback speed (stepTransition in src/motion.ts), so the
+  settling never outlasts the step.
+*/
+@keyframes value-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em) scale(0.9);
+  }
+}
+.value-in {
+  display: inline-block;
+}
+:root[data-motion='full'] .value-in {
+  animation: value-in var(--step-transition, var(--duration-base)) var(--ease-enter) both;
+}
+:root[data-motion='full'] .panel-in {
+  animation: fade-in var(--step-transition, var(--duration-slow)) var(--ease-standard) both;
+}
+
 /* Reduced: the same entrances as short fades, with no travel. These outrank the blanket rule below. */
 :root[data-motion='reduced'] .enter,
+:root[data-motion='reduced'] .value-in,
+:root[data-motion='reduced'] .panel-in,
 :root[data-motion='reduced'] [data-reveal='show'] {
   animation: fade-in var(--duration-fast) linear both;
   animation-duration: var(--duration-fast) !important;
@@ -336,6 +364,8 @@ select:hover {
 /* Paper has no scrolling: print everything. */
 @media print {
   .enter,
+  .value-in,
+  .panel-in,
   [data-reveal],
   .accent-line {
     opacity: 1 !important;

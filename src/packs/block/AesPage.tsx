@@ -3,7 +3,7 @@
 // the bytes that change lit up. A close-up works one byte (or one column)
 // out in full: an S-box lookup, a MixColumns product in GF(2^8), an XOR.
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
 import {
   Card,
@@ -24,6 +24,7 @@ import {
 } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
+import { stepTransition } from '../../motion';
 import { Tag } from '../../structures/parts';
 import {
   MIX,
@@ -69,6 +70,12 @@ const lookClass: Record<Look, string> = {
   hidden: 'border-dashed border-line-strong text-muted',
   now: 'border-compare bg-compare text-on-signal',
 };
+
+/**
+ * A byte's two hex digits. Use it with key={the same text}: a changed value is then drawn afresh, and
+ * settles into its box (value-in, index.css).
+ */
+const Value = ({ text }: { text: string }) => (text ? <span className="value-in">{text}</span> : null);
 
 const cellBase = 'flex items-center justify-center rounded-md border font-mono font-semibold tabular-nums transition-colors duration-200';
 
@@ -118,11 +125,11 @@ function ByteGrid({
                   aria-pressed={selected === i}
                   className={className}
                 >
-                  {content}
+                  <Value key={content} text={content} />
                 </button>
               ) : (
                 <span key={c} className={className}>
-                  {content}
+                  <Value key={content} text={content} />
                 </span>
               );
             })}
@@ -142,7 +149,7 @@ function ByteStrip({ label, bytes, look, selected }: { label: string; bytes: Byt
         {bytes.map((byte, i) => (
           <li key={i} className="flex flex-col items-center gap-0.5">
             <span className={cx(cellBase, 'h-9 w-9 text-sm', lookClass[look], selected === i && 'outline-2 outline-offset-2 outline-compare')}>
-              {hex2(byte)}
+              <Value key={hex2(byte)} text={hex2(byte)} />
             </span>
             <span className="font-mono text-xs text-muted">{i}</span>
           </li>
@@ -238,7 +245,7 @@ function WordChain({ w, stage }: { w: FirstWordWorking; stage: number }) {
               <span className="text-sm text-ink-2">{column.label}</span>
               {column.bytes.map((byte, i) => (
                 <span key={i} className={cx(cellBase, 'h-9 w-10 text-sm', lookClass[column.shown ? column.look : 'hidden'])}>
-                  {column.shown ? hex2(byte) : ''}
+                  <Value key={column.shown ? hex2(byte) : ''} text={column.shown ? hex2(byte) : ''} />
                 </span>
               ))}
             </div>
@@ -343,22 +350,29 @@ function OperationRows({ kind }: { kind: AesStep['kind'] }) {
 export function AesBoard({ trace, step, selected, onSelect }: { trace: AesTrace; step?: AesStep; selected: number; onSelect: (i: number) => void }) {
   if (!step) {
     return (
-      <div className="flex flex-wrap items-start gap-6">
+      <div key="start" className="panel-in flex flex-wrap items-start gap-6">
         <ByteStrip label="Key bytes" bytes={trace.key} look="key" />
         <ByteStrip label="Plaintext bytes" bytes={trace.input} look="plain" />
       </div>
     );
   }
   if (isKeyKind(step.kind)) {
-    const stage = ['rot-word', 'sub-word', 'rcon', 'word-xor'].indexOf(step.kind) + 1;
+    // 0 before word 4 is started, 1 to 4 while it is made, 5 once it is finished. The chain stays in place for
+    // the whole key expansion, filled in as far as it has got, so the round keys under it never jump.
+    const making = ['rot-word', 'sub-word', 'rcon', 'word-xor'].indexOf(step.kind) + 1;
+    const stage = making > 0 ? making : step.kind === 'key-start' ? 0 : 5;
     return (
-      <div className="flex flex-col gap-5">
-        {stage > 0 && <WordChain w={trace.firstWord} stage={stage} />}
+      <div key="key" className="panel-in flex flex-col gap-5">
+        <WordChain w={trace.firstWord} stage={stage} />
         <KeySchedule trace={trace} step={step} />
       </div>
     );
   }
-  return <StatePicture trace={trace} step={step} selected={selected} onSelect={onSelect} />;
+  return (
+    <div key="state" className="panel-in">
+      <StatePicture trace={trace} step={step} selected={selected} onSelect={onSelect} />
+    </div>
+  );
 }
 
 /* ---------- Close-ups ---------- */
@@ -824,7 +838,11 @@ export function AesPage() {
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={aesCode} pseudocode={aesPseudocode} line={current?.line ?? -1} />}>
               <RoundRail step={current} />
-              <div className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-4 sm:p-5">
+              <div
+                // How long a changed value takes to settle, tied to the playback speed.
+                style={{ '--step-transition': stepTransition(1000 / player.speed) + 'ms' } as CSSProperties}
+                className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-4 sm:p-5"
+              >
                 <AesBoard trace={trace} step={current} selected={selected} onSelect={setSelected} />
               </div>
               <StepNote>
