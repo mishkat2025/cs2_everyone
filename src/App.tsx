@@ -10,7 +10,7 @@ import { Logo } from './components/Logo';
 import { SearchPalette } from './components/SearchPalette';
 import { Sidebar } from './components/Sidebar';
 import { Button, cx } from './components/ui';
-import { prefetchTopic, TopicView } from './loadTopic';
+import { fetchTheRestQuietly, prefetchTopic, TopicView } from './loadTopic';
 import { motionPreferences, setMotionPreference, useMotionPreference } from './motion';
 import { areas, findArea, findTopic, neighbours, type Area, type Topic } from './topics';
 
@@ -57,6 +57,10 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  // Once the first page has settled, the other topics are fetched in the background, so the site keeps
+  // working without a connection (owner decision, 2026-12-15).
+  useEffect(() => fetchTheRestQuietly(), []);
 
   // A topic's page is fetched when it is opened. Pointing at a link to it (or tabbing to it) starts the
   // fetch early, so the page is usually there by the time the link is followed.

@@ -54,6 +54,45 @@ export function prefetchTopic(entry: Pick<CatalogEntry, 'source'>) {
   });
 }
 
+/**
+ * Quietly fetches every remaining topic file, one at a time, once the page has settled. After that the whole
+ * site keeps working if the connection drops. It never competes with the page being looked at: it waits a
+ * few seconds, then fetches only while the browser is idle. Visitors who turned on their browser's
+ * data-saver are left alone. Returns a function that stops it.
+ */
+export function fetchTheRestQuietly(startAfter = 3000): () => void {
+  let stopped = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const whenIdle = (work: () => void) =>
+    typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(work, { timeout: 4000 }) : setTimeout(work, 200);
+
+  const next = () => {
+    if (stopped || connection?.saveData) return;
+    const source = sourceNames.find((name) => !ready.has(name));
+    if (!source) return; // everything has arrived
+    loadSource(source).then(
+      () => whenIdle(next),
+      () => {
+        // Probably offline. Try again when the connection is back, or in a minute.
+        timer = setTimeout(next, 60000);
+      },
+    );
+  };
+  const retry = () => {
+    clearTimeout(timer);
+    whenIdle(next);
+  };
+
+  timer = setTimeout(() => whenIdle(next), startAfter);
+  window.addEventListener('online', retry);
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+    window.removeEventListener('online', retry);
+  };
+}
+
 /** Draws a topic's page, fetching it first if needed. */
 export function TopicView({ topic }: { topic: CatalogEntry }) {
   const [topics, setTopics] = useState(() => ready.get(topic.source));
