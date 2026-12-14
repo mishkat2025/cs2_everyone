@@ -29,6 +29,7 @@ describe('every step of every page', () => {
       expect(html.length).toBeGreaterThan(200);
       // The number of steps is not known from outside, so draw the first 130 and the last.
       for (pinned = 0; pinned <= 130; pinned++) expect(() => renderToString(topic.render())).not.toThrow();
-    });
+      // 132 drawings of a page: usually 3 seconds, but over the usual 5 second limit on a busy machine.
+    }, 20_000);
   }
 });
