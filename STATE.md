@@ -5,8 +5,10 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S2 — Interface motion. **Phase:** work done and checked; waiting at the exit gate for the
-  owner to look at it (screenshot review is the owner's).
+- **Session:** S3 — Simulation engine and pilots. **Phase:** work done and checked; waiting at the exit
+  gate: the owner reviews the three pilots (bubble sort, additive cipher, binary search tree) in the browser,
+  on a phone, and with motion off. **Nothing scales to other topics until that gate passes.**
+- S2 (interface motion): the owner said "looks good, go on" on 2026-12-15.
 - **Date:** 2026-12-15.
 
 ## Branch and last commit
@@ -20,26 +22,29 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 | By status | Topics |
 |---|---|
-| not-started | 149 |
-| planned, in-development, implemented, tested, verified | 0 |
+| not-started | 146 |
+| tested | 3 (bubble-sort, additive, binary-search-tree) |
+| planned, in-development, implemented, verified | 0 |
 
 | By level | Existing | Target |
 |---|---|---|
 | L3 | 149 | 149 |
 | L0, L1, L2 | 0 | 0 |
 
-Coverage (R5): catalog 0 / 149, tested 0 / 149, verified 0 / 149. All 149 existing experiences are candidates
+Coverage (R5): tested 3 / 149, verified 0 / 149. All 149 existing experiences are candidates
 for **Retained**; none counts until it has characterization tests.
 
 Adapter feasibility: easy 129, moderate 20, rewrite 0. Family fit: clean 136, partial 13.
 
 ## In-progress topic and exact next file
 
-None. No topic work has started.
+None in progress. The three pilots are at **tested**; they need the owner's review and a screen-reader
+check to reach **verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 1,671 of 1,671 passing (34 files). Size check (`npm run check:size`): within budget.
+- Build: passing. Tests: 1,723 of 1,723 passing (36 files). One test failed once in one run at the start
+  of S3 and passed in the next four runs with no change; the name was not captured. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
   not re-run.
@@ -53,6 +58,22 @@ None. No topic work has started.
 - Checks: `npm run catalog`, `npm run check:size`, catalog-drift tests, motion token tests.
 - Not done in S1: engine contract tests (they belong with the engine work in S3); automated accessibility
   scan and browser smoke test (no tooling, ADR-004; done by hand instead).
+
+## What S3 changed (detail in ADR-007 to ADR-009 and `docs/SIMULATION_ENGINE.md`)
+
+- `src/engine/player.ts`: the player core, under the unchanged `usePlayer` hook. Contract tests in
+  `src/engine/player.test.ts`.
+- `src/engine/trace.ts` and one adapter per pilot family; `src/components/StepLog.tsx` (all steps as text),
+  shown on the three pilots only.
+- Shared controls, on every page: `-` / `+` speed, `Home` to the start, 44 px on touch screens, screen
+  readers no longer hear every step during autoplay.
+- `src/engine/pilots.test.ts`: characterization, oracles and the trace contract for the pilots.
+- Browser check on the built site: all 149 pages step forward and reset with the new player, no console
+  errors; the pilots were also checked at phone size (controls 44 px, no sideways scroll).
+- Known and left: on the one page with two players (elliptic curves), a manual step in one is announced to
+  screen readers only after the other stops playing.
+- **NOT RUN:** screen reader, other browsers, Lighthouse, lint (no linter).
+- Open owner question: should the Caesar cipher keep spaces and punctuation (ADR-009)?
 
 ## Decisions awaiting the owner
 
@@ -129,8 +150,8 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S3)
+## First action for the next session (S4)
 
-Owner looks at the side branch. Then read `docs/spec/SESSIONS.md` S3 and `docs/spec/R1-engine.md`; write
-characterization tests for the pilots (bubble-sort, additive, binary-search-tree) before touching `usePlayer`.
-Open owner questions 4, 8, 10 and 11 above bear on S3.
+The owner reviews the three pilots (desktop, phone, motion off) and answers ADR-009. If the gate passes, read
+`docs/spec/SESSIONS.md` S4 (card previews). Adding the text version of the steps to more topics is one adapter
+line each (`docs/SIMULATION_ENGINE.md`) and waits for the same gate.

@@ -78,3 +78,37 @@ Format in `docs/spec/R9-decision-log.md`.
 > quick-sort loop (owner question 9 is still open); it now imports quick sort alone. The sidebar marker uses
 > the browser's Web Animations API and is skipped where that is missing. The shared button's press feedback
 > appears on all 149 pages.
+
+> **ADR-007 — The player is a small core under the existing hook** · 2026-12-15 · accepted (agent decision,
+> within the owner's "improve usePlayer in place")
+> **Context:** R1 asks for an engine with a single scheduler and contract tests. The hook kept its state in
+> React, so it could not be tested without a browser test tool, which the owner declined (ADR-004).
+> **Options considered:** (a) Leave the logic in the hook and test nothing. (b) Move the logic into a plain
+> module (`src/engine/player.ts`) that the hook wraps, keeping the hook's name, arguments and return values.
+> **Decision and reason.** (b). All 115 pages call the same hook as before and needed no edit. The core has
+> one timer, and stepping, seeking and resetting stop it first.
+> **Consequences:** the seven engine contract tests (R8) now run. Not built: patches and checkpoints, an
+> `error` status, seeded randomize (reasons in `docs/SIMULATION_ENGINE.md`). One edge differs from before:
+> if a page's step count shrank without its steps changing, the old hook remembered the higher step and
+> returned to it when the count grew again; no page does this.
+
+> **ADR-008 — Changes every simulation gets from the shared controls** · 2026-12-15 · accepted (agent
+> decision, from R4)
+> **Context:** the controls and the step explanation are shared, so improving them for the pilots changes
+> all pages.
+> **Decision and reason.** Kept to additions that cannot remove anything: (1) `-` and `+` change the speed,
+> `Home` on a control goes back to the start; (2) on touch screens the controls are 44 px, with a mouse
+> they keep their size; (3) screen readers hear the explanation when stepping, pausing and at the end, and no
+> longer hear every step during autoplay.
+> **Not done, on purpose:** R4 says keys should work only with the focus inside the simulation. Today the
+> arrow keys and space work anywhere on the page; taking that away would break what visitors are used to
+> (priority 1), so it stays.
+> **Consequences:** screen-reader behaviour was checked by reading the page's markup, not with a screen
+> reader (**NOT RUN**).
+
+> **ADR-009 — The additive cipher leaves non-letters out** · 2026-12-15 · proposed (owner question)
+> **Context:** R8 expects the Caesar cipher to keep spaces and punctuation. This site has always worked on
+> letters only (with key 3, "Attack at 9, now!" becomes "DWWDFNDWQRZ": the spaces, the digit and the marks are gone), as the textbook it
+> follows does.
+> **Decision and reason.** Left as it is and written down as a test, because changing it alters what every
+> cipher page shows. The owner decides.

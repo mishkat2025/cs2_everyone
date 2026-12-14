@@ -44,7 +44,8 @@
       "partial": 13
     },
     "byStatus": {
-      "not-started": 149
+      "not-started": 146,
+      "tested": 3
     },
     "withR8Oracle": 37
   },
@@ -283,13 +284,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/engine/pilots.test.ts > characterization > the additive cipher on the book examples",
+          "src/engine/pilots.test.ts > oracle: the additive (Caesar) cipher (3 tests)",
+          "src/engine/pilots.test.ts > the trace contract > additive",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/ciphers/ciphers.test.ts > additive cipher",
+          "src/topics.test.tsx > every topic draws without an error > additive"
+        ],
         "screenshots": [],
         "oracle": "caesar-roundtrip"
       },
-      "limitations": []
+      "limitations": [
+        "Non-letters are left out of the message (ADR-009, owner question).",
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "multiplicative",
@@ -3597,13 +3608,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/engine/pilots.test.ts > characterization > the binary search tree (2 tests)",
+          "src/engine/pilots.test.ts > oracle: the binary search tree (3 tests)",
+          "src/engine/pilots.test.ts > the trace contract > binary-search-tree",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/structures/structures.test.ts > binary search tree",
+          "src/topics.test.tsx > every topic draws without an error > binary-search-tree"
+        ],
         "screenshots": [],
         "oracle": "bst-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "min-heap",
@@ -4350,13 +4370,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/engine/pilots.test.ts > characterization > bubble sort (2 tests)",
+          "src/engine/pilots.test.ts > oracle: bubble sort (3 tests)",
+          "src/engine/pilots.test.ts > the trace contract > bubble-sort",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/dsa/dsa.test.ts > Bubble sort",
+          "src/topics.test.tsx > every topic draws without an error > bubble-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "selection-sort",
