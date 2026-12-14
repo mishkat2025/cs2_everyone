@@ -1,6 +1,7 @@
 // Small building blocks shared by the bigger components.
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { isAnyPlaying, subscribePlaying } from '../engine/player';
 import type { Mode } from '../ciphers/types';
 
 /** The three colour roles: plaintext (blue), ciphertext (orange), key (green). */
@@ -117,10 +118,13 @@ export function Button({
   disabled,
   label,
   primary,
+  className,
 }: {
   children: ReactNode;
   onClick: () => void;
   disabled?: boolean;
+  /** Extra classes, for example a larger size on touch screens. */
+  className?: string;
   /** Read by screen readers and shown as a tooltip. Needed for icon-only buttons. */
   label?: string;
   primary?: boolean;
@@ -138,6 +142,7 @@ export function Button({
         primary
           ? 'border-accent bg-accent text-on-accent hover:brightness-105'
           : 'border-line-strong bg-raised text-ink hover:border-muted hover:bg-sunken',
+        className,
       )}
     >
       {children}
@@ -393,19 +398,50 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 
 /**
  * The sentence that says what the current step is doing. It sits under the
- * picture and is read out by screen readers each time it changes.
+ * picture and is read out by screen readers when it changes, except while the simulation is playing by itself.
  */
 export function StepNote({ children, error }: { children: ReactNode; error?: boolean }) {
+  // Screen readers are told about a new explanation when the visitor steps, pauses or reaches the end.
+  // While a simulation plays by itself they are left in peace: reading every step aloud would never stop.
+  const playing = useSyncExternalStore(subscribePlaying, isAnyPlaying, () => false);
+  const note = useRef<HTMLParagraphElement>(null);
+  const heard = useRef<string | undefined>(undefined);
+  const [spoken, setSpoken] = useState('');
+  useEffect(() => {
+    if (playing) {
+      // Forget what was read out, so the step the playing stops on is news even if it was read before.
+      heard.current = '';
+      setSpoken('');
+      return;
+    }
+    const text = note.current?.textContent ?? '';
+    // The text a page opens with is not news, so it is not read out.
+    if (heard.current !== undefined && heard.current !== text) setSpoken(text);
+    heard.current = text;
+  });
+  // Once it has been read out, the hidden copy is emptied, so the sentence is not on the page twice.
+  useEffect(() => {
+    if (!spoken) return;
+    const timer = setTimeout(() => setSpoken(''), 1000);
+    return () => clearTimeout(timer);
+  }, [spoken]);
+
   return (
-    <p
-      aria-live="polite"
-      className={cx(
-        'm-0 min-h-[3.25rem] rounded-lg border-l-4 px-4 py-3 text-base leading-relaxed text-ink',
-        error ? 'border-danger bg-danger-soft' : 'border-accent bg-accent-soft',
-      )}
-    >
-      {children}
-    </p>
+    <>
+      {/* Before the paragraph and out of the layout, so the spacing of the page does not change. */}
+      <span role="status" aria-live="polite" className="sr-only">
+        {spoken}
+      </span>
+      <p
+        ref={note}
+        className={cx(
+          'm-0 min-h-[3.25rem] rounded-lg border-l-4 px-4 py-3 text-base leading-relaxed text-ink',
+          error ? 'border-danger bg-danger-soft' : 'border-accent bg-accent-soft',
+        )}
+      >
+        {children}
+      </p>
+    </>
   );
 }
 

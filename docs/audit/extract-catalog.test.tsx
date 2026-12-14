@@ -64,7 +64,7 @@ it('records what every topic draws', () => {
         play: /aria-label="Play \(space\)"|aria-label="Pause \(space\)"/.test(html),
         previous: html.includes('aria-label="Previous step (left arrow)"'),
         next: html.includes('aria-label="Next step (right arrow)"'),
-        restart: html.includes('aria-label="Back to the start"'),
+        restart: html.includes('aria-label="Back to the start'),
         end: html.includes('aria-label="Skip to the end"'),
         scrub: /type="range"[^>]*aria-label="Step"|aria-label="Step"[^>]*type="range"/.test(html),
         speed: /Speed(<!-- -->)?<select/.test(html),
