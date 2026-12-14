@@ -52,3 +52,15 @@ Format in `docs/spec/R9-decision-log.md`.
 > **Consequences:** lint is reported as NOT RUN in every session. Browser checks are manual and are recorded
 > in session reports with what was and was not covered. Automated accessibility scans and screenshot diffs
 > are not available; Lighthouse through `npx` remains possible for spot checks.
+
+> **ADR-005 — Fetch the remaining topics in the background** · 2026-12-15 · accepted (owner decision)
+> **Context:** after ADR-001 a tab that lost its connection could not open topics it had not fetched yet.
+> Before, a loaded tab could open all 149.
+> **Options considered:** (a) Leave it: lightest on data, but topics fail offline. (b) Fetch the rest in the
+> background once the first page has settled: every topic works offline again, at the cost of about 735 KB
+> more gzipped download per visit, none of it delaying the first page. (c) A service worker: also survives a
+> reload offline, but adds caching behaviour that is harder to reason about and touches deployment.
+> **Decision and reason.** (b), chosen by the owner.
+> **Consequences:** first-load size is unchanged (141 KB). The rest starts three seconds after opening, one
+> file at a time while the browser is idle; measured on the local build, all 40 files arrived within about
+> 30 seconds. It is skipped when the browser's data-saver is on, and resumes when a lost connection returns.

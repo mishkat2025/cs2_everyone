@@ -141,7 +141,7 @@ Measured with `npm run check:size` (gzip level 9, sizes in KB of 1,024 bytes).
 
 | Measure | Before (`912c1f3`) | After S1 | Budget now enforced |
 |---|---|---|---|
-| JavaScript before anything shows | 819.8 (one file) | 140.8 (entry + 3 preloaded files) | 170 |
+| JavaScript before anything shows | 819.8 (one file) | 141.0 (entry + 3 preloaded files) | 170 |
 | CSS | 13.0 | 13.2 | 20 |
 | Largest file fetched on demand | none | 42.3 (public-key pack) | 48 each |
 | Files fetched on demand | 0 | 40 | |
@@ -155,3 +155,4 @@ Measured with `npm run check:size` (gzip level 9, sizes in KB of 1,024 bytes).
 - Browser, built site on localhost:4173: all 149 topic addresses opened in turn, each showed its player, no
   errors; no console errors on home, a topic, or while cycling the motion button; no sideways scroll at 375 px.
 - **NOT RUN after S1:** Lighthouse, INP, memory, other browsers, a failed-fetch test in a real browser.
+- Background download (ADR-005): 4 JavaScript files 2 s after opening the home page, all 44 within about 30 s, no console errors.

@@ -92,9 +92,9 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 
 ## Open after S1
 
-- **Offline after loading.** Before S1 a loaded tab could open every topic with no network. Now a topic's
-  pack is fetched when first opened (or hovered). A background warm-up could restore the old behaviour at
-  the cost of every visitor downloading everything in the background. Owner to choose.
+- **Offline after loading: DECIDED 2026-12-15.** The owner chose the background download. Three seconds after
+  the site opens, the remaining topic files are fetched one at a time while the browser is idle
+  (`fetchTheRestQuietly` in `src/loadTopic.tsx`). Skipped when the browser's data-saver is on.
 - **Motion button placement** (ADR-003) awaits the owner's approval.
 - Switching the motion choice between full and less redraws the open page from its first step.
 
