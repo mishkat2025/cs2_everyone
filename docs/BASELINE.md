@@ -156,3 +156,10 @@ Measured with `npm run check:size` (gzip level 9, sizes in KB of 1,024 bytes).
   errors; no console errors on home, a topic, or while cycling the motion button; no sideways scroll at 375 px.
 - **NOT RUN after S1:** Lighthouse, INP, memory, other browsers, a failed-fetch test in a real browser.
 - Background download (ADR-005): 4 JavaScript files 2 s after opening the home page, all 44 within about 30 s, no console errors.
+
+## After S2 (2026-12-15)
+
+- `npm run check:size`: first-load JavaScript 141.3 KB (budget 170), CSS 13.8 KB (budget 20), largest on-demand file 42.3 KB.
+- Tests: 1,671 pass. Layout shift on the home page with the entrances: 0.0014 (budget 0.05), measured in the preview pane.
+- Reduced and Off checked by computed style: reduced gives `fade-in` at 160 ms, off gives no animation and nothing hidden.
+- NOT RUN: Lighthouse, full-speed visual check, other browsers.

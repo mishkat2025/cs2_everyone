@@ -64,3 +64,17 @@ Format in `docs/spec/R9-decision-log.md`.
 > **Consequences:** first-load size is unchanged (141 KB). The rest starts three seconds after opening, one
 > file at a time while the browser is idle; measured on the local build, all 40 files arrived within about
 > 30 seconds. It is skipped when the browser's data-saver is on, and resumes when a lost connection returns.
+
+> **ADR-006 — Interface motion is written in CSS, keyed on the motion choice** · 2026-12-15 · accepted
+> (agent decision)
+> **Context:** S2 adds entrances, a sidebar marker and control feedback. They must cost nothing on first
+> load, never shift the layout, and never leave content hidden.
+> **Options considered:** (a) The motion library for every entrance: flexible, but more JavaScript on the home
+> page and content is hidden until scripts run. (b) CSS keyframes selected by `data-motion`, with one small
+> hook that marks an element when it first scrolls into view.
+> **Decision and reason.** (b). Rules exist only for `full` and `reduced`; with `off`, or if the attribute
+> was never set, no rule applies and everything is simply visible. Only transform and opacity move.
+> **Consequences:** home-page JavaScript grew by 0.3 KB gzipped and CSS by 0.6 KB. The hero keeps today's
+> quick-sort loop (owner question 9 is still open); it now imports quick sort alone. The sidebar marker uses
+> the browser's Web Animations API and is skipped where that is missing. The shared button's press feedback
+> appears on all 149 pages.

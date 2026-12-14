@@ -5,8 +5,8 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S1 — Foundation and harness. **Phase:** work done and checked; waiting at the exit gate for
-  the owner (visual check of the side branch, and the questions below).
+- **Session:** S2 — Interface motion. **Phase:** work done and checked; waiting at the exit gate for the
+  owner to look at it (screenshot review is the owner's).
 - **Date:** 2026-12-15.
 
 ## Branch and last commit
@@ -41,8 +41,8 @@ None. No topic work has started.
 
 - Build: passing. Tests: 1,671 of 1,671 passing (34 files). Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
-- Lighthouse accessibility, mobile: `button-name` fails on the top-bar search button (`src/App.tsx`).
-  Pre-existing, not fixed yet.
+- Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
+  not re-run.
 - Lighthouse SEO: `robots-txt` fails (no `robots.txt`). Pre-existing, not fixed yet.
 
 ## What S1 changed (detail in `docs/DECISIONS.md` and `docs/BASELINE.md`)
@@ -98,7 +98,22 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - **Motion button placement** (ADR-003) awaits the owner's approval.
 - Switching the motion choice between full and less redraws the open page from its first step.
 
-## First action for the next session (S2)
+## What S2 changed
 
-Owner checks the side branch in the browser. Then read `docs/spec/SESSIONS.md` S2 (hero, sidebar, cards,
-controls) and answer question 9 (hero) before changing the hero.
+- Home page: the heading, intro, area links and chart rise in once when the page opens; each area heading
+  and each group of topics fades up once when scrolled to; the coloured rule under an area heading is drawn
+  from the left. The quick-sort loop rests while off screen or in a background tab.
+- Sidebar: a marker slides from the old topic to the new one; the phone menu and its backdrop use the tokens.
+- Controls: buttons dip slightly when pressed; topic links and next/previous links react to keyboard focus
+  the same way as to the pointer; the search button has a name on phones (fixes Lighthouse `button-name`).
+- All of it follows the motion choice (rules in `src/index.css` under "Interface motion").
+- Not done in S2: 44 px control size and the R4 keyboard map (they change the player on all 149 pages, so
+  they go with the engine work in S3/S4); `robots.txt`.
+- **NOT RUN:** watching the animations at full speed (the preview pane was in the background, so frames were
+  throttled; computed styles and logic were checked instead), Lighthouse, other browsers, a screen reader.
+
+## First action for the next session (S3)
+
+Owner looks at the side branch. Then read `docs/spec/SESSIONS.md` S3 and `docs/spec/R1-engine.md`; write
+characterization tests for the pilots (bubble-sort, additive, binary-search-tree) before touching `usePlayer`.
+Open owner questions 4, 8, 10 and 11 above bear on S3.
