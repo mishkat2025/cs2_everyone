@@ -10,6 +10,7 @@ import { Logo } from './components/Logo';
 import { SearchPalette } from './components/SearchPalette';
 import { Sidebar } from './components/Sidebar';
 import { Button, cx } from './components/ui';
+import { prefetchTopic, TopicView } from './loadTopic';
 import { areas, findArea, findTopic, neighbours, type Area, type Topic } from './topics';
 
 /** What the address bar asks for: the home page, one area's overview, or one topic. */
@@ -53,6 +54,22 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // A topic's page is fetched when it is opened. Pointing at a link to it (or tabbing to it) starts the
+  // fetch early, so the page is usually there by the time the link is followed.
+  useEffect(() => {
+    const onInterest = (event: Event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      const wanted = link && findTopic(link.getAttribute('href')!.slice(1)); // topic ids are plain words
+      if (wanted) prefetchTopic(wanted);
+    };
+    document.addEventListener('pointerover', onInterest);
+    document.addEventListener('focusin', onInterest);
+    return () => {
+      document.removeEventListener('pointerover', onInterest);
+      document.removeEventListener('focusin', onInterest);
+    };
+  }, []);
+
   useEffect(() => {
     document.title = topic ? `${topic.name} · CS² for Everyone` : 'CS² for Everyone: computer science concept simulations';
   }, [topic]);
@@ -70,7 +87,7 @@ export default function App() {
           <ErrorBoundary>
             {topic ? (
               <>
-                {topic.render()}
+                <TopicView topic={topic} />
                 <NextAndPrevious topic={topic} />
               </>
             ) : (

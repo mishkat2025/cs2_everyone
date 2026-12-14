@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * One topic. A pack lists its topics in its index.ts, and topics.tsx gathers
+ * One topic. A pack lists its topics in its index.tsx, and topics.tsx gathers
  * the packs into the site's areas.
  */
 export interface PackTopic {

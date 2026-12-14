@@ -9,6 +9,7 @@
 
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type React from 'react';
 import { renderToString } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 
@@ -26,6 +27,10 @@ vi.mock('../../src/hooks/usePlayer', async (importOriginal) => {
 });
 
 const { areas, topics } = await import('../../src/topics');
+// Pages are fetched on demand since S1, so fetch them all before drawing.
+const { loadTopic } = await import('../../src/loadTopic');
+const pageOf = new Map<string, { render: () => React.ReactNode }>();
+for (const topic of topics) pageOf.set(topic.id, await loadTopic(topic));
 
 // Where each topic's code lives: the five original lists, then the 24 packs.
 const sourceOf = new Map<string, string>();
@@ -43,7 +48,7 @@ const count = (html: string, pattern: RegExp) => (html.match(pattern) ?? []).len
 it('records what every topic draws', () => {
   const rows = topics.map((topic) => {
     seen.calls = [];
-    const html = renderToString(topic.render());
+    const html = renderToString(pageOf.get(topic.id)!.render());
     const playerCalls = [...seen.calls];
     return {
       id: topic.id,
