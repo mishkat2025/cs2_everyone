@@ -291,8 +291,8 @@ describe('oracle: the additive (Caesar) cipher', () => {
   });
 
   it('works on letters only: spaces, digits and punctuation are left out of the steps', () => {
-    // The brief (R8) expects non-letters to be kept. This site has always dropped them; recorded as an open
-    // question for the owner in docs/DECISIONS.md, and kept as it is until they decide.
+    // The brief (R8) expects non-letters to be kept. This site has always dropped them; the owner decided to
+    // keep it that way (ADR-009 in docs/DECISIONS.md).
     const trace = strip('Attack at 9, now!', 3, 'encrypt');
     expect(trace.output).toBe('DWWDFNDWQRZ');
     expect(trace.steps).toHaveLength(11);

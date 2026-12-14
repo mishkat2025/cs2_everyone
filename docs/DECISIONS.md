@@ -106,9 +106,9 @@ Format in `docs/spec/R9-decision-log.md`.
 > **Consequences:** screen-reader behaviour was checked by reading the page's markup, not with a screen
 > reader (**NOT RUN**).
 
-> **ADR-009 — The additive cipher leaves non-letters out** · 2026-12-15 · proposed (owner question)
+> **ADR-009 — The additive cipher leaves non-letters out** · 2026-12-15 · accepted (owner decision)
 > **Context:** R8 expects the Caesar cipher to keep spaces and punctuation. This site has always worked on
 > letters only (with key 3, "Attack at 9, now!" becomes "DWWDFNDWQRZ": the spaces, the digit and the marks are gone), as the textbook it
 > follows does.
 > **Decision and reason.** Left as it is and written down as a test, because changing it alters what every
-> cipher page shows. The owner decides.
+> cipher page shows. The owner confirmed on 2026-12-15: keep dropping them.

@@ -298,7 +298,7 @@
         "oracle": "caesar-roundtrip"
       },
       "limitations": [
-        "Non-letters are left out of the message (ADR-009, owner question).",
+        "Non-letters are left out of the message (ADR-009, owner decision).",
         "Human review and screen-reader check not done yet (needed for verified)."
       ]
     },

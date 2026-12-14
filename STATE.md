@@ -73,7 +73,7 @@ check to reach **verified**.
 - Known and left: on the one page with two players (elliptic curves), a manual step in one is announced to
   screen readers only after the other stops playing.
 - **NOT RUN:** screen reader, other browsers, Lighthouse, lint (no linter).
-- Open owner question: should the Caesar cipher keep spaces and punctuation (ADR-009)?
+- Decided by the owner on 2026-12-15: the Caesar cipher keeps dropping spaces and punctuation (ADR-009).
 
 ## Decisions awaiting the owner
 
@@ -152,6 +152,6 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 
 ## First action for the next session (S4)
 
-The owner reviews the three pilots (desktop, phone, motion off) and answers ADR-009. If the gate passes, read
+The owner reviews the three pilots (desktop, phone, motion off). If the gate passes, read
 `docs/spec/SESSIONS.md` S4 (card previews). Adding the text version of the steps to more topics is one adapter
 line each (`docs/SIMULATION_ENGINE.md`) and waits for the same gate.
