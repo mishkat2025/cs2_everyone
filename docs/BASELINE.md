@@ -134,3 +134,24 @@ without first splitting the bundle, which is a build-output change and an S1 dec
 | `docs/audit/build-inventory.mjs` | Builds `docs/TOPIC_INVENTORY.json` from the raw catalog and the auditor's classification | `node docs/audit/build-inventory.mjs` |
 
 Raw Lighthouse JSON reports were written to the session's temporary folder and are not kept in the repository.
+
+## After S1 (2026-12-15, branch `motion-program`)
+
+Measured with `npm run check:size` (gzip level 9, sizes in KB of 1,024 bytes).
+
+| Measure | Before (`912c1f3`) | After S1 | Budget now enforced |
+|---|---|---|---|
+| JavaScript before anything shows | 819.8 (one file) | 140.8 (entry + 3 preloaded files) | 170 |
+| CSS | 13.0 | 13.2 | 20 |
+| Largest file fetched on demand | none | 42.3 (public-key pack) | 48 each |
+| Files fetched on demand | 0 | 40 | |
+| All JavaScript together | 819.8 | 875.8 | |
+| Tests | 1,631 pass | 1,671 pass | |
+
+- Opening one topic fetches its pack and the shared pieces it needs: for AES, 4 extra files.
+- R6's 40 KB target per topic chunk is met by 39 of 40 files; the public-key pack is 42.3 KB.
+- Evidence that pages are unchanged: `docs/audit/extract-catalog.test.tsx` redraws all 149 pages and its
+  output `docs/audit/raw-catalog.json` is byte-identical to the S0 copy (`git diff` shows no change).
+- Browser, built site on localhost:4173: all 149 topic addresses opened in turn, each showed its player, no
+  errors; no console errors on home, a topic, or while cycling the motion button; no sideways scroll at 375 px.
+- **NOT RUN after S1:** Lighthouse, INP, memory, other browsers, a failed-fetch test in a real browser.

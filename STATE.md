@@ -5,17 +5,16 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S0 — Audit (read-only). **Phase:** deliverables written; waiting at the exit gate for owner
-  review.
-- **Date:** 2026-12-12.
+- **Session:** S1 — Foundation and harness. **Phase:** work done and checked; waiting at the exit gate for
+  the owner (visual check of the side branch, and the questions below).
+- **Date:** 2026-12-15.
 
 ## Branch and last commit
 
-- **Branch:** `motion-program`, created from `main`.
-- **Last commit:** `912c1f3` "Finish the greedy, numbers and backtracking packs, update the README".
-- **Uncommitted:** `CLAUDE.md`, `STATE.md` and everything under `docs/`. Nothing under `src/` was changed.
-- **Restore tag `pre-motion-baseline`:** not created yet (the brief creates it at the start of S1).
-- Production (https://cs2-everyone.sbmishkat10.workers.dev/) serves the build of `912c1f3`.
+- **Branch:** `motion-program`, pushed to GitHub. Nothing has been merged to `main`, so the live site is
+  unchanged (still the build of `912c1f3`).
+- **Last commit:** see `git log`; the S1 commits follow `6b2dc51`.
+- **Restore tag `pre-motion-baseline`:** created locally on `912c1f3` (not pushed).
 
 ## Registry counts (`docs/TOPIC_INVENTORY.json`)
 
@@ -40,11 +39,20 @@ None. No topic work has started.
 
 ## Known failing checks
 
-- Build: passing. Tests: 1,631 of 1,631 passing.
-- Lint: no linter exists (**NOT RUN**).
-- Lighthouse accessibility, mobile: `button-name` fails on the top-bar search button (`src/App.tsx:138-146`).
-- Lighthouse SEO: `robots-txt` fails (no `robots.txt`).
-- Pre-existing, not introduced by this program. Neither was fixed (S0 is read-only).
+- Build: passing. Tests: 1,671 of 1,671 passing (34 files). Size check (`npm run check:size`): within budget.
+- Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
+- Lighthouse accessibility, mobile: `button-name` fails on the top-bar search button (`src/App.tsx`).
+  Pre-existing, not fixed yet.
+- Lighthouse SEO: `robots-txt` fails (no `robots.txt`). Pre-existing, not fixed yet.
+
+## What S1 changed (detail in `docs/DECISIONS.md` and `docs/BASELINE.md`)
+
+- Pages load on demand from a generated catalog (ADR-001). First-load JavaScript 820 KiB → 140.8 KB gzipped.
+- Motion tokens in `src/index.css` and `src/motion.ts` (ADR-002). Existing timings untouched.
+- Motion preference full / reduced / off, with a button in the top bar (ADR-003).
+- Checks: `npm run catalog`, `npm run check:size`, catalog-drift tests, motion token tests.
+- Not done in S1: engine contract tests (they belong with the engine work in S3); automated accessibility
+  scan and browser smoke test (no tooling, ADR-004; done by hand instead).
 
 ## Decisions awaiting the owner
 
@@ -82,8 +90,15 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 12. **Still open from the owner checklist:** target browsers and devices (4), where the motion preference
     control goes (6), session cadence (8).
 
-## First action for the next session (S1)
+## Open after S1
 
-Do not start S1 until questions 1, 2, 3, 5 and 6 are answered. Then: commit the S0 deliverables, create the tag
-`pre-motion-baseline` on `912c1f3`, and re-measure mobile load with applied throttling before fixing the R6
-numbers.
+- **Offline after loading.** Before S1 a loaded tab could open every topic with no network. Now a topic's
+  pack is fetched when first opened (or hovered). A background warm-up could restore the old behaviour at
+  the cost of every visitor downloading everything in the background. Owner to choose.
+- **Motion button placement** (ADR-003) awaits the owner's approval.
+- Switching the motion choice between full and less redraws the open page from its first step.
+
+## First action for the next session (S2)
+
+Owner checks the side branch in the browser. Then read `docs/spec/SESSIONS.md` S2 (hero, sidebar, cards,
+controls) and answer question 9 (hero) before changing the hero.
