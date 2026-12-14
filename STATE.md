@@ -5,9 +5,9 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S3 — Simulation engine and pilots. **Phase:** work done and checked; waiting at the exit
-  gate: the owner reviews the three pilots (bubble sort, additive cipher, binary search tree) in the browser,
-  on a phone, and with motion off. **Nothing scales to other topics until that gate passes.**
+- **Session:** S4 — Card previews. **Phase:** work done and checked; waiting for the owner to look at the
+  previews on the home page.
+- S3 (player and pilots): the owner said "looks good, go on" on 2026-12-15.
 - S2 (interface motion): the owner said "looks good, go on" on 2026-12-15.
 - **Date:** 2026-12-15.
 
@@ -43,8 +43,8 @@ check to reach **verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 1,723 of 1,723 passing (36 files). One test failed once in one run at the start
-  of S3 and passed in the next four runs with no change; the name was not captured. Size check (`npm run check:size`): within budget.
+- Build: passing. Tests: 1,768 of 1,768 passing (37 files). The test that failed once at the start of S3 was a
+  time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
   not re-run.
@@ -74,6 +74,15 @@ check to reach **verified**.
   screen readers only after the other stops playing.
 - **NOT RUN:** screen reader, other browsers, Lighthouse, lint (no linter).
 - Decided by the owner on 2026-12-15: the Caesar cipher keeps dropping spaces and punctuation (ADR-009).
+
+## What S4 changed (detail in ADR-010)
+
+- `src/previews/`: which topics have a preview, the four-at-once rule, and three kinds of picture (bars,
+  letters, tree), each fetched on demand. `src/components/TopicPreview.tsx` is the box in a row.
+- 18 of 149 topics have a preview. Not yet: the other 14 kinds of picture (131 topics), including the
+  remaining array topics in `src/packs/arrays` and the three card-based sorts.
+- Tests: `src/previews/previews.test.tsx`.
+- **NOT RUN:** a real phone, other browsers, Lighthouse with the page fully scrolled (R6 gate), lint.
 
 ## Decisions awaiting the owner
 
@@ -150,8 +159,7 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S4)
+## First action for the next session (S5)
 
-The owner reviews the three pilots (desktop, phone, motion off). If the gate passes, read
-`docs/spec/SESSIONS.md` S4 (card previews). Adding the text version of the steps to more topics is one adapter
-line each (`docs/SIMULATION_ENGINE.md`) and waits for the same gate.
+The owner looks at the previews. Then read `docs/spec/SESSIONS.md` S5 (cryptography program): previews and
+the text version of the steps for the remaining cryptography topics, one kind of picture at a time.

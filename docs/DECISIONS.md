@@ -112,3 +112,17 @@ Format in `docs/spec/R9-decision-log.md`.
 > follows does.
 > **Decision and reason.** Left as it is and written down as a test, because changing it alters what every
 > cipher page shows. The owner confirmed on 2026-12-15: keep dropping them.
+
+> **ADR-010 — Topic previews are a small picture in each row** · 2026-12-15 · accepted (owner decision)
+> **Context:** S4 asks for a short live preview on every topic card. The home page lists topics as text rows.
+> **Options considered:** (a) A small picture inside each row: works on phones, changes how rows look, and
+> rows without a preview stay text-only until their kind is built. (b) A floating panel on hover: rows
+> unchanged, but nothing on phones.
+> **Decision and reason.** (a), chosen by the owner.
+> **How it works:** a preview is a run of the topic's own steps on a small fixed input, cut to at most nine
+> frames (`src/previews`). Still at rest; plays while the row is pointed at or focused; on a touch screen
+> plays once when scrolled into view, and only after the visitor has moved the page. Never on page load, never
+> with motion reduced or off. At most four at once. The drawing code is fetched when a row is first seen.
+> **Consequences:** 18 of 149 topics have a preview: 11 sorts and searches, 6 letter-by-letter ciphers, the
+> binary search tree. The other 131 rows are text-only. A row with a picture has less room for text, so its
+> summary can wrap to more lines.
