@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -40,6 +41,7 @@ import {
 } from './lfsr';
 import { lfsrPseudocode, lfsrSources } from './lfsrCode';
 import { BitBox, ByteBlock, DataBox, Examples, Gap, Prose, Strip, StripRow } from './parts';
+import { lfsrTrace } from './trace';
 
 type Size = '3' | '4' | '5' | '6' | '7' | '8';
 const SIZES: { id: Size; label: string }[] = [];
@@ -309,6 +311,8 @@ export function LfsrPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (trace ? lfsrTrace(trace) : undefined), [trace]);
   const clocks = current?.clocks ?? 0;
   const periodKnown = current !== undefined && current.kind !== 'clock';
   const encrypting = current?.kind === 'byte' || current?.kind === 'done';
@@ -334,6 +338,7 @@ export function LfsrPage() {
           { label: 'Used in', value: 'GSM, Bluetooth, GPS' },
           { label: 'Broken by', value: '2n known bits' },
         ]}
+        simplified="The register here has 3 to 8 boxes, so its keystream repeats within 255 bits and anyone can try every starting state: it is not secure. A bare register is weak at any size, which is why real ciphers combine several long registers with non-linear parts."
       />
 
       <Card title="Register, taps and message">
@@ -409,7 +414,7 @@ export function LfsrPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Linear feedback shift register, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={lfsrSources} pseudocode={lfsrPseudocode} line={current ? current.line : -1} />}>
@@ -422,6 +427,7 @@ export function LfsrPage() {
                   ? current.note
                   : `Press play, or step forward, to clock the register. It starts at ${trace.seed.join('')}. A solid square is a 1 and a pale square is a 0.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Clocks" value={clocks} />

@@ -5,6 +5,7 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -41,6 +42,7 @@ import {
 } from './rc4';
 import { rc4Pseudocode, rc4Sources } from './rc4Code';
 import { DataBox, Examples, Prose, Strip, StripRow } from './parts';
+import { rc4Trace } from './trace';
 
 type SizeId = '8' | '16' | '256';
 
@@ -285,6 +287,7 @@ export function Rc4Page() {
           { label: 'Broken by', value: 'Output biases' },
           { label: 'Banned from TLS', value: '2015' },
         ]}
+        simplified="The 8 and 16 entry sizes are shrunken versions made for following each swap and are not secure. The 256 entry size is real RC4, but RC4 itself is broken and must not be used to protect anything."
       />
 
       <Card title="Size, key and message">
@@ -371,13 +374,15 @@ export function Rc4Steps({ trace, player, current }: { trace: Rc4Trace; player: 
   const outputs = current?.outputs ?? 0;
   const swaps = trace.steps.slice(0, player.step).filter((step) => step.phase === 'ksa' || step.phase === 'move').length;
   const show = (value: number) => (trace.text ? hex2(value) : String(value));
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => rc4Trace(trace), [trace]);
   const scheduleOver = player.step > n;
   const vector = trace.text
     ? VECTORS.find((entry) => entry.key === String.fromCharCode(...trace.key) && entry.message === String.fromCharCode(...trace.message))
     : undefined;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div role="region" aria-label="RC4, step by step" className="flex flex-col gap-5">
       <PlayerControls player={player} />
       <div className="-mt-2 flex flex-wrap items-center gap-3">
         <Button onClick={() => player.goTo(n + 1)} disabled={scheduleOver}>
@@ -396,6 +401,7 @@ export function Rc4Steps({ trace, player, current }: { trace: Rc4Trace; player: 
             ? current.note
             : `S starts as 0 to ${n - 1} in order. Press play, or step forward, to stir the key into S one swap at a time.`}
         </StepNote>
+        <StepLog trace={log} player={player} />
 
         <CounterRow>
           <Counter label="Stage" value={!current ? 'Start' : current.phase === 'ksa' ? 'Key schedule' : current.phase === 'reset' ? 'Reset' : 'Keystream'} />

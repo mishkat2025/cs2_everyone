@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -43,6 +44,7 @@ import {
 } from './chacha';
 import { chachaPseudocode, chachaSources } from './chachaCode';
 import { Examples, Prose } from './parts';
+import { chachaTrace } from './trace';
 
 const spaced = (bytes: number[]) => asHex(bytes);
 const RFC_KEY = spaced(Array.from({ length: 32 }, (_, i) => i));
@@ -413,6 +415,7 @@ export function ChachaPage() {
           { label: 'Rounds', value: '20' },
           { label: 'Year', value: '2008' },
         ]}
+        simplified="The steps show one 64-byte block of the real cipher, and the message is kept to 128 characters. It encrypts only: nothing here checks whether a ciphertext was changed, which real systems add with a separate authentication step."
       />
 
       <Card title="Key, nonce, counter and message">
@@ -508,11 +511,13 @@ export function ChachaSteps({ trace, player, current }: { trace: ChachaTrace; pl
           ? current.round * 4
           : 80;
   const vector = matchingVector(trace);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => chachaTrace(trace), [trace]);
   const output = current?.kind === 'bytes' || current?.kind === 'xor';
   const addAt = trace.steps.findIndex((step) => step.kind === 'add') + 1;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div role="region" aria-label="ChaCha20, step by step" className="flex flex-col gap-5">
       <PlayerControls player={player} />
       <div className="-mt-2 flex flex-wrap items-center gap-3">
         <Button onClick={() => player.goTo(addAt)} disabled={player.step >= addAt}>
@@ -529,6 +534,7 @@ export function ChachaSteps({ trace, player, current }: { trace: ChachaTrace; pl
             ? current.note
             : 'This is the starting state: four constants, eight words of key, the block counter and three words of nonce. Press play, or step forward, to run round 1 one line at a time.'}
         </StepNote>
+        <StepLog trace={log} player={player} />
 
         <CounterRow>
           <Counter label="Round" value={current && current.kind !== 'add' && current.kind !== 'bytes' && current.kind !== 'xor' ? `${current.round} of 20` : current ? 'Done' : '0 of 20'} />

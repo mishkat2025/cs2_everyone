@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -29,6 +30,7 @@ import { asHex, asText, bitsOf, codesOf, glyph, hex2, isPrintable, randomBytes, 
 import { OTP_MAX, REUSE_MAX, padFor, padReuse, runOtp, type OtpStep } from './otp';
 import { otpPseudocode, otpSources } from './otpCode';
 import { BitBox, ByteBlock, DataBox, Examples, Gap, Prose, RowName, Strip, StripRow } from './parts';
+import { otpTrace } from './trace';
 
 const DEFAULT_PAD = 'a7 3c f0 15 9e';
 /** What HELLO becomes under the default pad. Used by the example that reaches it from another message. */
@@ -87,6 +89,8 @@ export function OneTimePadPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (trace ? otpTrace(trace) : undefined), [trace]);
 
   const bitsDone = steps.slice(0, player.step).filter((step) => step.kind === 'bit').length;
   const rule =
@@ -115,6 +119,7 @@ export function OneTimePadPage() {
           { label: 'Broken by', value: 'Reusing the pad' },
           { label: 'Year', value: '1917' },
         ]}
+        simplified="The message is kept to 10 characters and the pad is shown on screen, so it is not secret. A real pad needs truly random bits, shared in secret beforehand and destroyed after one use."
       />
 
       <Card title="Message and pad">
@@ -167,7 +172,7 @@ export function OneTimePadPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="One-time pad, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={otpSources} pseudocode={otpPseudocode} line={current ? current.line : -1} />}>
@@ -202,6 +207,7 @@ export function OneTimePadPage() {
                   ? current.note
                   : 'Press play, or step forward, to XOR the message with the pad one bit at a time. A solid square is a 1 and a pale square is a 0.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="flex flex-col gap-4">
                 <XorRule step={rule} />
