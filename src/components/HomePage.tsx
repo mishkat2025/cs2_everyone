@@ -220,12 +220,15 @@ function TopicRow({ topic }: { topic: Topic }) {
       onPointerLeave={hasPreview ? () => setHovered(false) : undefined}
       onFocus={hasPreview ? () => setFocused(true) : undefined}
       onBlur={hasPreview ? () => setFocused(false) : undefined}
-      className="group flex h-full gap-3 rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-area hover:bg-surface focus-visible:border-area focus-visible:bg-surface"
+      className="group @container block h-full rounded-lg border-l-[3px] border-transparent py-2 pr-2 pl-3 no-underline transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-area hover:bg-surface focus-visible:border-area focus-visible:bg-surface"
     >
-      {hasPreview && <TopicPreview id={topic.id} asked={hovered || focused} />}
-      <span className="block min-w-0">
-        <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
-        <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
+      {/* Picture beside the text, or above it when the row is too narrow to leave the text room. */}
+      <span className="flex flex-col gap-2 @min-[16rem]:flex-row @min-[16rem]:gap-3">
+        {hasPreview && <TopicPreview id={topic.id} asked={hovered || focused} />}
+        <span className="block min-w-0">
+          <span className="block text-base font-semibold text-ink group-hover:underline">{topic.name}</span>
+          <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-muted">{topic.summary}</span>
+        </span>
       </span>
     </a>
   );
