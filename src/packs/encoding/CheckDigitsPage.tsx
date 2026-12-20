@@ -3,6 +3,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -39,6 +40,7 @@ import {
 } from './checks';
 import { luhnPseudocode, luhnSources, parityPseudocode, paritySources } from './checksCode';
 import { Cell, Examples, FlipToggle, SvgBox, type CellTone, type SvgLook } from './parts';
+import { luhnTrace, parityTrace } from './trace';
 
 type Check = 'parity' | 'luhn';
 
@@ -117,6 +119,7 @@ function ParityPart({ switcher }: { switcher: ReactNode }) {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? parityTrace(trace) : undefined), [trace]);
 
   const toggle = (index: number) => setFlips((old) => (old.includes(index) ? old.filter((i) => i !== index) : [...old, index]));
   const parsed = parseByte(text);
@@ -197,7 +200,7 @@ function ParityPart({ switcher }: { switcher: ReactNode }) {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Parity bit, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={paritySources} pseudocode={parityPseudocode} line={current ? current.line : -1} />}>
               <div className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-3">
@@ -208,6 +211,7 @@ function ParityPart({ switcher }: { switcher: ReactNode }) {
                   ? current.note
                   : `Press play, or step forward, to count the 1s in ${trace.label}, add the parity bit and send all nine bits down the line.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="1s at the sender" value={senderOnes} />
                 <Counter label="1s at the receiver" value={counted ? receiverOnes : '-'} />
@@ -375,6 +379,7 @@ function LuhnPart({ switcher }: { switcher: ReactNode }) {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? luhnTrace(trace) : undefined), [trace]);
 
   const doneFrom = !current ? n : current.kind === 'verdict' ? 0 : current.index;
   const sumNow = trace && doneFrom < n ? trace.columns[doneFrom].sum : 0;
@@ -467,7 +472,7 @@ function LuhnPart({ switcher }: { switcher: ReactNode }) {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Luhn check digit, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={luhnSources} pseudocode={luhnPseudocode} line={current ? current.line : -1} />}>
               <div className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-3">
@@ -480,6 +485,7 @@ function LuhnPart({ switcher }: { switcher: ReactNode }) {
                     ? 'A mistake crept in on the way. Press play, or step forward, to run the check on what arrived, starting from the rightmost digit.'
                     : 'Press play, or step forward, to run the check on this number, starting from the rightmost digit.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Sum so far" value={sumNow} />
                 <Counter label="Digits done" value={`${n - doneFrom} of ${n}`} />

@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -25,6 +26,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { GENERATORS, MAX_MESSAGE_BITS, bitsOfBytes, coverage, crcOf, generatorOf, runCrc, type CrcStep, type CrcTrace, type Generator } from './crc';
 import { crcPseudocode, crcSources } from './crcCode';
 import { Examples, FlipToggle, SvgBox, type SvgLook } from './parts';
+import { crcTrace } from './trace';
 
 const TEXTBOOK = '11010011101100';
 
@@ -56,6 +58,7 @@ export function CrcPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? crcTrace(trace) : undefined), [trace]);
 
   const toggle = (index: number) => setFlips((old) => (old.includes(index) ? old.filter((i) => i !== index) : [...old, index]));
   const generator = generatorOf(generatorId);
@@ -78,6 +81,7 @@ export function CrcPage() {
           { label: 'Ethernet', value: 'CRC-32' },
           { label: 'Since', value: '1961' },
         ]}
+        simplified="The generators here have 4, 5 and 9 bits and the message at most 16, so the whole division fits on screen. Ethernet, ZIP and PNG use CRC-32, whose generator has 33 bits. CRC-32 also starts from a preset value, reverses the bit order and inverts the result, which this page leaves out."
       />
 
       <Card title="Message and noise">
@@ -155,7 +159,7 @@ export function CrcPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Cyclic redundancy check, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={crcSources} pseudocode={crcPseudocode} line={current ? current.line : -1} />}>
               <div className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-3">
@@ -166,6 +170,7 @@ export function CrcPage() {
                   ? current.note
                   : `Press play, or step forward, to divide ${trace.message.join('')} by the generator ${generator.bits.join('')} and watch the receiver check what arrives.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Dividing" value={sending ? 'Sender' : 'Receiver'} />
                 <Counter label="XORs so far" value={current ? current.xors : 0} />

@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -25,6 +26,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { ALPHABET, MAX_BYTES, MAX_CHARS, bytesToText, decodeTrace, encodeTrace, type B64Step, type B64Trace } from './base64';
 import { decodePseudocode, decodeSources, encodePseudocode, encodeSources } from './base64Code';
 import { Cell, Examples, RowLabel, SvgBox, type SvgLook } from './parts';
+import { base64Trace } from './trace';
 
 type Mode = 'encode' | 'decode';
 
@@ -56,6 +58,7 @@ export function Base64Page() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? base64Trace(trace) : undefined), [trace]);
 
   /** Switching direction carries the answer across, so the visitor can undo what they just did. */
   const switchMode = (next: Mode) => {
@@ -132,7 +135,7 @@ export function Base64Page() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Base64, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout
               code={
@@ -168,6 +171,7 @@ export function Base64Page() {
                     ? 'Press play, or step forward, to watch three bytes at a time be regrouped into four characters.'
                     : 'Press play, or step forward, to watch four characters at a time be turned back into bytes.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <AlphabetGrid
                 highlight={

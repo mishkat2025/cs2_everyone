@@ -4,6 +4,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -24,6 +25,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Cell, Examples, RowLabel, SvgBox, byteBits, type CellTone, type SvgLook } from './parts';
 import { MAX_MESSAGE, PICTURES, SIZE, VALUES, onesIn, placeOf, readByte, runStego, type PictureId, type StegoStep, type StegoTrace } from './stego';
 import { stegoPseudocode, stegoSources } from './stegoCode';
+import { stegoTrace } from './trace';
 
 const PRESETS: { label: string; message: string; picture: PictureId }[] = [
   { label: 'Hi Bob in flat colours: easy to spot', message: 'Hi Bob', picture: 'sunset' },
@@ -53,6 +55,7 @@ export function StegoPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? stegoTrace(trace) : undefined), [trace]);
 
   const written = current ? current.written : 0;
   const read = current ? current.read : 0;
@@ -81,6 +84,7 @@ export function StegoPage() {
           { label: 'Key', value: 'None' },
           { label: 'Found by', value: 'Statistics' },
         ]}
+        simplified="The picture is a 16 by 16 grid made in code, and the message is at most 10 plain characters with a one-byte length in front, written into the colour values in order from the first. Real photographs have far more pixels to hide in."
       />
 
       <Card title="Message and picture">
@@ -120,7 +124,7 @@ export function StegoPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Steganography, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={stegoSources} pseudocode={stegoPseudocode} line={current ? current.line : -1} />}>
               <div className="grid gap-4 lg:grid-cols-2">
@@ -141,6 +145,7 @@ export function StegoPage() {
                   ? current.note
                   : 'Press play, or step forward, to watch each bit of the message replace the lowest bit of one colour value.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <Figure caption="Original picture">

@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -24,6 +25,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Cell, Examples, FlipToggle, SvgBox, type SvgLook } from './parts';
 import { DATA_POSITIONS, PARITY_POSITIONS, ROLE, covers, encode, minimumDistance, runHamming, syndromeOf, type HammingStep, type HammingTrace } from './hamming';
 import { hammingPseudocode, hammingSources } from './hammingCode';
+import { hammingTrace } from './trace';
 
 type Form = 'h74' | 'h84';
 
@@ -113,6 +115,7 @@ export function HammingPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? hammingTrace(trace) : undefined), [trace]);
 
   const toggle = (index: number) => setFlips((old) => (old.includes(index) ? old.filter((i) => i !== index) : [...old, index]));
   const positions = extended ? [0, 1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7];
@@ -194,7 +197,7 @@ export function HammingPage() {
         }
       >
         {trace && view ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Hamming code, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={hammingSources} pseudocode={hammingPseudocode} line={current ? current.line : -1} />}>
               <div className="grid gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -231,6 +234,7 @@ export function HammingPage() {
               <StepNote>
                 {current ? current.note : `Press play, or step forward, to build the code word for ${trace.data.join('')} and watch the receiver find the flipped bit.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Bits flipped" value={current && current.kind !== 'place' && current.kind !== 'parity' && current.kind !== 'overall' ? trace.flips.length : '-'} />
                 <Counter label="Circles failing" value={syndromeKnown ? trace.checks.filter(Boolean).length : '-'} />
