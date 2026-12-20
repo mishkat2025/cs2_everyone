@@ -157,6 +157,7 @@ export function PageHeader({
   aka,
   summary,
   stats,
+  simplified,
 }: {
   /** The area and group, shown as a breadcrumb trail. */
   tags: string[];
@@ -165,6 +166,11 @@ export function PageHeader({
   summary: string;
   /** Short facts shown beside the summary, for example the running time. */
   stats?: { label: string; value: string }[];
+  /**
+   * What this teaching version leaves out or makes smaller than the real thing, in one or two sentences.
+   * Every toy demonstration says it, so a small number is never mistaken for a safe one.
+   */
+  simplified?: string;
 }) {
   return (
     <header className="grid gap-x-12 gap-y-6 pb-1 2xl:grid-cols-[minmax(0,1fr)_auto] 2xl:items-end">
@@ -182,6 +188,12 @@ export function PageHeader({
         <h1 className="mt-3 mb-0 text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl">{title}</h1>
         {aka && <p className="mt-2 mb-0 text-sm text-muted">Also called: {aka}</p>}
         <p className="mt-4 mb-0 max-w-[68ch] text-lg leading-relaxed text-ink-2">{summary}</p>
+        {simplified && (
+          <p className="mt-4 mb-0 max-w-[68ch] rounded-lg border-l-4 border-compare bg-sunken px-4 py-2.5 text-sm leading-relaxed text-ink-2">
+            <span className="font-semibold text-ink">Simplified for learning. </span>
+            {simplified}
+          </p>
+        )}
       </div>
       {stats && stats.length > 0 && (
         <dl className="m-0 flex flex-wrap gap-x-7 gap-y-4">
