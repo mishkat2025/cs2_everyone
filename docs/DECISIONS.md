@@ -126,3 +126,7 @@ Format in `docs/spec/R9-decision-log.md`.
 > **Consequences:** 18 of 149 topics have a preview: 11 sorts and searches, 6 letter-by-letter ciphers, the
 > binary search tree. The other 131 rows are text-only. A row with a picture has less room for text, so its
 > summary can wrap to more lines.
+> **Update 2026-12-21:** the owner asked for the rest ("yes, do the rest"). All 149 topics now have a preview:
+> one kit per topic pack in `src/previews/kits/`, drawn with the shared pieces in `src/previews/parts.tsx`, and
+> the list of which kit draws which topic in `src/previews/index.ts`. A kit fetches the step code it needs
+> (5 to 19 KB gz each) only when its first row comes into view.

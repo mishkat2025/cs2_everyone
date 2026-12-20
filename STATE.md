@@ -5,11 +5,12 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S4 — Card previews. **Phase:** work done and checked; waiting for the owner to look at the
-  previews on the home page.
+- **Session:** S4 — Card previews. **Phase:** all 149 topics have a preview, checked; waiting for the owner
+  to look at them on the home page.
+- S4 first part (18 previews): the owner said "yes, do the rest" on 2026-12-15.
 - S3 (player and pilots): the owner said "looks good, go on" on 2026-12-15.
 - S2 (interface motion): the owner said "looks good, go on" on 2026-12-15.
-- **Date:** 2026-12-15.
+- **Date:** 2026-12-21.
 
 ## Branch and last commit
 
@@ -43,7 +44,7 @@ check to reach **verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 1,768 of 1,768 passing (37 files). The test that failed once at the start of S3 was a
+- Build: passing. Tests: 2,314 of 2,314 passing (65 files). The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
@@ -79,9 +80,25 @@ check to reach **verified**.
 
 - `src/previews/`: which topics have a preview, the four-at-once rule, and three kinds of picture (bars,
   letters, tree), each fetched on demand. `src/components/TopicPreview.tsx` is the box in a row.
-- 18 of 149 topics have a preview. Not yet: the other 14 kinds of picture (131 topics), including the
-  remaining array topics in `src/packs/arrays` and the three card-based sorts.
-- Tests: `src/previews/previews.test.tsx`.
+- All 149 topics have a preview: the first three kits (18 topics) and 28 more in `src/previews/kits/`, one
+  per topic pack, sharing the drawing pieces in `src/previews/parts.tsx`. Each draws frames from the topic's
+  own step function on a small fixed input; each kit was built and then checked by a separate reviewer.
+- Tests: `src/previews/previews.test.tsx` (every topic has a preview, the list matches the kits, 3 to 9
+  frames, a 2 to 4 second loop) and one `kits/NAME.test.tsx` per kit, each comparing the last picture with
+  the step function's own answer.
+- Size: first load 145.1 KB gz (3.8 KB above the S1 split, budget 15 KB added). A kit with the step code it
+  needs is 5 to 19 KB gz, fetched when its first row comes into view; scrolling a whole area fetches the
+  kits for that area only. Preparing a preview takes at most about 10 ms (birthday attack).
+- Browser (built site): every row that stays on screen shows its picture, no console errors, no long tasks,
+  no sideways scroll at desktop or phone size; all 131 new pictures looked at in both themes.
+- Rows narrower than 16rem (two columns beside the sidebar, around 1024 px wide) put the picture above the
+  text instead of beside it, so the text keeps its width (`src/components/HomePage.tsx`, container query).
+- The structures and tree kits import the step functions from `src/structures/*.tsx`, which also hold the
+  pages' views, so those two kits fetch about 9.5 KB gz of page code they do not draw with. Within budget;
+  moving those step functions into logic-only files would remove it.
+- Small things left as they are: some first frames are sparse because the run starts empty (RSA, birthday
+  attack, man in the middle); check digits shows the parity half only; the trie draws nodes at their final
+  places from the start; grid search draws start and goal in one colour.
 - **NOT RUN:** a real phone, other browsers, Lighthouse with the page fully scrolled (R6 gate), lint.
 
 ## Decisions awaiting the owner
@@ -161,5 +178,5 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 
 ## First action for the next session (S5)
 
-The owner looks at the previews. Then read `docs/spec/SESSIONS.md` S5 (cryptography program): previews and
-the text version of the steps for the remaining cryptography topics, one kind of picture at a time.
+The owner looks at the previews (all 149). Then read `docs/spec/SESSIONS.md` S5 (cryptography program). Its previews
+are already done in S4, so S5 starts with the text version of the steps for the cryptography topics.
