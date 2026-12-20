@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -37,6 +38,7 @@ import {
 } from './millerRabin';
 import { millerRabinCode, millerRabinPseudocode } from './millerRabinCode';
 import { Examples, IntField, PowLadder } from './shared';
+import { millerRabinTrace } from './trace';
 import { attempt, readInt } from './util';
 
 const PRESETS = [
@@ -75,6 +77,8 @@ export function MillerRabinPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? millerRabinTrace(trace) : undefined), [trace]);
 
   const pickRandom = () => {
     const N = readInt(n);
@@ -98,6 +102,7 @@ export function MillerRabinPage() {
           { label: 'Running time', value: 'O(k log³ n)' },
           { label: 'Used in', value: 'RSA key generation' },
         ]}
+        simplified="n stays at or below 50 000 000 so that every square is worked out exactly in the browser, and you choose at most six witnesses. Key generation runs the same test on numbers of 1024 bits or more, with many random witnesses."
       />
 
       <Card title="Number and witnesses" subtitle="A witness is a number a between 2 and n − 2 used to test n.">
@@ -143,7 +148,7 @@ export function MillerRabinPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Miller-Rabin primality test, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={millerRabinCode} pseudocode={millerRabinPseudocode} line={current?.line ?? -1} />}>
               <Stage>
@@ -164,6 +169,7 @@ export function MillerRabinPage() {
                   ? current.note
                   : `Is ${trace.n} prime? The test first writes n − 1 as a power of 2 times an odd number, then lets each witness square its way towards n − 1. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="s, halvings" value={current ? (current.halvings > trace.s ? trace.s : '?') : '?'} />
                 <Counter label="d, odd part" value={current && current.halvings > trace.s ? trace.d : '?'} />

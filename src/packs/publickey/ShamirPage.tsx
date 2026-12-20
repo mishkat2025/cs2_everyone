@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -41,6 +42,7 @@ import {
 } from './shamir';
 import { shamirCode, shamirPseudocode } from './shamirCode';
 import { Examples, IntField, NumBox } from './shared';
+import { shamirTrace } from './trace';
 import { attempt, readInt } from './util';
 
 const PRESETS = [
@@ -78,6 +80,8 @@ export function ShamirPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? shamirTrace(trace) : undefined), [trace]);
 
   const toggle = (x: number) => setChosen((old) => (old.includes(x) ? old.filter((v) => v !== x) : [...old, x]));
   const shareCount = Number.isInteger(count) ? Math.max(0, Math.min(count, MAX_SHARES)) : 0;
@@ -94,6 +98,7 @@ export function ShamirPage() {
           { label: 'k − 1 shares reveal', value: 'Nothing' },
           { label: 'Rests on', value: 'Lagrange interpolation' },
         ]}
+        simplified="The secret is one number below a prime under 100, so it can simply be guessed, and the coefficients come from a seeded generator that anyone can replay: this setup is not secure. Real tools share keys of any length and draw the coefficients from a secure random source."
       />
 
       <Card title="Dealer and shares" subtitle="The dealer picks the field, the secret, k and n. Then choose which shares come together.">
@@ -184,7 +189,7 @@ export function ShamirPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Shamir secret sharing, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={shamirCode} pseudocode={shamirPseudocode} line={current?.line ?? -1} />}>
               <Stage>
@@ -211,6 +216,7 @@ export function ShamirPage() {
                   ? current.note
                   : `The dealer will hide the secret ${trace.secret} in a polynomial of degree ${trace.k - 1} and hand out ${trace.n} shares. Then shares ${trace.chosen.map((s) => s.x).join(', ')} try to rebuild it. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Shares handed out" value={`${current?.dealt ?? 0} of ${trace.n}`} />
                 <Counter label="Brought together" value={`${trace.chosen.length}, need ${trace.k}`} />

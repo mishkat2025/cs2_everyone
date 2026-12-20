@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -41,6 +42,7 @@ import {
   type Verdict,
 } from './signature';
 import { signatureCode, signaturePseudocode } from './signatureCode';
+import { signatureTrace } from './trace';
 import { attempt, readInt } from './util';
 
 const DEFAULT_MESSAGE = 'Pay Bob 10 pounds';
@@ -113,6 +115,8 @@ export function SignaturePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? signatureTrace(trace) : undefined), [trace]);
   const known = (name: SigValue) => current?.known.includes(name) ?? false;
   const focus = (name: SigValue) => current?.focus === name;
   const ladder = current?.pow ?? [...steps.slice(0, player.step)].reverse().find((step) => step.pow)?.pow;
@@ -146,6 +150,7 @@ export function SignaturePage() {
           { label: 'Checked with', value: 'Public key' },
           { label: 'Real n', value: '2048+ bits' },
         ]}
+        simplified="The primes are tiny, so anyone can factor n, find d and sign as Alice: these keys are not secure. The SHA-256 digest is only reduced modulo n instead of padded with a standard scheme such as RSA-PSS, so two different messages can end up with the same number h."
       />
 
       <Card title="Key and message" subtitle="Alice signs with her private key. Bob checks with her public key n and e.">
@@ -233,7 +238,7 @@ export function SignaturePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Digital signatures, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={signatureCode} pseudocode={signaturePseudocode} line={current?.line ?? -1} />}>
               <Stage>
@@ -303,6 +308,7 @@ export function SignaturePage() {
                   ? current.note
                   : `Alice will sign "${trace.message}" and send it to Bob${messageChanged || signatureChanged ? ', and something will be changed on the way' : ''}. Press play, or step forward, to follow the hash, the signature and the check.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Stage" value={<span className="font-sans text-lg">{current ? phaseName[current.phase] : 'Not started'}</span>} />
                 <Counter label="Digest bytes changed" value={known('digest2') ? `${trace.changedBytes} of 32` : '?'} />

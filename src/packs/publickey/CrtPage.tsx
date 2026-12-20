@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -40,6 +41,7 @@ import {
 } from './crt';
 import { crtCode, crtPseudocode } from './crtCode';
 import { EuclidRows, Examples, IntField, Lane, NumBox } from './shared';
+import { crtTrace } from './trace';
 import { attempt, mod, readInt } from './util';
 
 type Row = { a: string; m: string };
@@ -63,6 +65,8 @@ export function CrtPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? crtTrace(trace) : undefined), [trace]);
 
   const setRow = (index: number, key: keyof Row, value: string) =>
     setRows((old) => old.map((row, i) => (i === index ? { ...row, [key]: value } : row)));
@@ -79,6 +83,7 @@ export function CrtPage() {
           { label: 'Answers below M', value: 'Exactly one' },
           { label: 'RSA speed-up', value: 'About 4×' },
         ]}
+        simplified="The moduli multiply to at most 2500 so that every number fits on the grid. The RSA card uses toy primes such as 61 and 53, which are not secure; real RSA primes have 1024 bits or more."
       />
 
       <Card title="Congruences" subtitle="x ≡ a (mod m) means x leaves remainder a when divided by m.">
@@ -142,7 +147,7 @@ export function CrtPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Chinese remainder theorem, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={crtCode} pseudocode={crtPseudocode} line={current?.line ?? -1} />}>
               <Stage>
@@ -161,6 +166,7 @@ export function CrtPage() {
                   ? current.note
                   : `Which number from 0 to ${trace.M - 1} leaves ${trace.congruences.map(({ a, m }) => `${a} mod ${m}`).join(', ')}? Press play, or step forward, to build it one congruence at a time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="M" value={current ? trace.M : '?'} />
                 <Counter label="Terms done" value={`${current?.terms ?? 0} of ${trace.terms.length}`} />

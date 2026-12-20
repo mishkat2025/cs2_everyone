@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -43,6 +44,7 @@ import {
 import { curveCode, curvePseudocode } from './curveCode';
 import { CurvePlot } from './CurvePlot';
 import { Examples, IntField, Lane, NumBox } from './shared';
+import { curveTrace, exchangeTrace } from './trace';
 import { attempt, readInt } from './util';
 
 type Mode = 'add' | 'multiply';
@@ -95,6 +97,8 @@ export function EllipticCurvePage() {
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const finished = steps.length > 0 && player.step === steps.length;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? curveTrace(trace) : undefined), [trace]);
 
   const options = useMemo(
     () => [...points.map((point) => ({ id: toText(point), label: showPoint(point) })), { id: 'O', label: 'O (infinity)' }],
@@ -131,6 +135,7 @@ export function EllipticCurvePage() {
           { label: 'Typical key', value: '256 bits' },
           { label: 'Cost of k × P', value: '≤ 2 log₂ k additions' },
         ]}
+        simplified="The prime is at most 97, so every multiple of a point can be listed by hand: these curves are not secure. Real curves such as P-256 and Curve25519 use a prime of about 256 bits, and the key exchange below leaves out hashing the shared point into a key."
       />
 
       <Card title="Curve and points" subtitle="All arithmetic is modulo the prime p: only remainders after dividing by p are kept.">
@@ -207,7 +212,7 @@ export function EllipticCurvePage() {
         }
       >
         {curve && trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Elliptic curve arithmetic, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={curveCode} pseudocode={curvePseudocode} line={current?.line ?? -1} />}>
               {/* The panels sit beside the plot only while the code is below it; at 2xl the code takes that room. */}
@@ -276,6 +281,7 @@ export function EllipticCurvePage() {
                     ? `Every square is a point (x, y) that satisfies the equation. Press play to add P = ${showPoint(P)} and Q = ${showPoint(Q)} with a line and a mirror.`
                     : `Press play to work out ${readInt(k)} × P for P = ${showPoint(P)} by doubling and adding, one bit of ${readInt(k)} at a time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Points on the curve" value={points.length} />
                 <Counter label="Group size with O" value={points.length + 1} />
@@ -315,7 +321,8 @@ function pickPoint(curve: Curve | undefined, points: { x: number; y: number }[],
   return list[Math.min(fallback * 2, list.length - 1)];
 }
 
-const EXCHANGE_NOTES = (order: number, G: Point, a: number, b: number, A: Point, B: Point, S: Point) => [
+/** The five sentences of the key exchange card. Exported for its trace test. */
+export const EXCHANGE_NOTES = (order: number, G: Point, a: number, b: number, A: Point, B: Point, S: Point) => [
   `Alice and Bob agree in public on the curve and on a base point G = ${showPoint(G)}. Adding G to itself ${order} times gives O, so G has ${order} different multiples.`,
   `Alice picks a secret number a = ${a} and works out A = ${a} × G = ${showPoint(A)} by double-and-add. She sends the point A to Bob. Eve sees it.`,
   `Bob picks a secret number b = ${b} and works out B = ${b} × G = ${showPoint(B)}. He sends B to Alice. Eve sees that too.`,
@@ -347,9 +354,12 @@ function ExchangeCard({ curve, points }: { curve: Curve; points: { x: number; y:
   const { step } = player;
 
   const options = useMemo(() => points.map((point) => ({ id: toText(point), label: showPoint(point) })), [points]);
-  const notes = exchange
-    ? EXCHANGE_NOTES(exchange.order, exchange.G, exchange.a, exchange.b, exchange.A, exchange.B, exchange.sharedAlice)
-    : [];
+  const notes = useMemo(
+    () => (exchange ? EXCHANGE_NOTES(exchange.order, exchange.G, exchange.a, exchange.b, exchange.A, exchange.B, exchange.sharedAlice) : []),
+    [exchange],
+  );
+  // The five steps as text, for the list under the explanation.
+  const log = useMemo(() => (exchange ? exchangeTrace(exchange, notes) : undefined), [exchange, notes]);
   const marks: Mark[] = exchange
     ? [
         { point: exchange.G, label: 'G', tone: 'plain' as const },
@@ -379,7 +389,7 @@ function ExchangeCard({ curve, points }: { curve: Curve; points: { x: number; y:
       </div>
       {error && <ErrorNote>{error}</ErrorNote>}
       {exchange && (
-        <div className="mt-5 flex flex-col gap-4">
+        <div role="region" aria-label="Key exchange on the curve, step by step" className="mt-5 flex flex-col gap-4">
           <PlayerControls player={player} />
           <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="stage-grid min-w-0 rounded-xl border border-line p-3 sm:p-4">
@@ -417,6 +427,7 @@ function ExchangeCard({ curve, points }: { curve: Curve; points: { x: number; y:
                   ? 'Alice and Bob have never met and share no secret. Press play to watch them build one out of points on this curve.'
                   : notes[step - 1]}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
                 On this toy curve Eve can simply try all {exchange.order} multiples of G until one matches A. A real curve has about 2²⁵⁶
                 points, and the best known attack still needs about 2¹²⁸ additions. In practice the x coordinate of the shared point is

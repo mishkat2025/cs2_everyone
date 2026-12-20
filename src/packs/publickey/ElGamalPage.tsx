@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -26,6 +27,7 @@ import { Stage } from '../../structures/parts';
 import { MAX_PRIME, decrypt, encrypt, reuseAttack, runElGamal, type ElGamalStep, type Phase, type ValueName } from './elgamal';
 import { elgamalCode, elgamalPseudocode } from './elgamalCode';
 import { EuclidRows, Examples, IntField, Lane, NumBox, PowLadder } from './shared';
+import { elgamalTrace } from './trace';
 import { attempt, randomBetween, readInt, seededRandom } from './util';
 
 const PRESETS = [
@@ -58,6 +60,8 @@ export function ElGamalPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the explanation.
+  const log = useMemo(() => (trace ? elgamalTrace(trace) : undefined), [trace]);
 
   // How many different values g^x can take. A good generator reaches all p − 1 of them.
   const order = useMemo(() => {
@@ -88,6 +92,7 @@ export function ElGamalPage() {
           { label: 'Ciphertext', value: '2 numbers' },
           { label: 'Random k', value: 'New every time' },
         ]}
+        simplified="The prime is at most 99 991, so anyone can find Bob's private key by trying every exponent: these numbers are not secure. Real ElGamal uses a prime of 2048 bits or more, or an elliptic curve, with k drawn from a secure random source."
       />
 
       <Card title="Numbers" subtitle="p and g are public. x belongs to Bob. m and k belong to Alice.">
@@ -141,7 +146,7 @@ export function ElGamalPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="ElGamal encryption, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={elgamalCode} pseudocode={elgamalPseudocode} line={current?.line ?? -1} />}>
               <Stage>
@@ -171,6 +176,7 @@ export function ElGamalPage() {
                   ? current.note
                   : `Bob will publish a key, Alice will use it to encrypt m = ${trace.m}, and Bob will decrypt. Press play, or step forward, to follow every multiplication.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Stage" value={<span className="font-sans text-lg">{current ? phaseName[current.phase] : 'Not started'}</span>} />
                 <Counter label="Ciphertext" value={known('c2') ? `(${trace.c1}, ${trace.c2})` : '(?, ?)'} />
