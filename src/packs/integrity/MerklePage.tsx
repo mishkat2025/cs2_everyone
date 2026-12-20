@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -41,6 +42,7 @@ import {
 import { merkleSources } from './merkleCode';
 import { MerkleTreePicture, type NodeLook } from './MerkleTreePicture';
 import { Board, Examples, Prose, Verdict } from './parts';
+import { merkleTrace } from './trace';
 
 const PAYMENTS = [
   'Amy pays Bob 5',
@@ -87,6 +89,7 @@ export function MerklePage() {
   const steps = run?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (run ? merkleTrace(run) : undefined), [run]);
 
   const at = player.step;
   const current = at > 0 ? steps[at - 1] : undefined;
@@ -198,7 +201,7 @@ export function MerklePage() {
         {!run ? (
           <Prose>Fix the leaves above and the tree appears here.</Prose>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Merkle tree, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={merkleSources} pseudocode={merklePseudocode} line={current?.line ?? -1} />}>
               <Board>
@@ -250,6 +253,7 @@ export function MerklePage() {
                   ? current.note
                   : `Here are ${run.leaves.length} leaves. Press play, or step forward, to hash them and build the tree from the bottom up.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <Panel title="The proof" hint="sent with the leaf">

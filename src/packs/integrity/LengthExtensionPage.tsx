@@ -6,6 +6,7 @@
 import { useMemo, useState } from 'react';
 import { CodeCard } from '../../components/CodeCard';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -42,6 +43,7 @@ import {
 import { extensionSources, fixSources } from './lengthExtensionCode';
 import { Board, ByteGrid, Caption, Examples, Flow, Lane, Prose, Verdict, WordRow, type CellTone } from './parts';
 import { bytesToWords } from './sha';
+import { extensionTrace } from './trace';
 
 interface Preset {
   label: string;
@@ -89,6 +91,7 @@ export function LengthExtensionPage() {
   const steps = run?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (run ? extensionTrace(run) : undefined), [run]);
 
   const at = player.step;
   const current = at > 0 ? steps[at - 1] : undefined;
@@ -116,6 +119,7 @@ export function LengthExtensionPage() {
           { label: 'Not affected', value: 'HMAC, SHA-3' },
           { label: 'Block size', value: '64 bytes' },
         ]}
+        simplified="The hashes are real SHA-256 and HMAC-SHA-256 at full size. The server here counts how many tag bytes differ so you can see them; real code compares tags in constant time, so the time taken gives nothing away."
       />
 
       <Card title="The server, the message and the attacker">
@@ -173,7 +177,7 @@ export function LengthExtensionPage() {
         {!run ? (
           <Prose>Fix the inputs above and the blocks appear here.</Prose>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Length extension attack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout
               code={
@@ -262,6 +266,7 @@ export function LengthExtensionPage() {
                   ? current.note
                   : 'A server tags messages with a secret it never shares. Press play, or step forward, to watch an attacker make a valid tag without it.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Secret bytes" value={run.secretLength} />

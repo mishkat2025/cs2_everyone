@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -26,6 +27,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { IPAD, MAX_KEY_BYTES, MAX_MESSAGE_BYTES, OPAD, hmacPseudocode, runHmac, type HmacStep, type HmacStepKind, type Mishap } from './hmac';
 import { hmacSources } from './hmacCode';
+import { hmacTrace } from './trace';
 import { BitRow, Board, ByteGrid, Caption, Examples, Flow, Lane, Prose, Verdict, type CellTone } from './parts';
 
 interface Preset {
@@ -59,6 +61,7 @@ export function HmacPage() {
   const steps = run?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (run ? hmacTrace(run) : undefined), [run]);
 
   const at = player.step;
   const current = at > 0 ? steps[at - 1] : undefined;
@@ -91,6 +94,7 @@ export function HmacPage() {
           { label: 'Standard', value: 'RFC 2104' },
           { label: 'Year', value: '1996' },
         ]}
+        simplified="The tags are real HMAC-SHA-256. The receiver here counts how many bytes differ so you can see them; real code compares tags in constant time, so the time taken gives nothing away."
       />
 
       <Card title="Key, message and what goes wrong">
@@ -179,7 +183,7 @@ export function HmacPage() {
         {!run ? (
           <Prose>Fix the key or the message above and the steps appear here.</Prose>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="HMAC, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={hmacSources} pseudocode={hmacPseudocode} line={current?.line ?? -1} />}>
@@ -283,6 +287,7 @@ export function HmacPage() {
                   ? current.note
                   : 'The sender holds a key and a message. Press play, or step forward, to watch the key turn into a tag that only a key holder can make.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-1 min-[1800px]:grid-cols-2">
                 <Panel title="One byte under the XOR" hint="a bit flips where the pad has a 1">

@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -39,6 +40,7 @@ import {
 } from './birthday';
 import { birthdaySources } from './birthdayCode';
 import { Board, Examples, Prose } from './parts';
+import { birthdayTrace } from './trace';
 
 interface Preset {
   label: string;
@@ -70,6 +72,7 @@ export function BirthdayPage() {
   const steps = run?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (run ? birthdayTrace(run) : undefined), [run]);
 
   const at = player.step;
   const current = at > 0 ? steps[at - 1] : undefined;
@@ -89,6 +92,7 @@ export function BirthdayPage() {
           { label: 'SHA-256 collision', value: 'about 2^128 tries' },
           { label: '23 people', value: 'even odds of a shared birthday' },
         ]}
+        simplified="SHA-256 is cut down to its first 8 to 24 bits so a collision turns up in seconds. A hash that short is not secure; full SHA-256 would need about 2^128 tries."
       />
 
       <Card title="Hash size and seed">
@@ -147,7 +151,7 @@ export function BirthdayPage() {
         {!run ? (
           <Prose>Fix the hash size or the seed above and the hunt appears here.</Prose>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Birthday attack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={birthdaySources} pseudocode={birthdayPseudocode} line={current?.line ?? -1} />}>
               <div className="grid gap-4 xl:grid-cols-2 2xl:grid-cols-1 min-[1800px]:grid-cols-2">
@@ -182,6 +186,7 @@ export function BirthdayPage() {
                   ? current.note
                   : `Press play, or step forward, to start hashing messages and watch for two with the same ${run.bits}-bit value.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               {current?.kind === 'check' && (
                 <Panel title="The two full hashes" hint={`the first ${run.bits} bits agree`}>
