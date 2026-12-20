@@ -35,8 +35,7 @@ import {
 } from './ui';
 import type { Cipher, Example, KeyValues, Mode, Trace } from '../ciphers/types';
 import { KeyError } from '../ciphers/util';
-import { letterTrace } from '../ciphers/trace';
-import { PILOTS } from '../engine/trace';
+import { cipherTrace } from '../ciphers/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 
 type Tab = 'steps' | 'attack';
@@ -68,7 +67,7 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
   usePlayerKeys(player, tab === 'steps');
   // The same steps in the shared trace shape, for the text version of the steps.
   const log = useMemo(
-    () => (PILOTS.includes(cipher.id) && trace?.view === 'strip' && trace.steps.length > 0 ? letterTrace(cipher.id, trace, mode) : undefined),
+    () => (trace && trace.steps.length > 0 ? cipherTrace(cipher.id, trace, mode) : undefined),
     // The trace is made again whenever the mode changes, so it stands for both.
     [cipher, trace],
   );
