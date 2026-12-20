@@ -4,6 +4,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -27,6 +28,7 @@ import { Tag } from '../../structures/parts';
 import { HILL_MAX_LETTERS, HILL_PSEUDOCODE, parseHillKey, runHill, type HillMode, type HillStep, type HillTrace, type Matrix } from './hill';
 import { hillSources } from './hillCode';
 import { Box, Brackets, Examples, Prose, RowName, Sign, type Role } from './parts';
+import { hillTrace } from './trace';
 
 type Size = '2' | '3';
 
@@ -339,6 +341,8 @@ export function HillPage() {
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const view = current ?? START;
+  // The same steps as the player, written out as text.
+  const log = useMemo(() => (trace ? hillTrace('hill-cipher', trace) : undefined), [trace]);
 
   const lettersOut = trace ? Math.max(0, view.block) * trace.size + view.rowsDone : 0;
   const stuck = trace !== undefined && trace.inverse === null;
@@ -349,6 +353,7 @@ export function HillPage() {
         tags={['Cryptography', 'Polyalphabetic substitution']}
         title="Hill cipher"
         summary="The message is cut into blocks of two or three letters, and each block is multiplied by a key matrix, modulo 26. Every letter of a block changes every letter of the result, which hides the letter counts that break simpler ciphers."
+        simplified="Keys are limited to 2 by 2 and 3 by 3 and messages to 24 letters, so every block fits on the page. The Hill cipher is not secure at any size: a few known blocks of plaintext give away the key."
         stats={[
           { label: 'Block', value: '2 or 3 letters' },
           { label: 'Key', value: 'n × n matrix' },
@@ -436,7 +441,7 @@ export function HillPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Hill cipher, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={hillSources} pseudocode={HILL_PSEUDOCODE} line={current ? current.line : -1} />}>
@@ -448,6 +453,7 @@ export function HillPage() {
                   ? current.note
                   : 'Press play, or step forward. The key is checked first, then each block of the message is multiplied by the matrix one row at a time.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               {stuck ? (
                 current?.kind === 'stuck' && <Collision trace={trace} />

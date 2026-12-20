@@ -6,6 +6,7 @@
 import { useMemo, useState } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -30,6 +31,7 @@ import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Box, Examples, Prose } from './parts';
 import { SAMPLE_CIPHER_HISTORY, SAMPLE_FERRY, SAMPLE_SHORT } from './samples';
+import { attackTrace } from './trace';
 import {
   ATTACK_MAX_LETTERS,
   ATTACK_MIN_LETTERS,
@@ -501,6 +503,8 @@ export function VigenereAttackPage() {
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const board: Board = current ?? START;
+  // The same steps as the player, written out as text.
+  const log = useMemo(() => (trace ? attackTrace('vigenere-attack', trace) : undefined), [trace]);
   const letterCount = lettersOnly(ciphertext).length;
 
   const make = () => {
@@ -518,6 +522,7 @@ export function VigenereAttackPage() {
         tags={['Cryptography', 'Breaking ciphers']}
         title="Breaking Vigenère"
         summary="For three hundred years the Vigenère cipher was called unbreakable. Its weakness is that the keyword repeats: find the key length, and the ciphertext falls apart into Caesar ciphers that letter counting solves."
+        simplified="The attack tries key lengths up to 12 only and reads at most 600 letters, and it assumes the message is ordinary English. A longer key, a short text or a message that is not English can make it fail."
         stats={[
           { label: 'Attack', value: 'Ciphertext only' },
           { label: 'Kasiski test', value: '1863' },
@@ -590,7 +595,7 @@ export function VigenereAttackPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Breaking Vigenère, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={attackSources} pseudocode={ATTACK_PSEUDOCODE} line={current ? current.line : -1} />}>
@@ -601,6 +606,7 @@ export function VigenereAttackPage() {
                   ? current.note
                   : 'Press play, or step forward. The attack never sees the key. It looks for repeats, measures how lumpy the letter counts are for each possible key length, then solves each column like a Caesar cipher.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <RepeatsPanel trace={trace} step={current} board={board} />
               {/* Side by side once the picture column is wide enough, so both charts are in view with the note. */}
               <div className="@container min-w-0">

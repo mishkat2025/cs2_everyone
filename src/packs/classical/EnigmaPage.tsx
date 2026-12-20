@@ -5,6 +5,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -39,6 +40,7 @@ import {
 } from './enigma';
 import { enigmaSources } from './enigmaCode';
 import { Box, Examples, Prose, RowName } from './parts';
+import { enigmaTrace } from './trace';
 
 type Rotors = [RotorName, RotorName, RotorName];
 
@@ -533,6 +535,8 @@ export function EnigmaPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as the player, written out as text.
+  const log = useMemo(() => (trace ? enigmaTrace('enigma', trace) : undefined), [trace]);
 
   const done = trace ? trace.presses.slice(0, current ? current.press + 1 : 0) : [];
   const windows = trace ? (current ? trace.presses[current.press].after : trace.machine.start) : [];
@@ -620,7 +624,7 @@ export function EnigmaPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Enigma machine, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={enigmaSources} pseudocode={ENIGMA_PSEUDOCODE} line={current ? current.line : -1} />}>
@@ -630,6 +634,7 @@ export function EnigmaPage() {
                   ? current.note
                   : `Press play, or step forward. Each key press turns the rotors first, then sends a current from the key through the plugboard and the rotors to the reflector, and back to a lamp.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <Tape trace={trace} step={current} />
               <CounterRow>
                 <Counter label="Lamps lit" value={`${current?.lit ?? 0} of ${trace.input.length}`} />

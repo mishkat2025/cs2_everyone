@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -26,6 +27,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { MIRROR_MAX_LETTERS, MIRROR_PSEUDOCODE, doubleShift, mirrorMapping, runMirror, type MirrorCipher, type MirrorStep, type MirrorTrace } from './mirror';
 import { mirrorSources } from './mirrorCode';
 import { Box, Examples, Prose, RowName } from './parts';
+import { mirrorTrace } from './trace';
 
 const PRESETS: { label: string; cipher: MirrorCipher; text: string }[] = [
   { label: 'Atbash: "hello world"', cipher: 'atbash', text: 'hello world' },
@@ -209,6 +211,8 @@ export function MirrorPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as the player, written out as text.
+  const log = useMemo(() => (trace ? mirrorTrace('atbash', trace) : undefined), [trace]);
 
   return (
     <>
@@ -276,7 +280,7 @@ export function MirrorPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${NAMES[cipher]}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={mirrorSources} pseudocode={MIRROR_PSEUDOCODE} line={current ? current.line : -1} />}>
@@ -290,6 +294,7 @@ export function MirrorPage() {
                     ? 'Press play, or step forward. Every wire joins a letter to its mirror image, so the wires all cross in the middle.'
                     : 'Press play, or step forward. Every wire moves a letter 13 places on. Wires from the second half would run off the end, so they wrap round to the start: that is why half of them lean the other way.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Pass" value={current ? current.pass : 1} />
