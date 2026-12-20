@@ -44,8 +44,8 @@
       "partial": 13
     },
     "byStatus": {
-      "tested": 36,
-      "not-started": 113
+      "tested": 62,
+      "not-started": 87
     },
     "withR8Oracle": 37
   },
@@ -2111,9 +2111,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/passwords/trace.test.ts > password-storage trace > keeps the contract: fast hash (the page default)",
+          "src/packs/passwords/trace.test.ts > password-storage trace > keeps the contract: plain text",
+          "src/packs/passwords/trace.test.ts > password-storage trace > keeps the contract: salted hash",
+          "src/packs/passwords/trace.test.ts > password-storage trace > keeps the contract: salted slow hash, 1,000 rounds",
+          "src/packs/passwords/trace.test.ts > password-storage trace > keeps the contract: salted slow hash, farah picks dragon",
+          "src/packs/passwords/trace.test.ts > password-storage trace > every stored value matches Node crypto (SHA-256, salted SHA-256, PBKDF2-HMAC-SHA-256)",
+          "src/packs/passwords/trace.test.ts > password-storage trace > PBKDF2-HMAC-SHA-256 matches RFC 7914 section 11 (P=\"passwd\", S=\"salt\", c=1, dkLen=64), confirmed with Node",
+          "src/packs/passwords/trace.test.ts > password-storage trace > every hit of the attack is a real match of hashes, checked with Node",
+          "src/packs/passwords/trace.test.ts > password-storage trace > counts guesses and hashes the way an independent tally does",
+          "src/packs/passwords/trace.test.ts > password-storage trace > the result is the generator's own answer",
+          "src/packs/passwords/trace.test.ts > password-storage trace > empty or too long input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > password-storage"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2157,9 +2171,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: 8734 (the page default)",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: 8734 salted",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: a false alarm, 2333",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: not in the table, 0000",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: two PINs, one short hash, 0988",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > keeps the contract: at the start of a chain, 1234",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > \"next\" says a chain is rebuilt only when links are rebuilt, and names the start otherwise",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > the chains and the stolen hash match an independent build with Node SHA-256",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > finds a PIN exactly when the stolen hash sits in a hash column of a chain, and what it finds hashes to it",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > the result is the generator's own answer",
+          "src/packs/passwords/trace.test.ts > rainbow-tables trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > rainbow-tables"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2203,9 +2231,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/passwords/trace.test.ts > password-strength trace > keeps the contract: Summer2024! (the page default)",
+          "src/packs/passwords/trace.test.ts > password-strength trace > keeps the contract: Xk#9vQ2!",
+          "src/packs/passwords/trace.test.ts > password-strength trace > keeps the contract: a passphrase",
+          "src/packs/passwords/trace.test.ts > password-strength trace > keeps the contract: no pattern",
+          "src/packs/passwords/trace.test.ts > password-strength trace > the alphabet and the naive bits match an independent count",
+          "src/packs/passwords/trace.test.ts > password-strength trace > \"next\" before each time step names the speed that step shows",
+          "src/packs/passwords/trace.test.ts > password-strength trace > the times are 2^bits divided by each guessing speed",
+          "src/packs/passwords/trace.test.ts > password-strength trace > the result is the generator's own answer",
+          "src/packs/passwords/trace.test.ts > password-strength trace > empty or too long input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > password-strength"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2249,9 +2289,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/passwords/trace.test.ts > brute-force trace > keeps the contract: no defence (the page default)",
+          "src/packs/passwords/trace.test.ts > brute-force trace > keeps the contract: lockout",
+          "src/packs/passwords/trace.test.ts > brute-force trace > keeps the contract: growing delay",
+          "src/packs/passwords/trace.test.ts > brute-force trace > keeps the contract: rate limit",
+          "src/packs/passwords/trace.test.ts > brute-force trace > keeps the contract: two digits, popular first, all defences but lockout",
+          "src/packs/passwords/trace.test.ts > brute-force trace > an exhaustive search tries 10^digits PINs, and finds a PIN at its place in the order",
+          "src/packs/passwords/trace.test.ts > brute-force trace > with the defence on: the lockout stops at 5 tries, the delay and rate limit add waiting",
+          "src/packs/passwords/trace.test.ts > brute-force trace > the result is the generator's own answer",
+          "src/packs/passwords/trace.test.ts > brute-force trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > brute-force"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2294,9 +2346,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/auth/trace.test.ts > totp trace > keeps the contract: default",
+          "src/packs/auth/trace.test.ts > totp trace > keeps the contract: RFC 6238, 8 digits",
+          "src/packs/auth/trace.test.ts > totp trace > the Base32 secret of the RFCs is the ASCII text \"12345678901234567890\"",
+          "src/packs/auth/trace.test.ts > totp trace > RFC 6238 appendix B (SHA-1): 8 digits, and the last 6 of the same values",
+          "src/packs/auth/trace.test.ts > totp trace > RFC 4226 appendix D (HOTP): counter 0 gives 755224 and counter 1 gives 287082",
+          "src/packs/auth/trace.test.ts > totp trace > the 20 bytes of HMAC-SHA1 match Node createHmac",
+          "src/packs/auth/trace.test.ts > totp trace > the result is the generator's own answer",
+          "src/packs/auth/trace.test.ts > totp trace > empty or bad input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > totp"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2339,9 +2402,25 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: default",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: role changed to admin",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: alg none, mistake on",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: alg none, defence on (HS256 only)",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: no expiry check",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: expiry checked",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: guessed weak key",
+          "src/packs/auth/trace.test.ts > jwt trace > keeps the contract: strong key",
+          "src/packs/auth/trace.test.ts > jwt trace > base64url follows RFC 4648 section 5 and agrees with Node Buffer",
+          "src/packs/auth/trace.test.ts > jwt trace > the HS256 signatures match Node createHmac over base64url(header).base64url(payload)",
+          "src/packs/auth/trace.test.ts > jwt trace > alg none gets in only with the mistake on; the defence rejects it",
+          "src/packs/auth/trace.test.ts > jwt trace > the result is the generator's own answer",
+          "src/packs/auth/trace.test.ts > jwt trace > empty or bad input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > jwt"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2384,9 +2463,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/auth/trace.test.ts > timing attack trace > keeps the contract: default, leaky",
+          "src/packs/auth/trace.test.ts > timing attack trace > keeps the contract: default, constant time",
+          "src/packs/auth/trace.test.ts > timing attack trace > keeps the contract: beef42, leaky",
+          "src/packs/auth/trace.test.ts > timing attack trace > keeps the contract: 7a, constant time",
+          "src/packs/auth/trace.test.ts > timing attack trace > the leaky check makes matching prefix + 1 comparisons, and the fix always makes n",
+          "src/packs/auth/trace.test.ts > timing attack trace > the text version says in words what the chart shows, with the same numbers",
+          "src/packs/auth/trace.test.ts > timing attack trace > every guess is the known digits, one candidate and filler",
+          "src/packs/auth/trace.test.ts > timing attack trace > the result is the generator's own answer, with and without the defence",
+          "src/packs/auth/trace.test.ts > timing attack trace > empty or bad input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > timing-attack"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2429,9 +2520,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: default, no defence",
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: nonce",
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: timestamp, late",
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: timestamp, quick",
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: counter, payment",
+          "src/packs/auth/trace.test.ts > replay attack trace > keeps the contract: all three",
+          "src/packs/auth/trace.test.ts > replay attack trace > a replayed message is accepted with no defence and rejected with a nonce, a late timestamp or a counter",
+          "src/packs/auth/trace.test.ts > replay attack trace > the result is the generator's own answer, with and without the defence",
+          "src/packs/auth/trace.test.ts > replay attack trace > empty or bad input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > replay-attack"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2473,9 +2576,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/web/trace.test.ts > sql-injection trace > keeps the contract: default, glued",
+          "src/packs/web/trace.test.ts > sql-injection trace > keeps the contract: default, parameterised",
+          "src/packs/web/trace.test.ts > sql-injection trace > keeps the contract: comment trick, glued",
+          "src/packs/web/trace.test.ts > sql-injection trace > keeps the contract: syntax error, glued",
+          "src/packs/web/trace.test.ts > sql-injection trace > keeps the contract: normal login, parameterised",
+          "src/packs/web/trace.test.ts > sql-injection trace > pins the final state of every preset, both ways (matches the SQLite answers in web.test.tsx)",
+          "src/packs/web/trace.test.ts > sql-injection trace > with a parameterised query the injected text stays a literal",
+          "src/packs/web/trace.test.ts > sql-injection trace > without the defence the same text is read as SQL",
+          "src/packs/web/trace.test.ts > sql-injection trace > the result is the generator's own answer",
+          "src/packs/web/trace.test.ts > sql-injection trace > too long or multi-line input gives a message and no steps",
+          "src/packs/web/trace.test.ts > the pages show the steps as text > each page renders its step list inside the step-by-step region, and no markup from the input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sql-injection"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2518,9 +2635,24 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/web/trace.test.ts > xss trace > keeps the contract: default, pasted in",
+          "src/packs/web/trace.test.ts > xss trace > keeps the contract: default, escaped",
+          "src/packs/web/trace.test.ts > xss trace > keeps the contract: default, policy",
+          "src/packs/web/trace.test.ts > xss trace > keeps the contract: onerror, pasted in",
+          "src/packs/web/trace.test.ts > xss trace > keeps the contract: bold, pasted in",
+          "src/packs/web/trace.test.ts > xss trace > pins the outcome of every preset with each defence",
+          "src/packs/web/trace.test.ts > xss trace > with output encoding the page holds &lt;script as text and no element is made from the comment",
+          "src/packs/web/trace.test.ts > xss trace > without the defence the same comment makes a script element and the cookie is stolen",
+          "src/packs/web/trace.test.ts > xss trace > the result is the generator's own answer",
+          "src/packs/web/trace.test.ts > xss trace > each step's 'next' names what the following step does",
+          "src/packs/web/trace.test.ts > xss trace > empty, too long or multi-line comments give a message and no steps",
+          "src/packs/web/trace.test.ts > the pages show the steps as text > each page renders its step list inside the step-by-step region, and no markup from the input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > xss"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2563,9 +2695,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/web/trace.test.ts > csrf trace > keeps the contract: default, no defence",
+          "src/packs/web/trace.test.ts > csrf trace > keeps the contract: token on",
+          "src/packs/web/trace.test.ts > csrf trace > keeps the contract: SameSite=Strict, link",
+          "src/packs/web/trace.test.ts > csrf trace > keeps the contract: hidden image, £1000",
+          "src/packs/web/trace.test.ts > csrf trace > pins the final state of every preset",
+          "src/packs/web/trace.test.ts > csrf trace > with the CSRF token the forged request is refused, cookie and all",
+          "src/packs/web/trace.test.ts > csrf trace > without the token and with a cookie that always goes, the money moves",
+          "src/packs/web/trace.test.ts > csrf trace > the result is the generator's own answer",
+          "src/packs/web/trace.test.ts > csrf trace > an empty, fractional or out-of-range amount gives a message and no steps",
+          "src/packs/web/trace.test.ts > the pages show the steps as text > each page renders its step list inside the step-by-step region, and no markup from the input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > csrf"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2607,9 +2752,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/web/trace.test.ts > buffer-overflow trace > keeps the contract: default, unchecked",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > keeps the contract: default, bounded",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > keeps the contract: default, canary",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > keeps the contract: long input, unchecked",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > keeps the contract: empty input",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > pins the outcome of every preset with each defence",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > with the bounds check or the canary the overflow is stopped and the return address is unchanged",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > without a defence the aimed input changes the return address to open_vault",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > the result is the generator's own answer",
+          "src/packs/web/trace.test.ts > buffer-overflow trace > too long or non-keyboard input gives a message and no steps",
+          "src/packs/web/trace.test.ts > the pages show the steps as text > each page renders its step list inside the step-by-step region, and no markup from the input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > buffer-overflow"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2651,9 +2810,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/network/trace.test.ts > tcp-handshake trace > keeps the contract: default flood",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > keeps the contract: same flood with SYN cookies",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > keeps the contract: small flood",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > keeps the contract: handshake only",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 1000, cookies false",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 1000, cookies true",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 0, cookies false",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 4294967295, cookies false",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 4294967295, cookies true",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client A follows RFC 9293: ISN 123456789, cookies true",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the SYN cookie is the page's packing of Node's SHA-256",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client B follows RFC 9293: cookies on",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client B follows RFC 9293: room left in the queue",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the handshake of Client B follows RFC 9293: cookies on, ISN at the top",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > the result is the generator's own answer",
+          "src/packs/network/trace.test.ts > tcp-handshake trace > invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > tcp-handshake"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2696,9 +2874,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/network/trace.test.ts > port-scanning trace > keeps the contract: default",
+          "src/packs/network/trace.test.ts > port-scanning trace > keeps the contract: SYN scan",
+          "src/packs/network/trace.test.ts > port-scanning trace > keeps the contract: with every defence",
+          "src/packs/network/trace.test.ts > port-scanning trace > keeps the contract: rate limited, all open",
+          "src/packs/network/trace.test.ts > port-scanning trace > every verdict matches the simulated host table, for both scans and every defence",
+          "src/packs/network/trace.test.ts > port-scanning trace > the result is the generator's own answer",
+          "src/packs/network/trace.test.ts > port-scanning trace > invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > port-scanning"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2740,9 +2928,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/network/trace.test.ts > firewall trace > keeps the contract: default",
+          "src/packs/network/trace.test.ts > firewall trace > keeps the contract: shadowed rule, with an own packet",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: Default deny (sensible)",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: Default allow (leaky)",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: A shadowed rule",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: Default deny (sensible), reversed",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: Default allow (leaky), reversed",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: A shadowed rule, reversed",
+          "src/packs/network/trace.test.ts > firewall trace > first match wins, checked by an independent matcher: admin login switched off",
+          "src/packs/network/trace.test.ts > firewall trace > the result is the generator's own answer",
+          "src/packs/network/trace.test.ts > firewall trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > firewall"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2785,9 +2987,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/network/trace.test.ts > arp-spoofing trace > keeps the contract: default: poisons both, no defence",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > keeps the contract: poisons both, static entries",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > keeps the contract: poisons both, ARP inspection",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > keeps the contract: a normal day",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > a poisoned entry appears only when the defence is off, and each defence step blocks it",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > the result is the generator's own answer",
+          "src/packs/network/trace.test.ts > arp-spoofing trace > invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > arp-spoofing"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2830,9 +3042,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/network/trace.test.ts > dns-poisoning trace > keeps the contract: default",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > keeps the contract: random ports",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > keeps the contract: DNSSEC",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > keeps the contract: 16 guesses, one race",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > a poisoned cache entry appears only without DNSSEC, and the DNSSEC check rejects every right guess",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > the default is poisoned and DNSSEC on the same luck is not",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > with DNSSEC on, no step says plain DNS has no other proof",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > the textbook signing key and the real signature check out independently",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > the result is the generator's own answer",
+          "src/packs/network/trace.test.ts > dns-poisoning trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > dns-poisoning"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2874,9 +3099,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/channels/trace.test.ts > tls-handshake trace > keeps the contract: default",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > keeps the contract: impostor",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > keeps the contract: changed key share",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > keeps the contract: bigger numbers",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > the Diffie-Hellman numbers agree with BigInt",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > every power shown in the steps is right, and the key pairs are real textbook RSA pairs",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > the CA's signature on the certificate verifies with BigInt and the toy hash written again",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > the result is the generator's own answer",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > \"next\" names the following row: a banner in the middle is not called the outcome, and no diagram braces",
+          "src/packs/channels/trace.test.ts > tls-handshake trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > tls-handshake"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2919,9 +3157,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > keeps the contract: default, no defence",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > keeps the contract: default, defence on",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > keeps the contract: bigger numbers, no defence",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > keeps the contract: bigger numbers, defence on",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > the keys agree with BigInt: one with each side without the defence, one shared key with it",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > every power and every hash shown in the steps is right",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > the result is the generator's own answer",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > \"next\" reads the mid-run banner of the defence as it is",
+          "src/packs/channels/trace.test.ts > man-in-the-middle trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > man-in-the-middle"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -2964,9 +3214,24 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: valid",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: expired",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: other-name",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: self-signed",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: tampered",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract: unknown-issuer",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > keeps the contract on the not-valid-yet date",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > the body that is signed is the six fields in order",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > every power shown in the steps is right, and every key pair is a real textbook RSA pair",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > fails exactly when a signature, a name or a date is broken, and passes otherwise",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > the result is the generator's own answer",
+          "src/packs/channels/trace.test.ts > certificate-chain trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > certificate-chain"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3009,9 +3274,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > keeps the contract: RSA transport (default)",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > keeps the contract: fresh Diffie-Hellman",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > keeps the contract: four sessions, p = 9973",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > keeps the contract: two RSA sessions, another seed",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > the leaked long-term key rebuilds every past session key with RSA transport, checked with BigInt",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > with fresh Diffie-Hellman the same leak rebuilds nothing: the key needs a deleted private number",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > every power shown in the steps is right",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > the result is the generator's own answer",
+          "src/packs/channels/trace.test.ts > forward-secrecy trace > empty or invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > forward-secrecy"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3053,9 +3330,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/encoding/trace.test.ts > base64 trace > keeps the contract: default (encode \"Many hands\")",
+          "src/packs/encoding/trace.test.ts > base64 trace > keeps the contract: encode with two = signs",
+          "src/packs/encoding/trace.test.ts > base64 trace > keeps the contract: decode Zm9vYmFy",
+          "src/packs/encoding/trace.test.ts > base64 trace > keeps the contract: decode bytes that are not text",
+          "src/packs/encoding/trace.test.ts > base64 trace > matches the RFC 4648 section 10 vectors, confirmed with Node Buffer",
+          "src/packs/encoding/trace.test.ts > base64 trace > the page default and a multi-byte text match Node Buffer",
+          "src/packs/encoding/trace.test.ts > base64 trace > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > base64 trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > base64"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3098,9 +3386,18 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/encoding/trace.test.ts > steganography trace > keeps the contract: default (Hi Bob, sunset)",
+          "src/packs/encoding/trace.test.ts > steganography trace > keeps the contract: Meet at 9 in the noisy photo",
+          "src/packs/encoding/trace.test.ts > steganography trace > keeps the contract: one letter on the checkerboard",
+          "src/packs/encoding/trace.test.ts > steganography trace > extracting gives the message back, and only the lowest bits change",
+          "src/packs/encoding/trace.test.ts > steganography trace > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > steganography trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > steganography"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3144,9 +3441,25 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > keeps the contract: default (K, even, bit 3 flipped)",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > keeps the contract: nothing flipped",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > keeps the contract: two flips missed",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > keeps the contract: odd parity on 00000000",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > the parity bit and the verdict agree with an independent count, for every byte",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > check-digits trace: parity > empty and invalid input give a message and no steps",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > keeps the contract: default (one digit wrong)",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > keeps the contract: typed correctly",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > keeps the contract: a number that fails",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > 79927398713 is valid, as is the test number, and every sum matches an independent Luhn",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > check-digits trace: Luhn > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > check-digits"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3188,9 +3501,21 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/encoding/trace.test.ts > crc trace > keeps the contract: default (textbook, CRC-3, bit 7 flipped)",
+          "src/packs/encoding/trace.test.ts > crc trace > keeps the contract: nothing flipped",
+          "src/packs/encoding/trace.test.ts > crc trace > keeps the contract: flips shaped like the generator",
+          "src/packs/encoding/trace.test.ts > crc trace > keeps the contract: CRC-8 burst",
+          "src/packs/encoding/trace.test.ts > crc trace > the page default matches an independent shift-register CRC (the textbook remainder 100)",
+          "src/packs/encoding/trace.test.ts > crc trace > every generator agrees with the shift register on several messages",
+          "src/packs/encoding/trace.test.ts > crc trace > CRC-8 of \"123456789\" is F4, the CRC catalogue check value for CRC-8/SMBUS",
+          "src/packs/encoding/trace.test.ts > crc trace > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > crc trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > crc"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -3232,9 +3557,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/encoding/trace.test.ts > hamming-code trace > keeps the contract: default (1011, position 5 flipped)",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > keeps the contract: two flips fool (7,4)",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > keeps the contract: two flips caught by (8,4)",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > keeps the contract: only p0 flipped, (8,4)",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > the code words match an independent encoder for all 16 data words",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > every single-bit error is corrected, for all 16 data words, in both forms",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > the result is the generator's own answer",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > the (8,4) extra bit p0 makes all eight bits even, checked independently for all 16 data words",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > when only p0 flips, the result says p0 was found by the whole-word count, not named by the syndrome",
+          "src/packs/encoding/trace.test.ts > hamming-code trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hamming-code"
+        ],
         "screenshots": [],
         "oracle": null
       },

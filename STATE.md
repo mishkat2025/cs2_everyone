@@ -5,9 +5,9 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S5 — Cryptography program. **Phase:** work done and checked, committed on this computer;
-  not pushed yet (the owner asked to be told before the push). Waiting for the owner's review of the
-  cryptographic explanations (S5 exit gate).
+- **Session:** S6 — Security program. **Phase:** work done, checked, committed and pushed. Waiting for the
+  owner's review of the security and cryptography explanations (S5 and S6 exit gates).
+- S5 (cryptography): pushed on 2026-12-21 at the owner's word ("yes, push").
 - S4 (card previews, all 149): the owner said "yes, go on" on 2026-12-21.
 - S4 first part (18 previews): the owner said "yes, do the rest" on 2026-12-15.
 - S3 (player and pilots): the owner said "looks good, go on" on 2026-12-15.
@@ -25,8 +25,8 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 | By status | Topics |
 |---|---|
-| not-started | 113 |
-| tested | 36 (the three pilots and the other 33 cryptography topics) |
+| not-started | 87 |
+| tested | 62 (all 34 cryptography and 26 security topics, plus the bubble sort and BST pilots) |
 | planned, in-development, implemented, verified | 0 |
 
 | By level | Existing | Target |
@@ -34,19 +34,19 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 | L3 | 149 | 149 |
 | L0, L1, L2 | 0 | 0 |
 
-Coverage (R5): tested 36 / 149, verified 0 / 149. All 149 existing experiences are candidates
+Coverage (R5): tested 62 / 149, verified 0 / 149. All 149 existing experiences are candidates
 for **Retained**; none counts until it has characterization tests.
 
 Adapter feasibility: easy 129, moderate 20, rewrite 0. Family fit: clean 136, partial 13.
 
 ## In-progress topic and exact next file
 
-None in progress. The 34 cryptography topics and the two other pilots are at **tested**; they need the
+None in progress. The cryptography and security topics and the two other pilots are at **tested**; they need the
 owner's review and a screen-reader check to reach **verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 2,495 of 2,495 passing (72 files). The test that failed once at the start of S3 was a
+- Build: passing. Tests: 2,752 of 2,752 passing (78 files). The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
@@ -118,6 +118,18 @@ owner's review and a screen-reader check to reach **verified**.
 - Existing wording that may overclaim or confuse, listed in ADR-011, is left for the owner to decide.
 - **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review of the explanations (S5 exit
   gate), lint (no linter).
+
+## What S6 changed (detail in ADR-012)
+
+- Every security page (26) has "All N steps as text" and tests in `src/packs/{passwords,auth,web,network,
+  channels,encoding}/trace.test.ts` (257 tests), with known answers from the RFCs and Node's crypto. None
+  disagreed with the site.
+- 22 pages say what they simplify; protocol pages name what they leave out.
+- Every attack page covers weakness, attack, risk and defence, with the defence given its own switch or card.
+  Two thinner spots (Base64, check digits) and some existing wording are listed in ADR-012 for the owner.
+- Browser (built site): all 26 pages show the step list and step forward with no console errors; phone size
+  has no sideways scroll.
+- **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review (S6 exit gate), lint.
 
 ## Decisions awaiting the owner
 
@@ -196,6 +208,6 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 
 ## First action for the next session (S5)
 
-Push the S5 commits once the owner says so. The owner reviews the cryptography explanations and the
-wording list in ADR-011. Then read `docs/spec/SESSIONS.md` S6 (security program) and start with the
-security pages in the same way: steps as text, oracle tests, and "vulnerability, attack, risk, defence".
+The owner reviews the cryptography and security explanations and the wording lists in ADR-011 and ADR-012.
+Then read `docs/spec/SESSIONS.md` S7 (data structures program) and do the same for the data structures:
+steps as text on every page (the BST pilot shows the way), oracle tests, registry.

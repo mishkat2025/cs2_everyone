@@ -156,3 +156,23 @@ Format in `docs/spec/R9-decision-log.md`.
 > birthday and length-extension attacks sit in the group "Breaking ciphers" though they attack hashes; the block
 > modes CBC note calls the IV random while the page default is fixed; on the cipher pages a message error says
 > "Fix the key above"; on RSA and Diffie-Hellman an empty field is read as 0.
+
+> **ADR-012 — Security stage: steps as text, oracle tests and the defence check** · 2026-12-21 · accepted
+> (agent decision; the owner said "go on to the security stage")
+> **Decision:** the same pattern as ADR-011 for the 26 security topics: one adapter per pack
+> (`src/packs/{passwords,auth,web,network,channels,encoding}/trace.ts`), "All N steps as text" on every stepped
+> player, tests in each pack's `trace.test.ts`, and the "Simplified for learning" note on the 22 pages that
+> simplify (pretend servers, toy key sizes, protocols with fields left out). Real algorithms at full size have
+> no note: TOTP, Base64, check digits, Hamming code. Known answers: TOTP and HOTP (RFC 6238, RFC 4226),
+> PBKDF2-HMAC-SHA256 (RFC 7914), JWT HS256 and every SHA-256 value against Node's crypto, Base64 (RFC 4648),
+> TCP numbers (RFC 9293), plus independent checks for the attack outcomes with and without each defence. No
+> value disagreed with the site. No page gained raw HTML, `eval`, `new Function` or a network call (R7).
+> **Vulnerability, attack, risk, defence:** every attack page has all four, and the defence has its own
+> switch, preset or card. Two thinner spots, left for the owner because they mean new teaching text: on Base64
+> the fix panel is smaller than the decode demo; check digits says "accidents, not attackers" but, unlike CRC,
+> names no keyed check for deliberate tampering.
+> **Left for the owner (existing text):** TOTP calls HMAC "a hash" and says the counter is "signed"; JWT's
+> verdict runs authentication and authorization together ("coming from alice with the role admin"); the XSS
+> closing note, with the policy on, says the page "would have accepted a script" though the policy would still
+> block it; RFC 6238 says a code must not be accepted twice, and the TOTP page does not say whether its server
+> does this. The port-scanning page has no empty-steps guard, but its controls cannot reach that state.
