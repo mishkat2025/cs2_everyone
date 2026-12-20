@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -37,6 +38,7 @@ import {
 } from './bruteForce';
 import { bruteForceCode } from './bruteForceCode';
 import { Choice, Mark, OnOff, Presets, TimeScale, type TimeRow } from './parts';
+import { bruteTrace } from './trace';
 import { YEAR, formatClock, formatDuration } from './units';
 
 type Digits = '2' | '3';
@@ -283,6 +285,7 @@ export function BruteForcePage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? bruteTrace(trace, order, defences) : undefined), [trace, order, defences]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
 
   // positionOf[pin] = when the attacker tries that PIN, counting from 0.
@@ -308,6 +311,7 @@ export function BruteForcePage() {
           { label: 'Typical lockout', value: '3 to 10 tries' },
           { label: 'The catch', value: 'locks out the owner' },
         ]}
+        simplified="The PINs here have only 2 or 3 digits, the site is pretend, and the attacker sends one guess a second from a single computer. The lockout here never lifts, where many real sites unlock after a while or by email."
       />
 
       <Card title="The attack" subtitle={`An attacker guesses ${ACCOUNT.user}'s PIN at the sign-in page of the pretend site ${ACCOUNT.site}.`}>
@@ -375,7 +379,7 @@ export function BruteForcePage() {
         {!trace ? (
           <p className="m-0 text-base text-ink-2">Fix the PIN above to start the attack.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Brute force and lockouts, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={bruteForceCode} pseudocode={PSEUDOCODE} line={current?.line ?? -1} />}>
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_18rem]">
@@ -396,6 +400,7 @@ export function BruteForcePage() {
                       order === 'counting' ? 'in order' : 'starting with the popular ones'
                     }${anyDefence ? ' against the defences you switched on' : ', with no defence in the way'}.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Guesses" value={(current?.tried ?? 0).toLocaleString('en-GB')} />
                 <Counter label="Attacker's clock" value={formatClock(current?.clock ?? 0)} />

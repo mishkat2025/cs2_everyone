@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -36,6 +37,7 @@ import {
   type RainbowTrace,
 } from './rainbow';
 import { rainbowCode } from './rainbowCode';
+import { rainbowTrace } from './trace';
 import { formatCount } from './units';
 
 const PRESETS: { label: string; pin: string; salted: boolean }[] = [
@@ -355,6 +357,7 @@ export function RainbowPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? rainbowTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const kept = current?.forgotten ? STARTS.length * 2 : (current?.shown.reduce((sum, count) => sum + count, 0) ?? 0);
@@ -372,6 +375,7 @@ export function RainbowPage() {
           { label: 'Hash here', value: '3 bytes of SHA-256' },
           { label: 'Beaten by', value: 'a salt' },
         ]}
+        simplified="The table here covers four-digit PINs with a hash cut down to 3 bytes of SHA-256, in 8 chains of 4 links; real tables cover passwords of up to about ten characters and take hundreds of gigabytes. The salt is a fixed two letters, where a careful site gives each user a random 16-byte salt."
       />
 
       <Card title="The stolen hash" subtitle="Pick the PIN behind the hash the thief has stolen. The thief only ever sees the hash.">
@@ -424,7 +428,7 @@ export function RainbowPage() {
         {!trace ? (
           <p className="m-0 text-base text-ink-2">Fix the PIN above to build the table and look its hash up.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Rainbow tables, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={rainbowCode} pseudocode={PSEUDOCODE} line={current?.line ?? -1} />}>
               <RainbowPicture trace={trace} step={current} />
@@ -433,6 +437,7 @@ export function RainbowPage() {
                   ? current.note
                   : `Press play, or step forward, to build a table of ${STARTS.length} chains and then look up the stolen hash ${hashText(trace.target)}.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Hashes to build" value={current?.buildHashes ?? 0} />
                 <Counter label="Values kept" value={kept} />

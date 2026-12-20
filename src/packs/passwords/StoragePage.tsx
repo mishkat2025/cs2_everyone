@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -40,6 +41,7 @@ import {
   type Scheme,
 } from './storage';
 import { storageCode } from './storageCode';
+import { storageTrace } from './trace';
 import { YEAR, formatCount, formatDuration } from './units';
 
 const DEFAULT_PASSWORD = USERS[EDITABLE].password;
@@ -217,6 +219,7 @@ export function StoragePage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? storageTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const done = player.step === steps.length && steps.length > 0;
@@ -252,6 +255,7 @@ export function StoragePage() {
           { label: 'Slow hashes', value: 'Argon2, bcrypt, PBKDF2' },
           { label: 'PBKDF2 rounds today', value: '600,000' },
         ]}
+        simplified="The six accounts and the twelve-word list are made up and tiny, each salt is 4 bytes where a real one is 16 or more, and the slow hash runs at most 1,000 rounds where 600,000 is recommended. The SHA-256 and PBKDF2 values themselves are real."
       />
 
       <Card title="How the site stores its passwords" subtitle="The pretend site shop.example has six users. Its table has just been stolen.">
@@ -312,7 +316,7 @@ export function StoragePage() {
         {!trace ? (
           <p className="m-0 text-base text-ink-2">Fix the password above to see the attack.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Storing passwords, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={storageCode} pseudocode={PSEUDOCODE} line={current?.line ?? -1} />}>
               <div className="stage-grid flex min-w-0 flex-col gap-4 rounded-xl border border-line p-4">
@@ -328,6 +332,7 @@ export function StoragePage() {
                     ? 'Press play, or step forward, to watch what a thief does with a table of plain-text passwords.'
                     : `Press play, or step forward, to watch a thief try the ${WORDS.length} most common passwords against the stolen table, stored as ${info.name}.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Guesses tried" value={(current?.guesses ?? 0).toLocaleString('en-GB')} />

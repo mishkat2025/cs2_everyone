@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -39,6 +40,7 @@ import {
   type StrengthStep,
 } from './strength';
 import { strengthCode } from './strengthCode';
+import { strengthTrace } from './trace';
 import { YEAR, formatDuration } from './units';
 
 const PRESETS: { label: string; password: string }[] = [
@@ -376,6 +378,7 @@ export function StrengthPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? strengthTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const timesShown = current?.timesShown ?? 0;
@@ -393,6 +396,7 @@ export function StrengthPage() {
           { label: 'Each extra bit', value: 'doubles the work' },
           { label: 'Fast hash guessing', value: '10^10 a second' },
         ]}
+        simplified="This page knows only a few hundred words and leaked passwords, where real checkers such as zxcvbn use lists of millions, so its estimate is kinder than a real attacker would be."
       />
 
       <Card title="The password to measure" subtitle="Everything is worked out in this page. Nothing you type is sent anywhere or saved.">
@@ -430,7 +434,7 @@ export function StrengthPage() {
         {!trace ? (
           <p className="m-0 text-base text-ink-2">Type a password above to see it measured.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Password strength, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={strengthCode} pseudocode={PSEUDOCODE} line={current?.line ?? -1} />}>
               <PasswordPicture trace={trace} step={current} />
@@ -439,6 +443,7 @@ export function StrengthPage() {
                   ? current.note
                   : `Press play, or step forward, to count the characters of "${password}", find the patterns an attacker would try first, and work out how long it would hold.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Length" value={current ? trace.chars.length : '?'} />
                 <Counter label="Alphabet" value={current && current.alphabet > 0 ? current.alphabet : '?'} />
