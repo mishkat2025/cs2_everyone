@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -25,6 +26,7 @@ import { Tag } from '../../structures/parts';
 import { Holdings, SequenceDiagram, type Lane } from './pictures';
 import { MAX_REQUEST, SITE, runTls, type TlsFault, type TlsStep, type WireRecord } from './tls';
 import { hex2 } from './toy';
+import { tlsTrace } from './trace';
 
 interface Preset {
   label: string;
@@ -81,10 +83,12 @@ export function TlsPage() {
   const [request, setRequest] = useState(PRESETS[0].request);
   const [fault, setFault] = useState<TlsFault>('none');
 
-  const { trace, error } = useMemo(() => {
+  const { trace, error, log } = useMemo(() => {
     // An empty box must not count as the number 0.
     const number = (text: string) => (text.trim() === '' ? NaN : Number(text));
-    return runTls({ p: number(p), g: number(g), a: number(a), b: number(b), request, fault });
+    const input = { p: number(p), g: number(g), a: number(a), b: number(b), request, fault };
+    const result = runTls(input);
+    return { ...result, log: result.trace ? tlsTrace(input, result.trace) : undefined };
   }, [p, g, a, b, request, fault]);
 
   const steps = trace?.steps ?? NO_STEPS;
@@ -122,6 +126,7 @@ export function TlsPage() {
           { label: 'Key exchange', value: 'fresh Diffie-Hellman' },
           { label: 'Readable on the wire', value: 'only the two hellos' },
         ]}
+        simplified="The message order follows TLS 1.3, but the numbers are toys: a small Diffie-Hellman prime, a toy hash, textbook RSA with tiny keys and a toy keystream in place of real groups, SHA-256, 2048-bit keys and AES-GCM. Separate keys for each direction, the site name a real ClientHello carries and a few housekeeping messages are left out."
       />
 
       <Card title="The connection">
@@ -182,7 +187,7 @@ export function TlsPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="TLS handshake, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout>
@@ -192,6 +197,7 @@ export function TlsPage() {
                   <StepNote error={current?.error}>
                     {current ? current.note : `Press play, or step forward, to watch a browser open a private channel to ${SITE} one message at a time.`}
                   </StepNote>
+                  {log && <StepLog trace={log} player={player} />}
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-4">

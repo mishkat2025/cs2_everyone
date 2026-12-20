@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -25,6 +26,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { CHAINS, TRUSTED, pseudocode, runChain, type CertStep, type Certificate, type ChainId, type Mark } from './certs';
 import { channelCode } from './code';
+import { certTrace } from './trace';
 
 const SITE = 'shop.example.com';
 const TODAY = '2026-06-15';
@@ -83,10 +85,11 @@ export function CertPage() {
   const [site, setSite] = useState(SITE);
   const [today, setToday] = useState(TODAY);
 
-  const { trace, error } = useMemo(
-    () => runChain({ chain: CHAINS[chainId].chain, site, today: today.trim(), trusted: TRUSTED }),
-    [chainId, site, today],
-  );
+  const { trace, error, log } = useMemo(() => {
+    const input = { chain: CHAINS[chainId].chain, site, today: today.trim(), trusted: TRUSTED };
+    const result = runChain(input);
+    return { ...result, log: result.trace ? certTrace(input, result.trace) : undefined };
+  }, [chainId, site, today]);
 
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
@@ -122,6 +125,7 @@ export function CertPage() {
           { label: 'Roots in a browser', value: 'about 150' },
           { label: 'Checks', value: 'name, dates, signature, root' },
         ]}
+        simplified="Each certificate here has six fields, a toy hash and a textbook RSA signature with a tiny key, in place of X.509 with SHA-256 and 2048-bit or elliptic-curve keys. The checks that a certificate has not been revoked and that each authority is allowed to sign others are left out."
       />
 
       <Card title="The visit">
@@ -165,7 +169,7 @@ export function CertPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Certificate chains, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={channelCode.certs} pseudocode={pseudocode} line={current ? current.line : -1} />}>
               {/* What the browser starts from: the address, the date and the outcome so far. */}
@@ -209,6 +213,7 @@ export function CertPage() {
               <StepNote error={current?.error}>
                 {current ? current.note : `Press play, or step forward, to watch the browser check the certificates that ${site.trim() || 'the site'} sent, one check at a time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 <Panel title="Signature check" hint="textbook RSA with small numbers">

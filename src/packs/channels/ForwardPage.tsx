@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -28,6 +29,7 @@ import { channelCode } from './code';
 import { MAX_MESSAGE, SERVER_KEY, pseudocode, runForward, type FsSession, type FsStep, type KeyDesign } from './forward';
 import { ByteStrip } from './pictures';
 import { textBytes } from './toy';
+import { forwardTrace } from './trace';
 
 const DEFAULT_MESSAGES = ['order 17: 2 books', 'address: 1 Elm St', 'reset code 4071', 'see you at 6'];
 
@@ -80,10 +82,12 @@ export function ForwardPage() {
   const [seed, setSeed] = useState('42');
   const [messages, setMessages] = useState(DEFAULT_MESSAGES);
 
-  const { trace, error } = useMemo(() => {
+  const { trace, error, log } = useMemo(() => {
     // An empty box must not count as the number 0.
     const number = (text: string) => (text.trim() === '' ? NaN : Number(text));
-    return runForward({ design, p: number(p), g: number(g), seed: number(seed), messages: messages.slice(0, count) });
+    const input = { design, p: number(p), g: number(g), seed: number(seed), messages: messages.slice(0, count) };
+    const result = runForward(input);
+    return { ...result, log: result.trace ? forwardTrace(input, result.trace) : undefined };
   }, [design, count, p, g, seed, messages]);
 
   const steps = trace?.steps ?? NO_STEPS;
@@ -119,6 +123,7 @@ export function ForwardPage() {
           { label: 'Not given by', value: 'RSA key transport' },
           { label: 'Threat', value: 'record now, decrypt later' },
         ]}
+        simplified="The numbers are toys: a small Diffie-Hellman prime, textbook RSA with a tiny key, a toy hash and keystream, and a seeded generator in place of real randomness. With numbers this small Eve could try every private value; real groups make that hopeless."
       />
 
       <Card title="The sessions">
@@ -175,7 +180,7 @@ export function ForwardPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Forward secrecy, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={channelCode.forward} pseudocode={pseudocode} line={current ? current.line : -1} />}>
               <div className="stage-grid scroll-thin min-w-0 overflow-x-auto rounded-xl border border-line p-4">
@@ -192,6 +197,7 @@ export function ForwardPage() {
                   ? current.note
                   : 'Press play, or step forward, to watch Eve record each session and then, months later, try the stolen key on her recordings.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Sessions recorded" value={recorded} />

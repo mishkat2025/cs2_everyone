@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   ErrorNote,
@@ -26,6 +27,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { channelCode } from './code';
 import { ALICE_KEY, BOB_KEY, MAX_MESSAGE, runMitm, type MitmStep } from './mitm';
 import { ByteStrip, Holdings, SequenceDiagram, StageRow, type Lane } from './pictures';
+import { mitmTrace } from './trace';
 
 const LANES: Lane[] = [
   { name: 'Alice', sub: 'wants to talk to Bob' },
@@ -66,10 +68,12 @@ export function MitmPage() {
   const [forged, setForged] = useState(PRESETS[0].forged);
   const [defence, setDefence] = useState<Defence>('off');
 
-  const { trace, error } = useMemo(() => {
+  const { trace, error, log } = useMemo(() => {
     // An empty box must not count as the number 0.
     const number = (text: string) => (text.trim() === '' ? NaN : Number(text));
-    return runMitm({ p: number(p), g: number(g), a: number(a), b: number(b), m: number(m), message, forged, signed: defence === 'on' });
+    const input = { p: number(p), g: number(g), a: number(a), b: number(b), m: number(m), message, forged, signed: defence === 'on' };
+    const result = runMitm(input);
+    return { ...result, log: result.trace ? mitmTrace(input, result.trace) : undefined };
   }, [p, g, a, b, m, message, forged, defence]);
 
   const steps = trace?.steps ?? NO_STEPS;
@@ -103,6 +107,7 @@ export function MitmPage() {
           { label: 'Defence', value: 'signed key shares' },
           { label: 'Seen in', value: 'rogue Wi-Fi, ARP spoofing' },
         ]}
+        simplified="The numbers are toys: a small Diffie-Hellman prime, a toy hash, textbook RSA signatures with tiny keys and a toy keystream for the message. The page also assumes each side already holds the other's real public key; on the web, getting that key is the job of certificates."
       />
 
       <Card title="The exchange and the attacker">
@@ -174,7 +179,7 @@ export function MitmPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Man in the middle, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout>
@@ -193,6 +198,7 @@ export function MitmPage() {
                         ? 'Press play, or step forward, to watch Mallory try the same swap against signed key shares.'
                         : 'Press play, or step forward, to watch Mallory put herself between Alice and Bob.'}
                   </StepNote>
+                  {log && <StepLog trace={log} player={player} />}
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-4">
