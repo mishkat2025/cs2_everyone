@@ -8,6 +8,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { CodeCard } from '../components/CodeCard';
+import { StepLog } from '../components/StepLog';
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons';
 import { PlayerControls } from '../components/PlayerControls';
 import {
@@ -38,12 +39,24 @@ import {
   LabError,
   factorByTrialDivision,
   isPrime,
-  powTrace,
   rsaKeys,
   validExponents,
   type InverseTrace,
   type PowTrace,
 } from './numberTheory';
+import {
+  PUBLISH_STEP,
+  SEND_STEP,
+  STAGES,
+  buildRsaBoard,
+  rsaStepData,
+  runRsa,
+  type Group,
+  type RsaResult,
+  type RsaStepData,
+  type Slot,
+} from './steps';
+import { rsaTrace } from './trace';
 
 /* ---------- pieces shared with the Diffie-Hellman page ---------- */
 
@@ -345,24 +358,6 @@ const PRESETS = [
   { label: 'Larger: p = 397, q = 401', p: '397', q: '401', e: '343', m: '1314' },
 ];
 
-/** The three stages of RSA and who carries each one out. */
-const STAGES = [
-  { name: 'Key generation', who: 'Bob' },
-  { name: 'Encryption', who: 'Alice' },
-  { name: 'Decryption', who: 'Bob' },
-];
-
-/** Runs the whole of RSA for the given inputs. */
-function runRsa(p: number, q: number, e: number, m: number) {
-  const keys = rsaKeys(p, q, e);
-  if (!Number.isInteger(m) || m < 0 || m >= keys.n) {
-    throw new LabError(`The message must be a whole number from 0 to ${keys.n - 1} (smaller than n).`);
-  }
-  const encryption = powTrace(m, keys.e, keys.n);
-  const decryption = powTrace(encryption.result, keys.d, keys.n);
-  return { keys, m, encryption, decryption };
-}
-
 export function RsaLab() {
   const [p, setP] = useState('7');
   const [q, setQ] = useState('11');
@@ -385,7 +380,10 @@ export function RsaLab() {
     return isPrime(P) && isPrime(Q) && P !== Q ? validExponents((P - 1) * (Q - 1), 6) : [];
   }, [p, q]);
 
-  const steps = result ? buildSteps(result) : [];
+  // The steps' plain data is made once, and both the picture and the text version of the steps read it.
+  const stepData = useMemo(() => (result ? rsaStepData(result) : []), [result]);
+  const steps = result ? buildSteps(result, stepData) : [];
+  const log = useMemo(() => (result ? rsaTrace(result, stepData) : undefined), [result, stepData]);
   const player = usePlayer(steps.length, result);
   usePlayerKeys(player, tab === 'steps');
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -396,6 +394,7 @@ export function RsaLab() {
         tags={['Cryptography', 'Public-key cryptography', 'Asymmetric']}
         title="RSA"
         summary="Bob publishes a key that anyone can use to encrypt, and keeps a second key that only he can decrypt with. The two keys are linked by two secret primes, and the security rests on how hard it is to factor their product."
+        simplified="The primes here are tiny, so these keys are not secure: anyone can factor n in an instant. Real RSA uses an n of 2048 bits or more and adds random padding before encrypting, which this page leaves out."
       />
 
       <Tabs
@@ -483,7 +482,7 @@ export function RsaLab() {
                 </Legend>
               }
             >
-              <div className="flex flex-col gap-5">
+              <div role="region" aria-label="RSA, step by step" className="flex flex-col gap-5">
                 <PlayerControls player={player} />
                 <StageRail steps={steps} step={player.step} onGoTo={player.goTo} />
                 <RsaBoard result={result} step={player.step} finished={player.step === steps.length} />
@@ -499,6 +498,7 @@ export function RsaLab() {
                     'Press play, or step forward, to watch Bob make the keys, Alice encrypt and Bob decrypt.'
                   )}
                 </StepNote>
+                {log && <StepLog trace={log} player={player} />}
                 <StageWorking steps={steps} step={player.step} />
               </div>
             </Card>
@@ -511,176 +511,102 @@ export function RsaLab() {
   );
 }
 
-type RsaResult = ReturnType<typeof runRsa>;
-
-interface RsaStep {
-  /** Index into STAGES. */
-  stage: number;
-  title: string;
-  /** Whether the values in this step are kept secret or published. */
-  visibility?: 'private' | 'public';
-  /** One or two sentences for the note under the picture. */
-  note: string;
-  /** Give the working the full width, for a step with a table in it. */
-  wide?: boolean;
+/** A step as the page shows it: its plain data (labs/steps.ts) and the working drawn under it. */
+interface RsaStep extends RsaStepData {
   content: ReactNode;
 }
 
-function buildSteps({ keys, m, encryption, decryption }: RsaResult): RsaStep[] {
+function buildSteps({ keys, m, encryption, decryption }: RsaResult, data: RsaStepData[]): RsaStep[] {
   const { p, q, n, phi, e, d } = keys;
   const c = encryption.result;
-  return [
-    {
-      stage: 0,
-      title: 'Pick two prime numbers',
-      visibility: 'private',
-      note: `Bob picks two different primes, p = ${p} and q = ${q}, and tells nobody.`,
-      content: (
+  const contents: ReactNode[] = [
+    <Maths>
+      p ={' '}
+      <Chip tone="key" large>
+        {p}
+      </Chip>{' '}
+      &nbsp; q ={' '}
+      <Chip tone="key" large>
+        {q}
+      </Chip>
+    </Maths>,
+    <Maths>
+      n = p × q = {p} × {q} ={' '}
+      <Chip tone="key" large>
+        {n}
+      </Chip>
+    </Maths>,
+    <div className="flex flex-col gap-2">
+      <Maths>
+        φ(n) = (p − 1) × (q − 1) = {p - 1} × {q - 1} ={' '}
+        <Chip tone="key" large>
+          {phi}
+        </Chip>
+      </Maths>
+      <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
+        This is easy for Bob because he knows p and q. Without them, nobody can compute it from n.
+      </p>
+    </div>,
+    <Maths>
+      e ={' '}
+      <Chip tone="key" large>
+        {e}
+      </Chip>{' '}
+      &nbsp; with 1 &lt; e &lt; {phi} and gcd({e}, {phi}) = 1
+    </Maths>,
+    <div className="flex flex-col gap-3">
+      <Maths>
+        d = e⁻¹ mod φ(n) = {e}⁻¹ mod {phi} ={' '}
+        <Chip tone="key" large>
+          {d}
+        </Chip>
+      </Maths>
+      <EuclidWorking trace={keys.inverse} modulus={phi} />
+      <Maths>
+        Check: {e} × {d} = {e * d} = {Math.floor((e * d) / phi)} × {phi} + 1
+      </Maths>
+    </div>,
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Panel title="Public key (e, n)" hint="Anyone may see it">
         <Maths>
-          p ={' '}
-          <Chip tone="key" large>
-            {p}
-          </Chip>{' '}
-          &nbsp; q ={' '}
-          <Chip tone="key" large>
-            {q}
-          </Chip>
+          ({e}, {n})
         </Maths>
-      ),
-    },
-    {
-      stage: 0,
-      title: 'Multiply them to get the modulus n',
-      visibility: 'public',
-      note: `Bob multiplies the primes to get n = ${n}, which he will publish. Multiplying is easy, but splitting a large n back into its two primes is not.`,
-      content: (
-        <Maths>
-          n = p × q = {p} × {q} ={' '}
-          <Chip tone="key" large>
-            {n}
-          </Chip>
-        </Maths>
-      ),
-    },
-    {
-      stage: 0,
-      title: 'Compute φ(n)',
-      visibility: 'private',
-      note: `Bob computes φ(n) = ${phi} from the two primes, and keeps it secret as well.`,
-      content: (
-        <div className="flex flex-col gap-2">
-          <Maths>
-            φ(n) = (p − 1) × (q − 1) = {p - 1} × {q - 1} ={' '}
-            <Chip tone="key" large>
-              {phi}
-            </Chip>
-          </Maths>
-          <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
-            This is easy for Bob because he knows p and q. Without them, nobody can compute it from n.
-          </p>
-        </div>
-      ),
-    },
-    {
-      stage: 0,
-      title: 'Choose the public exponent e',
-      visibility: 'public',
-      note: `Bob chooses the public exponent e = ${e}. It must share no factor with φ(n), or no private exponent would exist.`,
-      content: (
-        <Maths>
-          e ={' '}
-          <Chip tone="key" large>
-            {e}
-          </Chip>{' '}
-          &nbsp; with 1 &lt; e &lt; {phi} and gcd({e}, {phi}) = 1
-        </Maths>
-      ),
-    },
-    {
-      stage: 0,
-      title: 'Find the private exponent d',
-      visibility: 'private',
-      wide: true,
-      note: `Bob finds the private exponent d = ${d}: the number that makes e × d leave a remainder of 1 when divided by φ(n).`,
-      content: (
-        <div className="flex flex-col gap-3">
-          <Maths>
-            d = e⁻¹ mod φ(n) = {e}⁻¹ mod {phi} ={' '}
-            <Chip tone="key" large>
-              {d}
-            </Chip>
-          </Maths>
-          <EuclidWorking trace={keys.inverse} modulus={phi} />
-          <Maths>
-            Check: {e} × {d} = {e * d} = {Math.floor((e * d) / phi)} × {phi} + 1
-          </Maths>
-        </div>
-      ),
-    },
-    {
-      stage: 0,
-      title: 'Publish the public key, keep the private key',
-      wide: true,
-      note: `Bob publishes the pair (e, n) = (${e}, ${n}) and keeps d = ${d} to himself. Alice can now see the public key, and so can Eve.`,
-      content: (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Panel title="Public key (e, n)" hint="Anyone may see it">
-            <Maths>
-              ({e}, {n})
-            </Maths>
-          </Panel>
-          <Panel title="Private key d" hint="Only Bob has it">
-            <Maths>{d}</Maths>
-          </Panel>
-        </div>
-      ),
-    },
-    {
-      stage: 1,
-      title: "Encrypt with Bob's public key",
-      wide: true,
-      note: `Alice raises her message M = ${m} to the power e and keeps the remainder mod n. She sends the result, C = ${c}, over the public line.`,
-      content: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            C = Mᵉ mod n ={' '}
-            <Chip tone="plain" large>
-              {m}
-            </Chip>
-            <sup>{e}</sup> mod {n} ={' '}
-            <Chip tone="cipher" large>
-              {c}
-            </Chip>
-          </Maths>
-          <PowWorking trace={encryption} />
-        </div>
-      ),
-    },
-    {
-      stage: 2,
-      title: 'Decrypt with the private key',
-      wide: true,
-      note: `Bob raises C = ${c} to his private power d and keeps the remainder mod n. He gets ${decryption.result}, the message Alice started with.`,
-      content: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            M = Cᵈ mod n ={' '}
-            <Chip tone="cipher" large>
-              {c}
-            </Chip>
-            <sup>{d}</sup> mod {n} ={' '}
-            <Chip tone="plain" large>
-              {decryption.result}
-            </Chip>
-          </Maths>
-          <PowWorking trace={decryption} />
-          <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
-            Bob gets back the message Alice started with.
-          </p>
-        </div>
-      ),
-    },
+      </Panel>
+      <Panel title="Private key d" hint="Only Bob has it">
+        <Maths>{d}</Maths>
+      </Panel>
+    </div>,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        C = Mᵉ mod n ={' '}
+        <Chip tone="plain" large>
+          {m}
+        </Chip>
+        <sup>{e}</sup> mod {n} ={' '}
+        <Chip tone="cipher" large>
+          {c}
+        </Chip>
+      </Maths>
+      <PowWorking trace={encryption} />
+    </div>,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        M = Cᵈ mod n ={' '}
+        <Chip tone="cipher" large>
+          {c}
+        </Chip>
+        <sup>{d}</sup> mod {n} ={' '}
+        <Chip tone="plain" large>
+          {decryption.result}
+        </Chip>
+      </Maths>
+      <PowWorking trace={decryption} />
+      <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
+        Bob gets back the message Alice started with.
+      </p>
+    </div>,
   ];
+  return data.map((step, i) => ({ ...step, content: contents[i] }));
 }
 
 /** The three stages side by side, with a numbered square for each step. Pressing a square jumps to that step. */
@@ -732,67 +658,6 @@ function StageRail({ steps, step, onGoTo }: { steps: RsaStep[]; step: number; on
   );
 }
 
-/** One number in the picture: who holds it is decided by the box it sits in. */
-interface Slot {
-  name: string;
-  value: number;
-  tone: Tone;
-  /** The step that produces it. 0 means it is there from the start. */
-  from: number;
-  /** For a number that came over the public line: how far to the side it slides in from, in pixels. */
-  arrivesFrom?: number;
-}
-
-type Group = { title: string; slots: Slot[] };
-
-/** The step at which Bob publishes (e, n), and the step at which Alice sends C. */
-const PUBLISH_STEP = 6;
-const SEND_STEP = 7;
-
-function buildBoard({ keys, m, encryption, decryption }: RsaResult): { alice: Group[]; bob: Group[]; eve: Slot[] } {
-  const { p, q, n, phi, e, d } = keys;
-  const c = encryption.result;
-  return {
-    alice: [
-      { title: 'Her message', slots: [{ name: 'M', value: m, tone: 'plain', from: 0 }] },
-      {
-        title: "Bob's public key",
-        slots: [
-          { name: 'e', value: e, tone: 'key', from: PUBLISH_STEP, arrivesFrom: 28 },
-          { name: 'n', value: n, tone: 'key', from: PUBLISH_STEP, arrivesFrom: 28 },
-        ],
-      },
-      { title: 'What she sends', slots: [{ name: 'C', value: c, tone: 'cipher', from: SEND_STEP }] },
-    ],
-    bob: [
-      {
-        title: 'Kept secret',
-        slots: [
-          { name: 'p', value: p, tone: 'key', from: 1 },
-          { name: 'q', value: q, tone: 'key', from: 1 },
-          { name: 'φ(n)', value: phi, tone: 'key', from: 3 },
-          { name: 'd', value: d, tone: 'key', from: 5 },
-        ],
-      },
-      {
-        title: 'To publish',
-        slots: [
-          { name: 'n', value: n, tone: 'key', from: 2 },
-          { name: 'e', value: e, tone: 'key', from: 4 },
-        ],
-      },
-      { title: 'Received', slots: [{ name: 'C', value: c, tone: 'cipher', from: SEND_STEP, arrivesFrom: -28 }] },
-      { title: 'Message he reads', slots: [{ name: 'M', value: decryption.result, tone: 'plain', from: 8 }] },
-    ],
-    // Eve reads the public line, so she has what crossed it and nothing else.
-    eve: [
-      { name: 'e', value: e, tone: 'key', from: PUBLISH_STEP },
-      { name: 'n', value: n, tone: 'key', from: PUBLISH_STEP },
-      { name: 'C', value: c, tone: 'cipher', from: SEND_STEP },
-    ],
-  };
-}
-
 /** One value in the picture, empty and dashed until the step that produces it. */
 function SlotValue({ slot, step, fill }: { slot: Slot; step: number; fill?: boolean }) {
   return (
@@ -831,7 +696,7 @@ function Groups({ groups, step }: { groups: Group[]; step: number }) {
  * the right, the public line between them and Eve listening underneath.
  */
 function RsaBoard({ result, step, finished }: { result: RsaResult; step: number; finished: boolean }) {
-  const board = buildBoard(result);
+  const board = buildRsaBoard(result);
   const { e, n } = result.keys;
   const c = result.encryption.result;
   return (

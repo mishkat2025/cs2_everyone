@@ -5,6 +5,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { CodeCard } from '../components/CodeCard';
+import { StepLog } from '../components/StepLog';
 import { PlayerControls } from '../components/PlayerControls';
 import {
   Card,
@@ -27,6 +28,7 @@ import { stepTransition } from '../motion';
 import { Stage } from '../structures/parts';
 import { labCode } from './code';
 import { bitDifference, hex, sha256, type Sha256Trace } from './sha256';
+import { sha256StepTrace } from './trace';
 
 /** Ready-made pairs of messages: the first is hashed and padded, the second is compared with it. */
 const PRESETS = [
@@ -80,6 +82,8 @@ export function HashLab() {
   const otherTrace = useMemo(() => sha256(other), [other]);
   const difference = bitDifference(trace.words, otherTrace.words);
 
+  // The rounds as text: one sentence per round, made from the same trace the player steps through.
+  const log = useMemo(() => sha256StepTrace(message, trace), [message, trace]);
   const player = usePlayer(trace.blocks.length * 64, trace);
   usePlayerKeys(player);
 
@@ -272,7 +276,7 @@ export function HashLab() {
               </Legend>
             }
           >
-            <Rounds trace={trace} step={player.step}>
+            <Rounds trace={trace} step={player.step} log={<StepLog trace={log} player={player} />}>
               <PlayerControls player={player} />
             </Rounds>
           </Card>
@@ -366,7 +370,18 @@ const wordBox =
   'flex h-11 items-center justify-center rounded-lg border px-2 font-mono text-sm font-semibold whitespace-nowrap 2xl:text-lg';
 const rowHead = 'pr-2 text-left font-sans text-sm font-semibold whitespace-nowrap text-ink-2';
 
-function Rounds({ trace, step, children }: { trace: Sha256Trace; step: number; children: ReactNode }) {
+function Rounds({
+  trace,
+  step,
+  log,
+  children,
+}: {
+  trace: Sha256Trace;
+  step: number;
+  /** Every round as a sentence, shown under the explanation of the current one. */
+  log: ReactNode;
+  children: ReactNode;
+}) {
   const blockCount = trace.blocks.length;
   // Step 1 is round 1 of block 1, step 65 is round 1 of block 2, and so on.
   const blockIndex = step === 0 ? 0 : Math.floor((step - 1) / 64);
@@ -380,7 +395,7 @@ function Rounds({ trace, step, children }: { trace: Sha256Trace; step: number; c
   const before = round ? round.before : block.hashBefore;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div role="region" aria-label="SHA-256 rounds, step by step" className="flex flex-col gap-5">
       <p className="m-0 max-w-[72ch] text-base leading-relaxed text-ink-2">
         Picture eight boxes in a row, named a to h, each holding one 32-bit number. They start as the hash so far.
         Every round does the same three things. First it stirs the boxes together with one word of the message (W,
@@ -511,6 +526,8 @@ function Rounds({ trace, step, children }: { trace: Sha256Trace; step: number; c
           `Press play, or step forward, to watch the eight words change round by round. Try a faster speed: there are ${blockCount * 64} rounds.`
         )}
       </StepNote>
+
+      {log}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Mixed in this round" hint={round ? `Round ${roundIndex + 1}` : undefined}>

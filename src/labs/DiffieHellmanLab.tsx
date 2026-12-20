@@ -4,6 +4,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { CodeCard } from '../components/CodeCard';
+import { StepLog } from '../components/StepLog';
 import { PlayerControls } from '../components/PlayerControls';
 import {
   Card,
@@ -23,13 +24,14 @@ import {
   Swatch,
   Tabs,
   cx,
-  type Tone,
 } from '../components/ui';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 import { Stage } from '../structures/parts';
 import { labCode } from './code';
 import { LabError, diffieHellman, discreteLogByTrial, orderOf, powTrace, type DiffieHellman } from './numberTheory';
 import { HeldValue, Lane, Maths, MissingValue, Packet, Party, PowWorking, PublicLine } from './RsaLab';
+import { dhBoardData, type DhStepData, type Known, type Side } from './steps';
+import { dhTrace } from './trace';
 
 const PRESETS = [
   { label: 'Small: p = 23, g = 7', p: '23', g: '7', a: '3', b: '6' },
@@ -37,24 +39,8 @@ const PRESETS = [
   { label: 'Larger: p = 7919, g = 7', p: '7919', g: '7', a: '1234', b: '4321' },
 ];
 
-/** Who holds a value. Everything on the public line is also what Eve sees. */
-type Side = 'alice' | 'public' | 'bob';
-
-/** One value in the picture: who knows it, and from which step on. */
-interface Known {
-  party: Side;
-  label: string;
-  value: number;
-  tone: Tone;
-  fromStep: number;
-  /** For a value that came in over the line: how far to the side it slides in from, in pixels. */
-  arrivesFrom?: number;
-}
-
-interface StepInfo {
-  title: string;
-  /** A sentence or two for the note under the picture. */
-  note?: string;
+/** A step as the page shows it: its plain data (labs/steps.ts) and the working drawn under it. */
+interface StepInfo extends DhStepData {
   /** The calculation behind the step, when it has one. */
   working?: ReactNode;
 }
@@ -64,112 +50,60 @@ function buildBoard(x: DiffieHellman): { known: Known[]; steps: StepInfo[] } {
   const B = x.publicB.result;
   const K = x.keyAlice.result;
 
-  const known: Known[] = [
-    ...(['alice', 'public', 'bob'] as const).flatMap((party) => [
-      { party, label: 'Prime p', value: x.p, tone: 'plain' as const, fromStep: 1 },
-      { party, label: 'Generator g', value: x.g, tone: 'plain' as const, fromStep: 1 },
-    ]),
-    { party: 'alice', label: 'Private a', value: x.a, tone: 'key', fromStep: 2 },
-    { party: 'bob', label: 'Private b', value: x.b, tone: 'key', fromStep: 3 },
-    { party: 'alice', label: 'A = gᵃ mod p', value: A, tone: 'plain', fromStep: 4 },
-    { party: 'public', label: 'A, sent by Alice', value: A, tone: 'plain', fromStep: 4 },
-    { party: 'bob', label: 'A, received', value: A, tone: 'plain', fromStep: 4, arrivesFrom: -28 },
-    { party: 'bob', label: 'B = gᵇ mod p', value: B, tone: 'plain', fromStep: 5 },
-    { party: 'public', label: 'B, sent by Bob', value: B, tone: 'plain', fromStep: 5 },
-    { party: 'alice', label: 'B, received', value: B, tone: 'plain', fromStep: 5, arrivesFrom: 28 },
-    { party: 'alice', label: 'Key K = Bᵃ mod p', value: K, tone: 'cipher', fromStep: 6 },
-    { party: 'bob', label: 'Key K = Aᵇ mod p', value: K, tone: 'cipher', fromStep: 7 },
+  const data = dhBoardData(x);
+
+  // The working for each step, in the same order as the steps. The first three have none.
+  const workings: (ReactNode | undefined)[] = [
+    undefined,
+    undefined,
+    undefined,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        A = gᵃ mod p = {x.g}
+        <sup>{x.a}</sup> mod {x.p} ={' '}
+        <Chip tone="plain" large>
+          {A}
+        </Chip>
+      </Maths>
+      <PowWorking trace={x.publicA} />
+    </div>,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        B = gᵇ mod p = {x.g}
+        <sup>{x.b}</sup> mod {x.p} ={' '}
+        <Chip tone="plain" large>
+          {B}
+        </Chip>
+      </Maths>
+      <PowWorking trace={x.publicB} />
+    </div>,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        K = Bᵃ mod p = {B}
+        <sup>{x.a}</sup> mod {x.p} ={' '}
+        <Chip tone="cipher" large>
+          {K}
+        </Chip>
+      </Maths>
+      <PowWorking trace={x.keyAlice} />
+    </div>,
+    <div className="flex flex-col gap-4">
+      <Maths>
+        K = Aᵇ mod p = {A}
+        <sup>{x.b}</sup> mod {x.p} ={' '}
+        <Chip tone="cipher" large>
+          {x.keyBob.result}
+        </Chip>
+      </Maths>
+      <PowWorking trace={x.keyBob} />
+    </div>,
+    <Maths>
+      Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ &nbsp; (all mod p)
+    </Maths>,
   ];
 
-  const steps: StepInfo[] = [
-    {
-      title: 'Agree on a prime p and a generator g, in the open',
-      note: 'These two numbers are not secret. Alice and Bob can send them over the same channel Eve is listening to.',
-    },
-    {
-      title: 'Alice picks a private number a',
-      note: 'She never sends it to anyone, not even Bob.',
-    },
-    {
-      title: 'Bob picks a private number b',
-      note: 'He keeps it to himself in the same way.',
-    },
-    {
-      title: 'Alice computes A and sends it to Bob',
-      note: `She raises g to her private a and gets A = ${A}. A crosses the public line, so Eve sees it too, but a stays with Alice.`,
-      working: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            A = gᵃ mod p = {x.g}
-            <sup>{x.a}</sup> mod {x.p} ={' '}
-            <Chip tone="plain" large>
-              {A}
-            </Chip>
-          </Maths>
-          <PowWorking trace={x.publicA} />
-        </div>
-      ),
-    },
-    {
-      title: 'Bob computes B and sends it to Alice',
-      note: `He raises g to his private b and gets B = ${B}. Eve sees B on the line as well, but not b.`,
-      working: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            B = gᵇ mod p = {x.g}
-            <sup>{x.b}</sup> mod {x.p} ={' '}
-            <Chip tone="plain" large>
-              {B}
-            </Chip>
-          </Maths>
-          <PowWorking trace={x.publicB} />
-        </div>
-      ),
-    },
-    {
-      title: "Alice combines Bob's B with her own private a",
-      note: `She raises the B she received to her private a and gets K = ${K}.`,
-      working: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            K = Bᵃ mod p = {B}
-            <sup>{x.a}</sup> mod {x.p} ={' '}
-            <Chip tone="cipher" large>
-              {K}
-            </Chip>
-          </Maths>
-          <PowWorking trace={x.keyAlice} />
-        </div>
-      ),
-    },
-    {
-      title: "Bob combines Alice's A with his own private b",
-      note: `He raises the A he received to his private b and gets K = ${x.keyBob.result}, the same number as Alice.`,
-      working: (
-        <div className="flex flex-col gap-4">
-          <Maths>
-            K = Aᵇ mod p = {A}
-            <sup>{x.b}</sup> mod {x.p} ={' '}
-            <Chip tone="cipher" large>
-              {x.keyBob.result}
-            </Chip>
-          </Maths>
-          <PowWorking trace={x.keyBob} />
-        </div>
-      ),
-    },
-    {
-      title: 'Both hold the same key, and Eve does not',
-      note: 'Eve saw p, g, A and B. To get K she needs a or b, which were never sent. Recovering a from A = gᵃ mod p is the discrete logarithm problem.',
-      working: (
-        <Maths>
-          Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ &nbsp; (all mod p)
-        </Maths>
-      ),
-    },
-  ];
-
-  return { known, steps };
+  const steps: StepInfo[] = data.steps.map((step, i) => ({ ...step, working: workings[i] }));
+  return { known: data.known, steps };
 }
 
 export function DiffieHellmanLab() {
@@ -189,6 +123,7 @@ export function DiffieHellmanLab() {
   }, [p, g, a, b]);
 
   const board = useMemo(() => (exchange ? buildBoard(exchange) : undefined), [exchange]);
+  const log = useMemo(() => (exchange && board ? dhTrace(exchange, board) : undefined), [exchange, board]);
   const player = usePlayer(board?.steps.length ?? 0, board);
   usePlayerKeys(player, tab === 'steps');
 
@@ -202,6 +137,7 @@ export function DiffieHellmanLab() {
         tags={['Cryptography', 'Public-key cryptography', 'Key exchange']}
         title="Diffie-Hellman key exchange"
         summary="Alice and Bob end up with the same secret key even though everything they send each other can be read by an eavesdropper. The key itself never travels over the channel."
+        simplified="The prime here is tiny, so these numbers are not secure: Eve can find a private number by trying every exponent. Real exchanges use primes of 2048 bits or more, or elliptic curves, and check who is on the other end, which this page leaves out."
       />
 
       <Tabs
@@ -291,7 +227,7 @@ export function DiffieHellmanLab() {
                 </Legend>
               }
             >
-              <div className="flex flex-col gap-5">
+              <div role="region" aria-label="Diffie-Hellman key exchange, step by step" className="flex flex-col gap-5">
                 <PlayerControls player={player} />
 
                 <ExchangePicture
@@ -313,6 +249,8 @@ export function DiffieHellmanLab() {
                     'Press play, or step forward, to watch each side build the key.'
                   )}
                 </StepNote>
+
+                {log && <StepLog trace={log} player={player} />}
 
                 {/* Last in the card: it comes and goes, and nothing below it has to move. */}
                 {current?.working && (
