@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import {
@@ -27,6 +28,7 @@ import {
   type SigCheck,
 } from './dns';
 import { Mark, NetDiagram, NumberBox, OnOff, PhaseStrip, Presets, type NetBox, type NetFlow, type NetRow } from './parts';
+import { dnsTrace } from './trace';
 import { wholeNumber } from './wire';
 
 const PRESETS = [
@@ -255,13 +257,16 @@ export function DnsPage() {
   const [randomPorts, setRandomPorts] = useState(false);
   const [dnssec, setDnssec] = useState(false);
 
-  const trace = useMemo(
-    () => run({ forged: wholeNumber(forged) ?? -1, races: wholeNumber(races) ?? -1, seed: wholeNumber(seed) ?? -1, randomPorts, dnssec }),
+  const input = useMemo(
+    () => ({ forged: wholeNumber(forged) ?? -1, races: wholeNumber(races) ?? -1, seed: wholeNumber(seed) ?? -1, randomPorts, dnssec }),
     [forged, races, seed, randomPorts, dnssec],
   );
+  const trace = useMemo(() => run(input), [input]);
   const { steps } = trace;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps written out as text, for the list under the step note.
+  const log = useMemo(() => (trace.error || steps.length === 0 ? undefined : dnsTrace(trace, input)), [trace, steps, input]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
 
   const flows: NetFlow[] = (current?.hops ?? []).map((hop) => ({ from: hop.from, to: hop.to, label: hop.label, state: hop.kind === 'bad' ? 'bad' : 'now', blocked: hop.blocked }));
@@ -284,6 +289,7 @@ export function DnsPage() {
           { label: 'Kaminsky attack', value: '2008' },
           { label: 'Defences', value: 'random ports, DNSSEC' },
         ]}
+        simplified="Transaction IDs here have 16 values instead of 65,536, the resolver picks from 16 ports instead of about 64,000, and the DNSSEC key is textbook RSA with n = 3233. Real DNSSEC signs whole sets of records with full-size keys and checks a chain of keys up to the root; here that chain is cut to the com server vouching for one key."
       />
 
       <Card title="The race and the defences" subtitle="A pretend resolver, pretend servers and made-up addresses. Nothing leaves this page.">
@@ -346,7 +352,7 @@ export function DnsPage() {
         {steps.length === 0 ? (
           <p className="m-0 text-base text-ink-2">Fix the values above to see the steps.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="DNS lookup and cache poisoning, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <PhaseStrip phases={PHASES} current={current?.phase} reached={PHASES.map((phase) => phase.id)} />
             <SimLayout>
@@ -363,6 +369,7 @@ export function DnsPage() {
               <StepNote error={alarming}>
                 {current ? current.note : `Press play, or step forward, to follow a lookup of ${NAME} from the victim to the servers and back. Then the attacker strikes.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 xl:grid-cols-2">
                 <Panel

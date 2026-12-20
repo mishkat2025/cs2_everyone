@@ -4,9 +4,11 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, StepNote, Swatch, cx } from '../../components/ui';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Choice, LogList, Mark, OnOff, Presets, SequenceDiagram } from './parts';
+import { scanTrace } from './trace';
 import { DETECTOR_THRESHOLD, HOST, LANES, NO_DEFENCES, PORTS, RATE_LIMIT, SCANNER, run, type Defences, type PortState, type ScanKind } from './scan';
 
 const o: PortState = 'open';
@@ -65,6 +67,8 @@ export function ScanPage() {
   const { steps } = trace;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps written out as text, for the list under the step note.
+  const log = useMemo(() => (trace.error || steps.length === 0 ? undefined : scanTrace(trace, { states, kind, defences })), [trace, steps, states, kind, defences]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const verdicts = current?.verdicts ?? PORTS.map(() => null);
@@ -83,6 +87,7 @@ export function ScanPage() {
           { label: 'Closed port answers', value: 'RST' },
           { label: 'Filtered port', value: 'silence' },
         ]}
+        simplified="The pretend host has twelve ports instead of 65,535, and the scan sends TCP probes only, in order, retrying a silent port once. UDP scans, timing and the many other probe types real scanners use are left out, and the detector here simply counts ports per second."
       />
 
       <Card title="The host and the scan" subtitle={`A pretend host, ${HOST.name} at ${HOST.ip}. Nothing here leaves this page.`}>
@@ -140,7 +145,7 @@ export function ScanPage() {
           </Legend>
         }
       >
-        <div className="flex flex-col gap-5">
+        <div role="region" aria-label="Port scanning, step by step" className="flex flex-col gap-5">
           <PlayerControls player={player} />
 
           {/* Side by side only from 2xl, where the port squares and the packets still get room. */}
@@ -193,6 +198,7 @@ export function ScanPage() {
                   ? current.note
                   : `Press play, or step forward, to watch a ${kind === 'connect' ? 'connect' : 'SYN'} scan knock on all ${PORTS.length} ports of ${HOST.name}, lowest number first.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <Panel title="Service logs on the host" hint="what each program recorded">
                 <LogList lines={current?.appLog ?? []} fresh={current?.fresh[0]} empty="Nothing logged yet" />

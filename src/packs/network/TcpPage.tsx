@@ -4,10 +4,12 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, StepNote, Swatch, cx } from '../../components/ui';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Mark, NumberBox, OnOff, PhaseStrip, Presets, SequenceDiagram } from './parts';
 import { LANES, MAX_BACKLOG, MAX_FORGED, MIN_BACKLOG, MSS_TABLE, SERVER, run, type Cookie, type HalfOpen, type Phase, type TcpStep } from './tcp';
+import { tcpTrace } from './trace';
 import { wholeNumber } from './wire';
 
 const PRESETS = [
@@ -107,13 +109,16 @@ export function TcpPage() {
   const [forged, setForged] = useState('6');
   const [cookies, setCookies] = useState(false);
 
-  const trace = useMemo(
-    () => run({ clientIsn: wholeNumber(isn) ?? -1, backlog: wholeNumber(backlog) ?? -1, forged: wholeNumber(forged) ?? -1, cookies }),
+  const input = useMemo(
+    () => ({ clientIsn: wholeNumber(isn) ?? -1, backlog: wholeNumber(backlog) ?? -1, forged: wholeNumber(forged) ?? -1, cookies }),
     [isn, backlog, forged, cookies],
   );
+  const trace = useMemo(() => run(input), [input]);
   const { steps, messages } = trace;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps written out as text, for the list under the step note.
+  const log = useMemo(() => (trace.error || steps.length === 0 ? undefined : tcpTrace(trace, input)), [trace, steps, input]);
 
   const current: TcpStep | undefined = player.step > 0 ? steps[player.step - 1] : undefined;
   // The cookie of this step, or else the last one made, so the cookie panel never comes and goes while playing.
@@ -142,6 +147,7 @@ export function TcpPage() {
           { label: 'Attack known since', value: '1996' },
           { label: 'Defence', value: 'SYN cookies' },
         ]}
+        simplified="The server's queue has a few slots and the attacker sends at most ten SYNs, where real servers hold hundreds and floods send thousands a second. Segments show only their flags and numbers: windows, options, timers and retries are left out, without SYN cookies the server's own starting numbers are fixed (5000 and 9000) instead of random, and the cookie uses a stand-in keyed hash."
       />
 
       <Card title="The server, the flood and the defence">
@@ -209,7 +215,7 @@ export function TcpPage() {
         {steps.length === 0 ? (
           <p className="m-0 text-base text-ink-2">Fix the values above to see the steps.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="TCP handshake and SYN flood, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <PhaseStrip phases={PHASES} current={current?.phase} reached={PHASES.map((phase) => phase.id).filter((id) => steps.some((step) => step.phase === id))} />
@@ -232,6 +238,7 @@ export function TcpPage() {
                     ? current.note
                     : `Press play, or step forward, to watch Client A open a connection to ${SERVER.name}.${(wholeNumber(forged) ?? 0) > 0 ? ' Then the attacker starts sending.' : ''}`}
                 </StepNote>
+                {log && <StepLog trace={log} player={player} />}
 
                 <Panel title="The server's queue of half-open connections" hint={`${used} of ${queue.length} used`}>
                   {cookies && (

@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -41,6 +42,7 @@ import {
 } from './firewall';
 import { firewallPseudocode, firewallSources } from './firewallCode';
 import { Choice, Mark, OnOff, Presets } from './parts';
+import { firewallTrace } from './trace';
 import { wholeNumber } from './wire';
 
 const ACTIONS: { id: Action; label: string }[] = [
@@ -276,6 +278,8 @@ export function FirewallPage() {
   const { steps } = trace;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps written out as text, for the list under the step note.
+  const log = useMemo(() => (trace.error || steps.length === 0 ? undefined : firewallTrace(trace, rules, packets, fallback)), [trace, steps, rules, packets, fallback]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const verdicts = current?.verdicts ?? [];
 
@@ -300,6 +304,7 @@ export function FirewallPage() {
           { label: 'Safe default', value: 'deny' },
           { label: 'Work per packet', value: 'up to n rules' },
         ]}
+        simplified="A stateless filter that reads only the protocol, the source address and the destination port. Real firewalls also match the destination address, the network interface and the direction, and most keep track of open connections."
       />
 
       <Card title="The rule table and the packets" subtitle="A pretend firewall in front of shop.example.com. The packets are made up and nothing leaves this page.">
@@ -384,13 +389,14 @@ export function FirewallPage() {
         {steps.length === 0 ? (
           <p className="m-0 text-base text-ink-2">Fix the packet above to see the steps.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Firewall rules, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={firewallSources} pseudocode={firewallPseudocode} line={current?.line ?? -1} />}>
               <FirewallPicture rules={rules} packets={packets} fallback={fallback} step={current} shadows={shadows} />
               <StepNote>
                 {current ? current.note : `Press play, or step forward, to send ${packets.length} packets through the table one at a time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Packets judged" value={verdicts.filter(Boolean).length} />
                 <Counter label="Rule tests" value={current?.tests_made ?? 0} />

@@ -5,10 +5,12 @@
 
 import { Fragment, useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { HOSTS, MAC_TABLE, SHOP, initialTables, run, type ArpDefence, type ArpEntry, type ArpMessage, type ArpPhase, type ArpStep, type Attack, type NodeId } from './arp';
 import { Choice, LogList, Mark, NetDiagram, PhaseStrip, Presets, type NetBox, type NetFlow, type NetRow } from './parts';
+import { arpTrace } from './trace';
 
 const ATTACKS: { id: Attack; label: string }[] = [
   { id: 'off', label: 'Stays quiet' },
@@ -229,6 +231,8 @@ export function ArpPage() {
   const { steps } = trace;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps written out as text, for the list under the step note.
+  const log = useMemo(() => (trace.error || steps.length === 0 ? undefined : arpTrace(trace, { attack, defence })), [trace, steps, attack, defence]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
 
   const flows: NetFlow[] = (current?.hops ?? []).map((hop) => ({
@@ -262,6 +266,7 @@ export function ArpPage() {
           { label: 'Reach', value: 'local network' },
           { label: 'Defence', value: 'ARP inspection' },
         ]}
+        simplified="Three machines on one switch, and each forged reply is sent once. Table entries expiring, the repeated replies a real attacker sends, how the switch learns its bindings from DHCP, and IPv6's version of ARP (neighbour discovery) are left out."
       />
 
       <Card title="The network and the attacker" subtitle="A pretend office network. The addresses are made up and nothing leaves this page.">
@@ -324,7 +329,7 @@ export function ArpPage() {
         {steps.length === 0 ? (
           <p className="m-0 text-base text-ink-2">Choose an attacker and a defence above to see the steps.</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="ARP spoofing, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <PhaseStrip phases={PHASES} current={current?.phase} reached={PHASES.map((phase) => phase.id).filter((id) => steps.some((step) => step.phase === id))} />
             <SimLayout>
@@ -341,6 +346,7 @@ export function ArpPage() {
               <StepNote error={alarming}>
                 {current ? current.note : `Press play, or step forward, to watch the victim find the gateway's hardware address and send a packet to ${SHOP.name}.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 xl:grid-cols-2">
                 <Panel title="The ARP message in this step" hint={current?.message ? (current.message.forged ? 'forged' : current.message.op) : undefined}>
