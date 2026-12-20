@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -29,6 +30,7 @@ import { Tag } from '../../structures/parts';
 import { Box, Examples, Prose, Row, Verdict, type BoxTone } from './parts';
 import { TOTP_PSEUDOCODE, TOTP_STAGES, checkDrift, hex2, hotp, runTotp, type TotpStage, type TotpTrace } from './totp';
 import { totpSources } from './totpCode';
+import { totpTrace } from './trace';
 
 const PERIOD = 30;
 
@@ -272,6 +274,7 @@ export function TotpPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? totpTrace(trace) : undefined), [trace]);
 
   /** Moves the clock. Starts from 0 if the box does not hold a usable time. */
   const shift = (seconds: number) => setTimeText(String(Math.max(0, (Number.isFinite(time) ? Math.floor(time) : 0) + seconds)));
@@ -370,7 +373,7 @@ export function TotpPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="One-time codes, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={totpSources} pseudocode={TOTP_PSEUDOCODE} line={current ? current.line : -1} />}>
               <TotpPicture trace={trace} step={player.step} />
@@ -379,6 +382,7 @@ export function TotpPage() {
                   ? current.note
                   : 'Press play, or step forward, to turn the secret and the clock into a code. Each row of the picture fills in with the real bytes as its stage is reached.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Counter" value={player.step > TOTP_STAGES.indexOf('counter') ? number(trace.counter) : '?'} />
                 <Counter label="Seconds left" value={player.step > TOTP_STAGES.indexOf('counter') ? trace.left : '?'} />

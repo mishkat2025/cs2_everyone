@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -29,6 +30,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { Examples, Prose, Toggle, Verdict } from './parts';
 import { MAX_KEY_CHARS, WINDOW, packetLines, runReplay, type Defences, type MessageTone, type Party, type ReplayStep, type ReplayTrace, type Row, type ScenarioId } from './replay';
+import { replayTrace } from './trace';
 
 interface Settings {
   scenario: ScenarioId;
@@ -240,6 +242,7 @@ export function ReplayPage() {
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const finished = trace !== undefined && player.step >= steps.length;
   const server = current?.server;
+  const log = useMemo(() => (trace ? replayTrace(trace) : undefined), [trace]);
 
   return (
     <>
@@ -248,6 +251,7 @@ export function ReplayPage() {
         title="Replay attacks and nonces"
         aka="playback attack"
         summary="An eavesdropper does not need to break the cryptography. She records a message that worked once and sends it again later. The defence is to make every message usable only once, with a fresh challenge, a timestamp or a counter."
+        simplified="The lock and the bank are made up, and the MAC is HMAC-SHA256 cut to 8 bytes. The server's challenges come from a fixed seed so that a run can be repeated exactly; real nonces come from a secure random source."
         stats={[
           { label: 'Attacker needs', value: 'a recording' },
           { label: 'Key needed', value: 'none' },
@@ -322,7 +326,7 @@ export function ReplayPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Replay attack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout>
               <SequenceDiagram trace={trace} step={current} />
@@ -331,6 +335,7 @@ export function ReplayPage() {
                   ? current.note
                   : `Press play to watch the ${trace.scenario.clientNoun} send one real message while Eve records it, and then Eve send her copy.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <div className="grid gap-4 lg:grid-cols-2">
                 <Panel title={`Inside the ${trace.scenario.serverNoun}`} hint="what it remembers">
                   <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-sm">

@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -25,6 +26,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Box, Examples, Prose, Row, Toggle, Verdict, type BoxTone } from './parts';
 import { ALPHABET, CONSTANT_PSEUDOCODE, LEAKY_PSEUDOCODE, MAX_LENGTH, runTiming, type TimingStep, type TimingTrace } from './timing';
 import { constantSources, leakySources } from './timingCode';
+import { timingTrace } from './trace';
 
 export const PRESETS = [
   { label: 'A four-digit token: c0de', secret: 'c0de', constantTime: false },
@@ -176,6 +178,7 @@ export function TimingPage() {
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const finished = trace !== undefined && player.step >= steps.length;
+  const log = useMemo(() => (trace ? timingTrace(trace) : undefined), [trace]);
 
   return (
     <>
@@ -184,6 +187,7 @@ export function TimingPage() {
         title="Timing attack"
         aka="side-channel attack on a comparison"
         summary="A server checks a secret token one byte at a time and stops at the first byte that is wrong. So a guess that starts right takes a little longer to refuse, and an attacker who times the answers can read the secret off a stopwatch."
+        simplified="Time here is the number of byte comparisons, with no network noise, and the token is at most 8 hex digits. A real attacker measures tiny differences in time and repeats each guess thousands of times to average out the noise."
         stats={[
           { label: 'Leaky check', value: '16 guesses a byte' },
           { label: 'Constant time', value: '16^n guesses' },
@@ -241,7 +245,7 @@ export function TimingPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Timing attack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout
               code={
@@ -258,6 +262,7 @@ export function TimingPage() {
                   ? current.note
                   : `Press play to watch the attacker try every hex digit at byte 0, from 0 to f, and time how long the server takes to say no. The ${trace.secret.length - 1} places after it are filled with "-", which never matches.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Guesses sent" value={current ? current.guesses : 0} />
                 <Counter label="Simulated time so far" value={current ? number(current.comparisons) : 0} />

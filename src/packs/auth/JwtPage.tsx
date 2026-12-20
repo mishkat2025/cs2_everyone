@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -29,6 +30,7 @@ import { Tag } from '../../structures/parts';
 import { COMMON_KEYS, JWT_PSEUDOCODE, guessKey, runJwt, type JwtPhase, type JwtRun, type SignatureMode } from './jwt';
 import { jwtSources } from './jwtCode';
 import { Box, Examples, Prose, Row, Toggle, Verdict } from './parts';
+import { jwtTrace } from './trace';
 
 /** What the pretend server writes when alice logs in. */
 export const ISSUED_HEADER = '{"alg":"HS256","typ":"JWT"}';
@@ -403,6 +405,7 @@ export function JwtPage() {
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const compared = current !== undefined && steps.slice(0, player.step).some((s) => s.phase === 'compare');
+  const log = useMemo(() => (run ? jwtTrace(run) : undefined), [run]);
 
   return (
     <>
@@ -411,6 +414,7 @@ export function JwtPage() {
         title="JSON Web Tokens"
         aka="JWT, bearer tokens"
         summary="After you log in, many web services hand you a token that says who you are. The server keeps no copy: it trusts the token because of the signature on the end. Change one letter of the payload and the signature no longer fits."
+        simplified="The tokens and signatures are real HS256, but the server is pretend. It checks only the algorithm, the signature and exp, and tells you how many signature bytes differ so you can see them. A real server answers only yes or no, and can also check claims such as nbf, iss and aud."
         stats={[
           { label: 'Parts', value: '3' },
           { label: 'Signature', value: 'HMAC-SHA256' },
@@ -491,13 +495,14 @@ export function JwtPage() {
         }
       >
         {run ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="JSON Web Tokens, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={jwtSources} pseudocode={JWT_PSEUDOCODE} line={current ? current.line : -1} />}>
               <JwtPicture run={run} step={player.step} checkExpiry={checkExpiry} sentHeader={sentHeader} sentPayload={sentPayload} />
               <StepNote error={current?.failed}>
                 {current ? current.note : 'Press play, or step forward, to watch the server issue a token and then check the one that comes back.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Token length" value={run.sentToken.length} />
                 <Counter label="Parts changed" value={steps.slice(0, player.step).some((s) => s.phase === 'return') ? Object.values(run.changed).filter(Boolean).length : '?'} />
