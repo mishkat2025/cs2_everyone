@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -27,6 +28,7 @@ import { ControlLabel, Examples, SvgCell, SvgLabel } from './parts';
 import { SdesBoard } from './SdesLadder';
 import { S0, S1, checkBits, checkpoints, keysThatFit, run, text, type Bits, type Detail, type SboxLookup } from './sdes';
 import { sdesCode, sdesPseudocode } from './sdesCode';
+import { sdesTrace } from './trace';
 
 type Mode = 'encrypt' | 'decrypt';
 
@@ -304,6 +306,7 @@ export function SdesPage() {
   }, [trace, mode]);
 
   const steps = trace?.steps ?? [];
+  const log = useMemo(() => (trace ? sdesTrace(trace) : undefined), [trace]);
   const player = usePlayer(steps.length, trace);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -324,6 +327,7 @@ export function SdesPage() {
           { label: 'Published', value: '1996' },
           { label: 'Broken by', value: 'Trying 1,024 keys' },
         ]}
+        simplified="S-DES is a teaching cipher, not a real one: its 10-bit key has only 1,024 values, its block is 8 bits and it has two rounds, so it is not secure and is broken by trying every key. Real DES uses a 56-bit key, 64-bit blocks and 16 rounds, and is itself no longer safe."
       />
 
       <Card title="Key and block">
@@ -383,7 +387,7 @@ export function SdesPage() {
         {!trace ? (
           <StepNote error>Fix the key or the block above to see the steps.</StepNote>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Simplified DES, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={sdesCode} pseudocode={sdesPseudocode} line={current?.line ?? -1} />}>
               <SdesBoard trace={trace} step={player.step} />
@@ -396,6 +400,7 @@ export function SdesPage() {
                   `Press play or step forward. First the key schedule makes two round keys, then the ${inName} ${text(trace.input)} climbs down the ladder.`
                 )}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <Panel title={current ? `Close-up: ${current.title[0].toLowerCase()}${current.title.slice(1)}` : 'Close-up'}>
                 {/* Drawn at its natural size, with room kept for the tallest close-up so the counters below stay still. */}
                 <div className="scroll-thin min-h-56 overflow-x-auto">

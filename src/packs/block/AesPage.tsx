@@ -5,6 +5,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -44,6 +45,7 @@ import {
 import { aesCode, aesPseudocode } from './aesCode';
 import { hex2, hexOf, parseBlock, textOf, type Bytes, type Format } from './bytes';
 import { ControlLabel, Examples } from './parts';
+import { aesTrace } from './trace';
 
 const PRESETS: { label: string; format: Format; key: string; block: string }[] = [
   { label: 'FIPS 197, appendix B', format: 'hex', key: '2b7e1516 28aed2a6 abf71588 09cf4f3c', block: '3243f6a8 885a308d 313198a2 e0370734' },
@@ -730,6 +732,7 @@ export function AesPage() {
   const trace = traces?.trace;
 
   const steps = trace?.steps ?? [];
+  const log = useMemo(() => (trace ? aesTrace(trace) : undefined), [trace]);
   const player = usePlayer(steps.length, trace);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -766,6 +769,7 @@ export function AesPage() {
           { label: 'Standard', value: 'FIPS 197, 2001' },
           { label: 'Best attack', value: 'None practical' },
         ]}
+        simplified="This is real AES-128, but on one 16-byte block only: there is no mode of operation, and short text is filled with zero bytes rather than real padding. Encrypting a whole message safely also needs a mode, a fresh IV and authentication (see Block cipher modes)."
       />
 
       <Card title="Key and plaintext">
@@ -834,7 +838,7 @@ export function AesPage() {
         {!trace ? (
           <StepNote error>Fix the key or the plaintext above to see the steps.</StepNote>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="AES, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={aesCode} pseudocode={aesPseudocode} line={current?.line ?? -1} />}>
               <RoundRail step={current} />
@@ -854,6 +858,7 @@ export function AesPage() {
                   'Press play or step forward. First the key is stretched into 11 round keys, then the plaintext goes through 10 rounds.'
                 )}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Round keys ready" value={current ? Math.floor(current.words / 4) : 0} />
                 <Counter label="Round" value={current && !isKeyStep ? current.round : '-'} />

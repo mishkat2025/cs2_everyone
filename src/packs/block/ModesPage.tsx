@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -39,6 +40,7 @@ import {
   type ModeId,
 } from './modes';
 import { modeCode, modePseudocode } from './modesCode';
+import { chainTrace } from './trace';
 import { Board, ControlLabel, Examples, OpBox, SvgCell, SvgLabel, Wire, XorNode, ArrowHead, type Look, type Phase } from './parts';
 
 const MODES: { id: ModeId; label: string }[] = [
@@ -471,6 +473,7 @@ export function ModesPage() {
     [error, mode, keyHex, ivHex, messageBytes],
   );
   const steps = trace?.steps ?? [];
+  const log = useMemo(() => (trace ? chainTrace(trace) : undefined), [trace]);
   const player = usePlayer(steps.length, trace);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -489,6 +492,7 @@ export function ModesPage() {
           { label: 'Standard', value: 'NIST SP 800-38A' },
           { label: 'Never use', value: 'ECB' },
         ]}
+        simplified="The key and IV here are fixed example values you can edit, and the step-by-step message is kept to four blocks. None of these modes detects tampering: real systems use a fresh random IV or a never-repeated nonce for every message, and an authenticated mode such as GCM."
       />
 
       <Card title="Message, key and IV">
@@ -546,7 +550,7 @@ export function ModesPage() {
         {!trace ? (
           <StepNote error>Fix the input above to see the steps.</StepNote>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Block cipher modes, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={modeCode[mode]} pseudocode={modePseudocode[mode]} line={current?.line ?? -1} />}>
               <Board follow={current && current.block >= 0 ? chainFocus(trace, current.block) : player.step === 0 ? 0 : undefined}>
@@ -561,6 +565,7 @@ export function ModesPage() {
                   `Press play or step forward to encrypt the message in ${mode.toUpperCase()} mode, one block at a time.`
                 )}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Message" value={`${trace.message.length} bytes`} />
                 <Counter label="Padding" value={mode === 'ctr' ? 'none' : `${trace.padding} bytes`} />
