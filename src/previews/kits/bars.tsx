@@ -1,16 +1,31 @@
 // The preview for the sorts and searches: five bars, coloured and moved by the algorithm's own steps.
 
-import { algorithms } from '../dsa';
-import { barState, isDimmed, type BarState } from '../dsa/ArrayBars';
-import type { Algorithm, ArrayStep } from '../dsa/types';
-import { cocktailSort } from '../packs/sorting/cocktailSort';
-import { combSort } from '../packs/sorting/combSort';
-import { shellSort } from '../packs/sorting/shellSort';
-import { sample, type PreviewKit } from './index';
+import { algorithms } from '../../dsa';
+import { barState, isDimmed, type BarState } from '../../dsa/ArrayBars';
+import type { Algorithm, ArrayStep } from '../../dsa/types';
+import { cocktailSort } from '../../packs/sorting/cocktailSort';
+import { combSort } from '../../packs/sorting/combSort';
+import { shellSort } from '../../packs/sorting/shellSort';
+import { sample, type PreviewKit } from '../index';
 
 const all: Algorithm[] = [...algorithms, shellSort, cocktailSort, combSort];
 
 /** Small enough to read at a glance, mixed enough that every sort has work to do. */
+/** The topics this kit draws. */
+export const ids = [
+  'linear-search',
+  'binary-search',
+  'bubble-sort',
+  'selection-sort',
+  'insertion-sort',
+  'merge-sort',
+  'quick-sort',
+  'heap-sort',
+  'shell-sort',
+  'cocktail-sort',
+  'comb-sort',
+];
+
 export const VALUES = [3, 5, 1, 4, 2];
 export const TARGET = 4;
 

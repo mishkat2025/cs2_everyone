@@ -2,12 +2,13 @@
 //
 // A preview is a miniature run of the topic's own steps on a small fixed input. This file is the part the
 // home page carries: which topics have a preview, how to fetch the code that draws one, and the rule that at
-// most four play at once. The drawing code is in one file per kind (bars.tsx, letters.tsx, tree.tsx) and is
-// fetched only when a row that needs it comes into view.
+// most four play at once. The drawing code is in one file per kind (the kits folder) and is fetched only when
+// a row that needs it comes into view.
 
 import type { ReactNode } from 'react';
 
-export type PreviewKind = 'bars' | 'letters' | 'tree';
+/** The name of a file in the kits folder. */
+export type PreviewKind = string;
 
 /** What one kind of preview gives the row: the frames of a topic's miniature run, and how to draw a frame. */
 export interface PreviewKit {
@@ -21,7 +22,8 @@ export interface PreviewKit {
 /** A run is cut down to at most this many frames, so a loop lasts a few seconds. */
 export const MAX_FRAMES = 9;
 
-const kinds: Record<PreviewKind, string[]> = {
+/** The topics each kit draws. Kept here, and not read from the kits, so the home page does not have to fetch them. */
+export const kinds: Record<PreviewKind, string[]> = {
   bars: [
     'linear-search',
     'binary-search',
@@ -37,18 +39,47 @@ const kinds: Record<PreviewKind, string[]> = {
   ],
   letters: ['additive', 'multiplicative', 'affine', 'substitution', 'autokey', 'vigenere'],
   tree: ['binary-search-tree'],
+  arrays: ['jump-search', 'interpolation-search', 'exponential-search', 'ternary-search', 'two-pointers', 'sliding-window', 'kadane', 'prefix-sums'],
+  auth: ['totp', 'jwt', 'timing-attack', 'replay-attack'],
+  backtracking: ['recursion', 'tower-of-hanoi', 'permutations', 'n-queens', 'sudoku'],
+  balanced: ['avl-tree', 'red-black-tree', 'b-tree'],
+  block: ['s-des', 'aes', 'block-modes'],
+  channels: ['tls-handshake', 'man-in-the-middle', 'certificate-chain', 'forward-secrecy'],
+  ciphers2: ['playfair', 'rail-fence', 'columnar', 'keyed-transposition'],
+  classical: ['atbash', 'hill-cipher', 'enigma', 'vigenere-attack'],
+  dp: ['fibonacci', 'longest-common-subsequence', 'edit-distance', 'knapsack', 'coin-change', 'longest-increasing-subsequence'],
+  encoding: ['base64', 'steganography', 'check-digits', 'crc', 'hamming-code'],
+  graphs: ['topological-sort', 'strongly-connected-components', 'dijkstra', 'bellman-ford', 'floyd-warshall', 'prim', 'kruskal'],
+  greedy: ['huffman-coding', 'activity-selection', 'fractional-knapsack', 'job-scheduling', 'convex-hull', 'closest-pair'],
+  grid: ['grid-pathfinding', 'a-star', 'flood-fill', 'maze-generation'],
+  hashing: ['hash-table-chaining', 'hash-table-probing', 'bloom-filter', 'union-find', 'hash-set'],
+  integrity: ['hmac', 'merkle-tree', 'birthday-attack', 'length-extension'],
+  labs: ['rsa', 'diffie-hellman', 'sha-256'],
+  linear: ['dynamic-array', 'doubly-linked-list', 'deque', 'circular-queue', 'lru-cache', 'skip-list'],
+  network: ['tcp-handshake', 'port-scanning', 'firewall', 'arp-spoofing', 'dns-poisoning'],
+  numbers: ['sieve-of-eratosthenes', 'euclid-gcd', 'fast-exponentiation', 'number-bases', 'twos-complement', 'binary-search-answer'],
+  passwords: ['password-storage', 'rainbow-tables', 'password-strength', 'brute-force'],
+  publickey: ['elgamal', 'elliptic-curves', 'digital-signatures', 'miller-rabin', 'chinese-remainder', 'secret-sharing'],
+  range: ['trie', 'tree-traversals', 'max-heap', 'segment-tree', 'fenwick-tree', 'sparse-table'],
+  sorting: ['counting-sort', 'radix-sort', 'bucket-sort'],
+  stream: ['one-time-pad', 'lfsr', 'rc4', 'chacha20'],
+  strings: ['naive-string-search', 'kmp', 'rabin-karp', 'boyer-moore-horspool', 'longest-palindrome', 'run-length-encoding'],
+  structures: ['stack', 'queue', 'linked-list', 'min-heap'],
+  traversals: ['bfs', 'dfs'],
+  web: ['sql-injection', 'xss', 'csrf', 'buffer-overflow'],
 };
 
 /** The kind of preview each topic has. A topic that is not listed has none yet. */
 export const previewKind: Record<string, PreviewKind> = Object.fromEntries(
-  (Object.keys(kinds) as PreviewKind[]).flatMap((kind) => kinds[kind].map((id) => [id, kind])),
+  Object.keys(kinds).flatMap((kind) => kinds[kind].map((id) => [id, kind])),
 );
 
-const loaders: Record<PreviewKind, () => Promise<{ kit: PreviewKit }>> = {
-  bars: () => import('./bars'),
-  letters: () => import('./letters'),
-  tree: () => import('./tree'),
-};
+const files = import.meta.glob<{ kit: PreviewKit }>(['./kits/*.tsx', '!./kits/*.test.tsx']);
+const loaders: Record<PreviewKind, () => Promise<{ kit: PreviewKit }>> = Object.fromEntries(
+  Object.entries(files).map(([path, load]) => [path.slice('./kits/'.length, -'.tsx'.length), load]),
+);
+/** The kits there are files for. */
+export const kitNames = Object.keys(loaders);
 const loaded = new Map<PreviewKind, Promise<PreviewKit>>();
 
 /** Fetches the drawing code for one kind of preview, once. */

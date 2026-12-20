@@ -1,9 +1,12 @@
 // The preview for the binary search tree: six values inserted by the structure's own steps, each one walking
 // down from the root to its place.
 
-import { bst } from '../structures/bst';
-import { parseOps, type CellState, type Step } from '../structures/types';
-import { sample, type PreviewKit } from './index';
+import { bst } from '../../structures/bst';
+import { parseOps, type CellState, type Step } from '../../structures/types';
+import { sample, type PreviewKit } from '../index';
+
+/** The topics this kit draws. */
+export const ids = ['binary-search-tree'];
 
 export const OPS = 'insert 4, insert 2, insert 6, insert 1, insert 3, insert 5';
 

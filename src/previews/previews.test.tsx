@@ -4,10 +4,12 @@ import { findCipher, defaultKey } from '../ciphers';
 import { HomePage } from '../components/HomePage';
 import { FRAME, HOLD } from '../components/TopicPreview';
 import { topics } from '../topics';
-import { VALUES, TARGET, type BarsFrame } from './bars';
-import { WORD, type LettersFrame } from './letters';
-import { type TreeFrame } from './tree';
-import { MAX_FRAMES, MAX_PLAYING, endTurn, loadPreviewKit, playingNow, previewKind, sample, takeTurn, whenFree } from './index';
+import { VALUES, TARGET, type BarsFrame } from './kits/bars';
+import { WORD, type LettersFrame } from './kits/letters';
+import { type TreeFrame } from './kits/tree';
+import { MAX_FRAMES, MAX_PLAYING, endTurn, kinds, kitNames, loadPreviewKit, playingNow, previewKind, sample, takeTurn, whenFree } from './index';
+
+const kitIds = import.meta.glob<string[]>(['./kits/*.tsx', '!./kits/*.test.tsx'], { import: 'ids', eager: true });
 
 const ids = Object.keys(previewKind);
 const framesOf = async (id: string) => (await loadPreviewKit(previewKind[id])).frames(id)!;
@@ -15,6 +17,20 @@ const framesOf = async (id: string) => (await loadPreviewKit(previewKind[id])).f
 describe('which topics have a preview', () => {
   it('lists only topics that exist', () => {
     for (const id of ids) expect(topics.some((topic) => topic.id === id), id).toBe(true);
+  });
+
+  it('gives every topic a preview, each from one kit', () => {
+    expect(topics.filter((topic) => !previewKind[topic.id]).map((topic) => topic.id)).toEqual([]);
+    expect(Object.values(kinds).flat().length).toBe(ids.length);
+  });
+
+  it('has a file for every kind, and lists the same topics the kit says it draws', () => {
+    expect([...kitNames].sort()).toEqual(Object.keys(kinds).sort());
+    for (const [path, own] of Object.entries(kitIds)) {
+      const name = path.slice('./kits/'.length, -'.tsx'.length);
+      expect(own, `${name} exports its ids`).toBeDefined();
+      expect(kinds[name], name).toEqual(own);
+    }
   });
 
   it.each(ids)('%s: a short run that draws without an error', async (id) => {
@@ -26,6 +42,8 @@ describe('which topics have a preview', () => {
       const html = renderToString(<kit.Picture frame={frame} />);
       expect(html).toContain('<svg');
       expect(html).not.toMatch(/NaN|undefined|Infinity/);
+      // One unit is one pixel, so no text smaller than 7 pixels.
+      for (const [, size] of html.matchAll(/font-size="([\d.]+)"/g)) expect(Number(size)).toBeGreaterThanOrEqual(7);
     }
     // One loop lasts between 2 and 4 seconds.
     const loop = (frames.length - 1) * FRAME + HOLD;

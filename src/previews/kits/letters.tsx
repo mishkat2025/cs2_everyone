@@ -1,9 +1,12 @@
 // The preview for the letter-by-letter ciphers: a short word on top, and under it the letters the cipher's own
 // steps turn it into, one at a time.
 
-import { defaultKey, findCipher } from '../ciphers';
-import type { StripTrace } from '../ciphers/types';
-import type { PreviewKit } from './index';
+import { defaultKey, findCipher } from '../../ciphers';
+import type { StripTrace } from '../../ciphers/types';
+import type { PreviewKit } from '../index';
+
+/** The topics this kit draws. */
+export const ids = ['additive', 'multiplicative', 'affine', 'substitution', 'autokey', 'vigenere'];
 
 export const WORD = 'hello';
 
