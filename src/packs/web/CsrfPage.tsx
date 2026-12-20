@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -41,6 +42,7 @@ import {
 } from './csrf';
 import { csrfPseudocode, csrfSources } from './csrfCode';
 import { CodeCompare, SwitchField } from './shared';
+import { csrfTrace } from './trace';
 
 const PRESETS: { label: string; token: boolean; sameSite: SameSite; method: Method }[] = [
   { label: 'No defence', token: false, sameSite: 'none', method: 'form' },
@@ -330,6 +332,7 @@ export function CsrfPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? csrfTrace(trace) : undefined), [trace]);
   const sources = useMemo(() => csrfSources(token, sameSite), [token, sameSite]);
   const pseudocode = useMemo(() => csrfPseudocode(token, sameSite), [token, sameSite]);
 
@@ -345,6 +348,7 @@ export function CsrfPage() {
         title="Cross-site request forgery"
         aka="CSRF, XSRF, session riding"
         summary="Your browser shows your bank's cookie with every request to the bank, whichever page asked for it. Another site can use that to send a transfer in your name, unless the bank asks for proof the request came from its own page."
+        simplified="The bank, the sites and the money are pretend, and nothing leaves this page. Each request shows only the few headers this lesson needs; a real browser sends many more, and the login, the session store and the token check are cut down to their bare bones."
         stats={[
           { label: 'Named in', value: '2001' },
           { label: 'Weakness', value: 'CWE-352' },
@@ -426,7 +430,7 @@ export function CsrfPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Cross-site request forgery, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             {/* The diagram needs the width of the card. Only on very wide screens is there room for the note beside it. */}
             <div className="grid min-w-0 gap-5 min-[1850px]:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] min-[1850px]:items-start">
@@ -438,6 +442,7 @@ export function CsrfPage() {
                 <div className="lg:min-h-[10rem] xl:min-h-[8.5rem]">
                   <StepNote error={robbed}>{current ? current.note : START_NOTE}</StepNote>
                 </div>
+                {log && <StepLog trace={log} player={player} />}
                 <div className="min-w-0 lg:min-h-[19.5rem]">
                   <Label>{current?.check ? 'The check on this step' : 'The message on this step'}</Label>
                   <Inspector step={current} />

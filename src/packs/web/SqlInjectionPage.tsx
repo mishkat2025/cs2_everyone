@@ -4,6 +4,7 @@
 import { useMemo, useState } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -40,6 +41,7 @@ import {
   type Token,
   type Value,
 } from './sqlInjection';
+import { SQL_START, sqlTrace } from './trace';
 
 const PRESETS = [
   { label: 'A normal login', username: 'alice', password: 'tulip42' },
@@ -49,7 +51,7 @@ const PRESETS = [
   { label: "A name with a quote mark: o'brien", username: "o'brien", password: 'shamrock' },
 ];
 
-const START: SqlStep = { phase: 'build', line: -1, note: '', filled: 0, parsed: false, values: {}, verdicts: [] };
+const START: SqlStep = SQL_START;
 
 const show = (value: Value) => (typeof value === 'string' ? `'${value}'` : String(value));
 
@@ -243,6 +245,7 @@ export function SqlInjectionPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? sqlTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const shown = current ?? START;
@@ -266,6 +269,7 @@ export function SqlInjectionPage() {
         title="SQL injection"
         aka="SQLi"
         summary="A login form that glues what you type into a database query lets you rewrite the query. One quote mark is enough to log in without a password, and one change to the code is enough to stop it."
+        simplified="The database is a small one written for this page: it reads one SELECT with AND, OR, NOT, = and !=, and no real database is ever queried. The passwords are kept readable so the comparisons can be followed; a real site stores only a slow hash of each one."
         stats={[
           { label: 'Known since', value: '1998' },
           { label: 'Weakness', value: 'CWE-89' },
@@ -329,7 +333,7 @@ export function SqlInjectionPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="SQL injection, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout
@@ -388,6 +392,7 @@ export function SqlInjectionPage() {
               <StepNote error={unsafe}>
                 {current ? current.note : 'Press play, or step forward, to watch the server build the query and the database check it against every row.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start xl:grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
                 <CounterRow>
@@ -402,7 +407,7 @@ export function SqlInjectionPage() {
             </SimLayout>
           </div>
         ) : (
-          <p className="m-0 text-base text-ink-2">Shorten the input above to see the steps.</p>
+          <p className="m-0 text-base text-ink-2">Change the input above to see the steps.</p>
         )}
       </Card>
 

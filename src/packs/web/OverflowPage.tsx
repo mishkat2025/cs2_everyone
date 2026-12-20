@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -33,7 +34,6 @@ import {
   RETURN_TO,
   REGION_NAME,
   byteHex,
-  frameLayout,
   hex,
   readAddress,
   runOverflow,
@@ -44,6 +44,7 @@ import {
 } from './overflow';
 import { boundedPseudocode, boundedSources, uncheckedPseudocode, uncheckedSources } from './overflowCode';
 import { CodeCompare, SwitchField } from './shared';
+import { overflowStart, overflowTrace } from './trace';
 
 const PRESETS = [
   { label: 'The right password', input: 'tulip42' },
@@ -226,12 +227,10 @@ export function OverflowPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? overflowTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
-  const start = useMemo<OverflowStep>(() => {
-    const layout = frameLayout(canary);
-    return { phase: 'frame', line: -1, note: '', memory: layout.original, written: layout.original.map(() => false) };
-  }, [canary]);
+  const start = useMemo<OverflowStep>(() => overflowStart(canary), [canary]);
   const shown = current ?? start;
   const done = current?.final === true;
   const outcome = trace?.outcome;
@@ -248,6 +247,7 @@ export function OverflowPage() {
         title="Buffer overflow"
         aka="buffer overrun, stack smashing"
         summary="C copies as many bytes as it is given, even into a buffer too small to hold them. The extra bytes land on whatever sits next to it, including the address the function returns to."
+        simplified="The program and its memory are pretend: the addresses are small and made up so they can be read, and no machine code runs. Randomised addresses and stacks that cannot hold code, which real systems add, are left out of the picture."
         stats={[
           { label: 'Weakness', value: 'CWE-121' },
           { label: 'Famous case', value: 'Morris worm, 1988' },
@@ -317,7 +317,7 @@ export function OverflowPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Buffer overflow, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout
               code={
@@ -336,6 +336,7 @@ export function OverflowPage() {
               </div>
 
               <StepNote error={hijacked}>{current ? current.note : START_NOTE}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
                 <Panel title="The program's code" hint="pretend addresses">

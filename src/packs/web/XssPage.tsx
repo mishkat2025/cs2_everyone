@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -28,6 +29,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { CodeCompare, Reserved, SwitchField, TreeDiagram, clip, type DiagramNode } from './shared';
 import { COOKIE, EVIL, MAX_COMMENT, POLICY, SITE, runXss, visibleText, type Defence, type PageNode, type XssStep, type XssTrace } from './xss';
+import { XSS_START, xssTrace } from './trace';
 import { escapedPseudocode, escapedSources, policyPseudocode, policySources, rawPseudocode, rawSources } from './xssCode';
 
 const PRESETS = [
@@ -38,7 +40,7 @@ const PRESETS = [
   { label: 'A harmless less-than sign', comment: 'True when a < b & b > 2' },
 ];
 
-const START: XssStep = { phase: 'store', line: -1, note: '', built: false, tokensRead: 0, theft: 0, blocked: false };
+const START: XssStep = XSS_START;
 
 /** A box of typed text: the stored comment, the escaped comment. */
 const textBox = 'm-0 rounded-md border px-3 py-2 font-mono text-base font-semibold break-all whitespace-pre-wrap text-ink transition-colors duration-200';
@@ -185,6 +187,7 @@ export function XssPage() {
   const steps = trace?.steps ?? [];
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? xssTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const shown = current ?? START;
@@ -205,6 +208,7 @@ export function XssPage() {
         title="Cross-site scripting"
         aka="XSS"
         summary="A site that pastes a visitor's comment into its own page lets that visitor add to the page. If the comment holds a script, every reader's browser runs it as if the site had written it."
+        simplified="The browser here is a small HTML reader written for this page. It follows the HTML standard for tags, attributes, text, comments, the five escapes, script and paragraphs, and leaves out tables, lists and misnested tags. Nothing you type is put into the real page or run."
         stats={[
           { label: 'Named in', value: '2000' },
           { label: 'Weakness', value: 'CWE-79' },
@@ -263,7 +267,7 @@ export function XssPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Cross-site scripting, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={CODE[defence].sources} pseudocode={CODE[defence].pseudocode} line={shown.line} />}>
@@ -324,6 +328,7 @@ export function XssPage() {
               <StepNote error={stolen}>
                 {current ? current.note : 'Press play, or step forward, to follow the comment from the database into the page and into the browser.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start xl:grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
                 <CounterRow>
