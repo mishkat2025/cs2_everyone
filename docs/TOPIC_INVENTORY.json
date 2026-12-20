@@ -44,8 +44,8 @@
       "partial": 13
     },
     "byStatus": {
-      "not-started": 146,
-      "tested": 3
+      "tested": 36,
+      "not-started": 113
     },
     "withR8Oracle": 37
   },
@@ -339,9 +339,15 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > multiplicative: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > multiplicative: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > multiplicative",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > multiplicative"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -384,9 +390,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > affine: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > affine: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > affine",
+          "src/ciphers/trace.test.ts > known-answer vectors > affine, a = 5 and b = 8: AFFINECIPHER gives IHHWVCSWFRCP",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > affine"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -429,9 +442,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > substitution: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > substitution: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > substitution",
+          "src/ciphers/trace.test.ts > what the traces say > the table cipher reads out the lookup, and one-key ciphers do not repeat the key",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > substitution"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -474,9 +494,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/classical/trace.test.ts > Atbash trace > meets the trace contract on the page default and on ROT13",
+          "src/packs/classical/trace.test.ts > Atbash trace > maps A to Z and Z to A, and every letter to its mirror (checked by an independent formula)",
+          "src/packs/classical/trace.test.ts > Atbash trace > is self-inverse: two passes give the message back, and the trace ends there",
+          "src/packs/classical/trace.test.ts > Atbash trace > reuses each step note as the text of the step",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > atbash has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > hill-cipher has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > enigma has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > vigenere-attack has a labelled region, the step list and the right honest note",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > atbash"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -519,9 +550,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > autokey: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > autokey: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > autokey",
+          "src/ciphers/trace.test.ts > what the traces say > Vigenère and autokey name the key for every letter",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > autokey"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -565,9 +603,18 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > playfair: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > playfair: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > playfair",
+          "src/ciphers/trace.test.ts > known-answer vectors > Playfair, key PLAYFAIREXAMPLE: HIDETHEGOLDINTHETREESTUMP gives BMODZBXDNABEKUDMUIXMMOUVIF",
+          "src/ciphers/trace.test.ts > known-answer vectors > Playfair on an odd-length message: the site adds a bogus z at the end, where many books add x",
+          "src/ciphers/trace.test.ts > what the traces say > Playfair names the rule for each pair and counts the rules",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > playfair"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -610,9 +657,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > vigenere: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > vigenere: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > vigenere",
+          "src/ciphers/trace.test.ts > known-answer vectors > Vigenère, keyword LEMON: ATTACKATDAWN gives LXFOPVEFRNHR",
+          "src/ciphers/trace.test.ts > what the traces say > Vigenère and autokey name the key for every letter",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > vigenere"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -655,9 +710,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/classical/trace.test.ts > Hill cipher trace > meets the trace contract on the page default, a decryption, a 2 by 2 key and a key with no inverse",
+          "src/packs/classical/trace.test.ts > Hill cipher trace > 2 by 2 page key 3 3 2 5: one product by hand, and encrypt then decrypt gives the message back",
+          "src/packs/classical/trace.test.ts > Hill cipher trace > 3 by 3 page default: matches an independent multiplication and decrypts back",
+          "src/packs/classical/trace.test.ts > Hill cipher trace > ends on the generator’s own answer",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > atbash has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > hill-cipher has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > enigma has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > vigenere-attack has a labelled region, the step list and the right honest note",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hill-cipher"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -701,9 +767,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > rail-fence: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > rail-fence: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > rail-fence",
+          "src/ciphers/trace.test.ts > known-answer vectors > rail fence, 3 rails: WEAREDISCOVEREDFLEEATONCE gives WECRLTEERDSOEEFEAOCAIVDEN",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > rail-fence"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -747,9 +820,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > columnar: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > columnar: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > columnar",
+          "src/ciphers/trace.test.ts > what the traces say > the grid view writes every letter, then reads every letter",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > columnar"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -793,9 +873,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > keyed-transposition: the page's default input (encrypt)",
+          "src/ciphers/trace.test.ts > the trace contract, for every cipher > keyed-transposition: the answer sent back the other way (decrypt)",
+          "src/ciphers/trace.test.ts > the last step and the result agree with the cipher's own answer > keyed-transposition",
+          "src/ciphers/trace.test.ts > known-answer vectors > Playfair on an odd-length message: the site adds a bogus z at the end, where many books add x",
+          "src/ciphers/trace.test.ts > what the traces say > the permutation view says which key number moves each letter, and points out the bogus z",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > keyed-transposition"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -838,9 +926,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/classical/trace.test.ts > Enigma trace > meets the trace contract on the page default and on the 1941 army message",
+          "src/packs/classical/trace.test.ts > Enigma trace > gives the published Enigma I test vector AAAAA → BDZGO (rotors I II III, rings AAA, start AAA, reflector B)",
+          "src/packs/classical/trace.test.ts > Enigma trace > gives the published ring-setting vector AAAAA → EWTYX (rotors I II III, rings BBB, start AAA)",
+          "src/packs/classical/trace.test.ts > Enigma trace > decrypts the start of the published 1941 army message to AUFKLXABTEILUNGXVONXKURTINOWAX",
+          "src/packs/classical/trace.test.ts > Enigma trace > agrees with the independent machine on the page default and the presets",
+          "src/packs/classical/trace.test.ts > Enigma trace > same settings decrypt what they encrypt, and no letter ever becomes itself",
+          "src/packs/classical/trace.test.ts > Enigma trace > ends on the generator’s own answer",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > atbash has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > hill-cipher has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > enigma has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > vigenere-attack has a labelled region, the step list and the right honest note",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > enigma"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -882,9 +984,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/stream/trace.test.ts > one-time pad trace > keeps the steps and plays on the player",
+          "src/packs/stream/trace.test.ts > one-time pad trace > counts every bit and ends on the ciphertext the steps made",
+          "src/packs/stream/trace.test.ts > one-time pad trace > XORing the ciphertext with the same pad twice gives the message back",
+          "src/packs/stream/trace.test.ts > one-time pad trace > shows a message and no steps for empty or bad input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > one-time-pad"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -927,9 +1036,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/stream/trace.test.ts > LFSR trace > keeps the steps and plays on the player",
+          "src/packs/stream/trace.test.ts > LFSR trace > the period of the default taps is 2^4 - 1 = 15, as an independent register says",
+          "src/packs/stream/trace.test.ts > LFSR trace > every size of best taps reaches 2^n - 1, and other taps give what the independent register gives",
+          "src/packs/stream/trace.test.ts > LFSR trace > ends on the period and ciphertext the steps made",
+          "src/packs/stream/trace.test.ts > LFSR trace > shows a message and no steps for empty or bad input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > lfsr"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -972,9 +1089,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/stream/trace.test.ts > RC4 trace > keeps the steps and plays on the player",
+          "src/packs/stream/trace.test.ts > RC4 trace > matches RFC 6229: key 01 02 03 04 05 gives keystream b2 39 63 05 f0 3d c0 27",
+          "src/packs/stream/trace.test.ts > RC4 trace > agrees with the independent RC4 at every size",
+          "src/packs/stream/trace.test.ts > RC4 trace > ends on the keystream and ciphertext the steps made",
+          "src/packs/stream/trace.test.ts > RC4 trace > shows a message and no steps for empty or bad input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > rc4"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1016,9 +1141,18 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > keeps the steps and plays on the player",
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > reproduces the RFC 8439 section 2.3.2 block, and Node agrees",
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > reproduces the RFC 8439 section 2.4.2 sunscreen ciphertext, and Node agrees",
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > agrees with Node for the default message and a random-looking key",
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > counts all 80 quarter rounds and 20 rounds by the end",
+          "src/packs/stream/trace.test.ts > ChaCha20 trace > shows a message and no steps for empty or bad input",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > chacha20"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1061,9 +1195,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/block/trace.test.ts > the S-DES trace > keeps the contract on the page default and on a decryption",
+          "src/packs/block/trace.test.ts > the S-DES trace > ends on the answer the cipher itself gives",
+          "src/packs/block/trace.test.ts > the S-DES trace > reads out the bits of every step, without pointing at the picture",
+          "src/packs/block/trace.test.ts > the S-DES trace > matches an independent S-DES on the textbook vectors",
+          "src/packs/block/trace.test.ts > the S-DES trace > agrees with the independent S-DES, and decrypts back, for many keys and blocks",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > s-des"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1105,9 +1247,18 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/block/trace.test.ts > the AES trace > keeps the contract on the page default and on the C.1 example",
+          "src/packs/block/trace.test.ts > the AES trace > ends on the ciphertext the cipher itself gives",
+          "src/packs/block/trace.test.ts > the AES trace > tells every step apart and puts each one in the right part",
+          "src/packs/block/trace.test.ts > the AES trace > gives the FIPS 197 answers, confirmed by Node",
+          "src/packs/block/trace.test.ts > the AES trace > passes through the same state after every stage as an independent AES",
+          "src/packs/block/trace.test.ts > the AES trace > shows the FIPS 197 appendix B states, as worked out independently",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > aes"
+        ],
         "screenshots": [],
         "oracle": "aes128-fips-197-appendix-b"
       },
@@ -1149,9 +1300,15 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/block/trace.test.ts > the block modes trace > keeps the contract in every mode, on the page default and on a short message",
+          "src/packs/block/trace.test.ts > the block modes trace > ends on the ciphertext the mode itself gives, with every block counted",
+          "src/packs/block/trace.test.ts > the block modes trace > gives the same ciphertext as Node for the page default in every mode",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > block-modes"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1194,9 +1351,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/labs/trace.test.ts > RSA > characterization: the classic example keeps its eight step titles and notes",
+          "src/labs/trace.test.ts > RSA > oracle: the textbook example p = 61, q = 53, e = 17 gives n = 3233, d = 2753, and 65 → 2790 → 65",
+          "src/labs/trace.test.ts > RSA > keeps the trace contract on the page default",
+          "src/labs/trace.test.ts > RSA > keeps the trace contract on the classic example",
+          "src/labs/trace.test.ts > RSA > keeps the trace contract on the larger example",
+          "src/labs/trace.test.ts > RSA > says in each step's sentence exactly the page's title and note for that step",
+          "src/labs/trace.test.ts > RSA > ends on the answer the steps worked out: Bob reads the message Alice sent",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > rsa"
+        ],
         "screenshots": [],
         "oracle": "rsa-toy-textbook"
       },
@@ -1239,9 +1406,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/labs/trace.test.ts > Diffie-Hellman > characterization: the default exchange keeps its eight step titles and notes",
+          "src/labs/trace.test.ts > Diffie-Hellman > oracle: p = 23, g = 5, a = 6, b = 15 gives A = 8, B = 19 and the shared key 2 on both sides",
+          "src/labs/trace.test.ts > Diffie-Hellman > keeps the trace contract on the page default",
+          "src/labs/trace.test.ts > Diffie-Hellman > keeps the trace contract on the R8 example",
+          "src/labs/trace.test.ts > Diffie-Hellman > keeps the trace contract on the larger example",
+          "src/labs/trace.test.ts > Diffie-Hellman > says in each step's sentence exactly the page's title and note for that step",
+          "src/labs/trace.test.ts > Diffie-Hellman > ends on the answer the steps worked out: both sides hold the same key, the line never carries it",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > diffie-hellman"
+        ],
         "screenshots": [],
         "oracle": "dh-toy"
       },
@@ -1283,9 +1460,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > ElGamal trace > keeps the contract on the page default and on the tiny preset",
+          "src/packs/publickey/trace.test.ts > ElGamal trace > decrypts the page default back to the message",
+          "src/packs/publickey/trace.test.ts > ElGamal trace > matches a small example worked by hand: p = 23, g = 5, x = 6, m = 10, k = 3",
+          "src/packs/publickey/trace.test.ts > ElGamal trace > ends on the message the generator recovers",
+          "src/packs/publickey/trace.test.ts > ElGamal trace > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > elgamal"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1330,9 +1515,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > keeps the contract when adding, doubling, meeting a mirror image and multiplying",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > keeps every marked point on the curve in every step",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > adds points exactly as the independent formula does, for every pair on y² = x³ + 2x + 2 mod 17",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > multiplies by double-and-add to the same point as repeated independent addition",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > gives the point at infinity for (order of G) × G",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > ends on the generator’s own answer",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > wraps the key exchange card in five steps that end on the shared point",
+          "src/packs/publickey/trace.test.ts > Elliptic curve traces > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > elliptic-curves"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1374,9 +1570,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > Digital signature trace > keeps the contract when delivered unchanged and when the message is changed",
+          "src/packs/publickey/trace.test.ts > Digital signature trace > uses the textbook key p = 61, q = 53, e = 17, d = 2753 and signs the real SHA-256 digest",
+          "src/packs/publickey/trace.test.ts > Digital signature trace > verifies the signed message and rejects it when one digit changes",
+          "src/packs/publickey/trace.test.ts > Digital signature trace > ends on the generator’s own verdict",
+          "src/packs/publickey/trace.test.ts > Digital signature trace > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > digital-signatures"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1418,9 +1622,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > Miller-Rabin trace > keeps the contract on the page default and on a prime",
+          "src/packs/publickey/trace.test.ts > Miller-Rabin trace > finds the Carmichael number 561 composite and 97 prime",
+          "src/packs/publickey/trace.test.ts > Miller-Rabin trace > agrees with trial division for every n from 2 to 2000",
+          "src/packs/publickey/trace.test.ts > Miller-Rabin trace > ends on the generator’s own verdict",
+          "src/packs/publickey/trace.test.ts > Miller-Rabin trace > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > miller-rabin"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1463,9 +1675,16 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > Chinese remainder trace > keeps the contract on the page default and on four congruences",
+          "src/packs/publickey/trace.test.ts > Chinese remainder trace > gives a solution that satisfies every congruence and is the only one below the product",
+          "src/packs/publickey/trace.test.ts > Chinese remainder trace > ends on the generator’s own answer",
+          "src/packs/publickey/trace.test.ts > Chinese remainder trace > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > chinese-remainder"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1508,9 +1727,17 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/publickey/trace.test.ts > Shamir secret sharing trace > keeps the contract on the page default and when too few shares come together",
+          "src/packs/publickey/trace.test.ts > Shamir secret sharing trace > rebuilds the secret from any k shares by independent Lagrange interpolation",
+          "src/packs/publickey/trace.test.ts > Shamir secret sharing trace > does not let k − 1 shares fix the secret",
+          "src/packs/publickey/trace.test.ts > Shamir secret sharing trace > ends on the generator’s own answer",
+          "src/packs/publickey/trace.test.ts > Shamir secret sharing trace > rejects empty and invalid input with a readable message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > secret-sharing"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1553,9 +1780,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/labs/trace.test.ts > SHA-256 > oracle: the R8 vectors for \"\" and \"abc\"",
+          "src/labs/trace.test.ts > SHA-256 > oracle: a two-block message and a multi-byte one match Node's createHash('sha256')",
+          "src/labs/trace.test.ts > SHA-256 > keeps the trace contract on the page default",
+          "src/labs/trace.test.ts > SHA-256 > keeps the trace contract on the empty message",
+          "src/labs/trace.test.ts > SHA-256 > keeps the trace contract on a two-block message",
+          "src/labs/trace.test.ts > SHA-256 > ends on the digest the rounds worked out",
+          "src/labs/trace.test.ts > SHA-256 > names in each round's sentence the new a and e that round's picture shows, and the W and K it mixes in",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sha-256"
+        ],
         "screenshots": [],
         "oracle": "sha256-fips-180-4"
       },
@@ -1597,9 +1834,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/integrity/trace.test.ts > hmac trace > keeps the contract: default",
+          "src/packs/integrity/trace.test.ts > hmac trace > keeps the contract: tampered",
+          "src/packs/integrity/trace.test.ts > hmac trace > keeps the contract: long key",
+          "src/packs/integrity/trace.test.ts > hmac trace > RFC 4231 test case 2, confirmed with WebCrypto HMAC",
+          "src/packs/integrity/trace.test.ts > hmac trace > the default tag and the long-key tag match WebCrypto HMAC",
+          "src/packs/integrity/trace.test.ts > hmac trace > the result is the generator's own answer",
+          "src/packs/integrity/trace.test.ts > hmac trace > empty input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hmac"
+        ],
         "screenshots": [],
         "oracle": "hmac-sha256-rfc-4231-case-2"
       },
@@ -1642,9 +1889,19 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > keeps the contract: default",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > keeps the contract: changed leaf",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > keeps the contract: five leaves",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > the root of the page default matches an independent RFC 6962 computation with WebCrypto SHA-256",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > the root matches the independent computation for 4 to 8 leaves",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > the result is the generator's own answer",
+          "src/packs/integrity/trace.test.ts > merkle-tree trace > empty input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > merkle-tree"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1687,9 +1944,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/classical/trace.test.ts > Breaking Vigenère trace > meets the trace contract on the page preset and on another key",
+          "src/packs/classical/trace.test.ts > Breaking Vigenère trace > on the page preset, recovers the key that made the ciphertext",
+          "src/packs/classical/trace.test.ts > Breaking Vigenère trace > ends on the generator’s own answer",
+          "src/packs/classical/trace.test.ts > Breaking Vigenère trace > says so honestly when the \"too short\" preset defeats it, and gives an error and no trace below 60 letters",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > atbash has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > hill-cipher has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > enigma has a labelled region, the step list and the right honest note",
+          "src/packs/classical/trace.test.ts > classical pages show the steps as text > vigenere-attack has a labelled region, the step list and the right honest note",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > vigenere-attack"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1732,9 +2000,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > keeps the contract: 12 bits, seed 22",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > keeps the contract: 8 bits, seed 3",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > keeps the contract: 16 bits, seed 10",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > the collision is real: 12 bits, seed 22, checked with WebCrypto SHA-256",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > the collision is real: 8 bits, seed 3, checked with WebCrypto SHA-256",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > the collision is real: 16 bits, seed 10, checked with WebCrypto SHA-256",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > the result is the generator's own answer",
+          "src/packs/integrity/trace.test.ts > birthday-attack trace > invalid input gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > birthday-attack"
+        ],
         "screenshots": [],
         "oracle": null
       },
@@ -1776,9 +2055,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/integrity/trace.test.ts > length-extension trace > keeps the contract: default",
+          "src/packs/integrity/trace.test.ts > length-extension trace > keeps the contract: HMAC",
+          "src/packs/integrity/trace.test.ts > length-extension trace > keeps the contract: wrong guess",
+          "src/packs/integrity/trace.test.ts > length-extension trace > the forged tag equals the real SHA-256 of secret + message + padding + extra (WebCrypto)",
+          "src/packs/integrity/trace.test.ts > length-extension trace > the tag the attacker starts from is the real SHA-256 of secret + message (WebCrypto)",
+          "src/packs/integrity/trace.test.ts > length-extension trace > against HMAC the forged tag is not the real HMAC of the forged message (WebCrypto)",
+          "src/packs/integrity/trace.test.ts > length-extension trace > the result is the generator's own answer",
+          "src/packs/integrity/trace.test.ts > length-extension trace > empty and invalid input give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > length-extension"
+        ],
         "screenshots": [],
         "oracle": null
       },

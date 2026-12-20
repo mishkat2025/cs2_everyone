@@ -130,3 +130,29 @@ Format in `docs/spec/R9-decision-log.md`.
 > one kit per topic pack in `src/previews/kits/`, drawn with the shared pieces in `src/previews/parts.tsx`, and
 > the list of which kit draws which topic in `src/previews/index.ts`. A kit fetches the step code it needs
 > (5 to 19 KB gz each) only when its first row comes into view.
+
+> **ADR-011 — Cryptography stage: steps as text, oracle tests and a "simplified" note** · 2026-12-21 ·
+> accepted (agent decision; the owner said "yes, go on" to S5)
+> **Context:** S5 asks every cryptography topic to reach its target level, with known-answer tests and an
+> honest statement of what each toy demonstration simplifies. All 34 topics were already interactive (L3).
+> **Decision:** (1) Every cryptography page shows "All N steps as text" under its explanation, from one adapter
+> per pack (`src/ciphers/trace.ts`, `src/packs/*/trace.ts`, `src/labs/trace.ts`) that wraps the steps the page
+> already plays, checked by the shared `src/engine/contract.ts`. Cards that are sliders or charts, not step
+> lists, get none. (2) `PageHeader` has an optional `simplified` sentence, shown as "Simplified for learning."
+> under the summary; 22 pages use it (toy primes, small registers, cut-down hashes, one block only, and so on).
+> Pages that run the real method at full size have none: the classical ciphers, Enigma, SHA-256, Merkle tree.
+> (3) Known-answer tests from R8 (RSA, Diffie-Hellman, SHA-256, AES-128 FIPS-197, HMAC RFC 4231) plus published
+> vectors where they exist (ChaCha20 RFC 8439, RC4 RFC 6229, Enigma, Vigenère, Playfair, rail fence, affine),
+> cross-checked with Node's crypto module or an independent calculation written in the test. No vector
+> disagreed with the site.
+> **Adapter path, not a rewrite:** the RSA and Diffie-Hellman pages built their steps as JSX inside the page.
+> Their titles, notes and board data moved to `src/labs/steps.ts` so the text version can read them; the pages
+> still draw the same. A one-off test rendered the old and new boards, workings and stage rails at every step
+> for three inputs each and found them identical.
+> **Consequences:** 33 more topics at `tested` (36 of 149). Not changed, for the owner to decide (existing
+> educational text): ChaCha20 "leaks nothing through timing" and "the addition makes that impossible" (both
+> overclaim); SHA-256 header "cannot be run backwards" (the page body says "no practical way"); the length
+> extension summary says "sign" for a keyed hash; the signature verdict says the signature "unlocks" the digest;
+> birthday and length-extension attacks sit in the group "Breaking ciphers" though they attack hashes; the block
+> modes CBC note calls the IV random while the page default is fixed; on the cipher pages a message error says
+> "Fix the key above"; on RSA and Diffie-Hellman an empty field is read as 0.
