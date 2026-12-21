@@ -131,7 +131,7 @@ function LiveBoard() {
           type="button"
           onClick={() => setPlaying(!playing)}
           aria-label={playing ? 'Pause the animation' : 'Play the animation'}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-raised text-ink transition-[border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted active:scale-[0.96] active:duration-(--duration-instant)"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-raised pointer-coarse:h-11 pointer-coarse:w-11 text-ink transition-[border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted active:scale-[0.96] active:duration-(--duration-instant)"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
