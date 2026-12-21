@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { MAX_EDIT, editPseudocode, runEditDistance, type Edit, type EditKind, ty
 import { editSources } from './editDistanceCode';
 import { parseWord } from './parse';
 import { Board, PresetRow, TableLegend } from './parts';
+import { editTrace } from './trace';
 
 export const EDIT_SUMMARY =
   'Count the fewest one-letter inserts, deletes and replacements that turn one word into another. Spell checkers use it to suggest the word you meant.';
@@ -83,6 +85,8 @@ export function EditDistancePage() {
   const trace = useMemo(() => (a.value && b.value ? runEditDistance(a.value, b.value) : undefined), [a.value, b.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? editTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -100,6 +104,9 @@ export function EditDistancePage() {
         summary={EDIT_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(m × n)' },
+          { label: 'Best, average, worst', value: 'all O(m × n)' },
+          { label: 'Extra memory', value: 'O(m × n)' },
+          { label: 'm, n', value: 'letters in each word' },
           { label: 'Edits', value: 'insert, delete, replace' },
           { label: 'Described', value: '1965, Levenshtein' },
           { label: 'Used in', value: 'spell checkers, DNA' },
@@ -130,7 +137,7 @@ export function EditDistancePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Edit distance, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={editSources} pseudocode={editPseudocode} line={current ? current.line : -1} />}>
               <Board caption={`Cell (i, j) holds the fewest edits that turn the first i letters of ${trace.a} into the first j letters of ${trace.b}. The small arrows point to the cells that give that number: diagonal for keep or replace, up for delete, left for insert.`}>
@@ -149,6 +156,7 @@ export function EditDistancePage() {
               </Board>
 
               <StepNote>{current ? current.note : `Press play to work out, cell by cell, how many edits turn ${trace.a} into ${trace.b}.`}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Cells worked out" value={`${Math.max(0, Math.min(player.step - 2, trace.a.length * trace.b.length))} of ${trace.a.length * trace.b.length}`} />

@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_LCS, lcsPseudocode, runLcs, type LcsStep } from './lcs';
 import { lcsSources } from './lcsCode';
 import { parseWord } from './parse';
 import { Board, Box, PresetRow, TableLegend } from './parts';
+import { lcsTrace } from './trace';
 
 export const LCS_SUMMARY =
   'Find the longest run of letters that two words share in the same order, gaps allowed. It is the idea behind tools that compare files and line up DNA.';
@@ -40,6 +42,8 @@ export function LcsPage() {
   const trace = useMemo(() => (a.value && b.value ? runLcs(a.value, b.value) : undefined), [a.value, b.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? lcsTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -54,6 +58,8 @@ export function LcsPage() {
         summary={LCS_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(m × n)' },
+          { label: 'Best, average, worst', value: 'all O(m × n)' },
+          { label: 'm, n', value: 'letters in each word' },
           { label: 'Table', value: '(m+1) × (n+1)' },
           { label: 'Trying every subsequence', value: 'O(2ᵐ × n)' },
           { label: 'Used in', value: 'diff, git, DNA' },
@@ -84,7 +90,7 @@ export function LcsPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Longest common subsequence, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={lcsSources} pseudocode={lcsPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Cell (i, j) holds the length of the longest common subsequence of the first i letters down the side and the first j letters along the top. The small arrow points to where its value came from.">
@@ -105,6 +111,7 @@ export function LcsPage() {
               <StepNote>
                 {current ? current.note : `Press play to fill the table for ${trace.a} and ${trace.b}, one cell at a time, row by row.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Cells worked out" value={`${Math.min(player.step > 0 ? player.step - 1 : 0, trace.a.length * trace.b.length)} of ${trace.a.length * trace.b.length}`} />

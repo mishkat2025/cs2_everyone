@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -28,6 +29,7 @@ import { MAX_FIB, fibPseudocode, memoCalls, recursionCalls, runFib, tableAdditio
 import { fibSources } from './fibonacciCode';
 import { parseWhole } from './parse';
 import { Board, Box, PresetRow, TableLegend } from './parts';
+import { fibTrace } from './trace';
 
 export const FIB_SUMMARY =
   'Work out Fibonacci numbers by plain recursion, by recursion with a memo, and by filling a table. The same answer, but the call counts differ enormously.';
@@ -177,6 +179,8 @@ export function FibonacciPage() {
   const trace = useMemo(() => (parsed.value === undefined ? undefined : runFib(parsed.value, method)), [parsed.value, method]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? fibTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -205,6 +209,9 @@ export function FibonacciPage() {
           { label: 'With a memo', value: 'O(n)' },
           { label: 'Bottom-up table', value: 'O(n)' },
           { label: 'fib(n)', value: 'fib(n−1) + fib(n−2)' },
+          { label: 'Best, average, worst', value: 'the same for a given n' },
+          { label: 'Extra memory', value: 'O(n) each way' },
+          { label: 'Assumes', value: 'one addition is O(1)' },
         ]}
       />
 
@@ -252,7 +259,7 @@ export function FibonacciPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Fibonacci three ways, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={fibSources[method]} pseudocode={fibPseudocode[method]} line={current ? current.line : -1} />}>
               {method === 'table' ? (
@@ -272,6 +279,7 @@ export function FibonacciPage() {
               )}
 
               <StepNote>{current ? current.note : intro}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Calls" value={current?.calls ?? 0} />

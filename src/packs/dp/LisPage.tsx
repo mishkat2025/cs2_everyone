@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -14,6 +15,7 @@ import { lisSources } from './lisCode';
 import { parseNumbers } from './parse';
 import { Board, Box, PresetRow, TableLegend } from './parts';
 import type { Cell } from './table';
+import { lisTrace } from './trace';
 
 export const LIS_SUMMARY =
   'Find the longest run of values that keep rising, picked from a list in order but not necessarily side by side. Each position learns from every earlier one.';
@@ -112,6 +114,8 @@ export function LisPage() {
   const trace = useMemo(() => (parsed.value ? runLis(parsed.value) : undefined), [parsed.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? lisTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -138,6 +142,8 @@ export function LisPage() {
         summary={LIS_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(n²)' },
+          { label: 'Best, average, worst', value: 'all O(n²)' },
+          { label: 'n', value: 'values in the list' },
           { label: 'Extra memory', value: 'O(n)' },
           { label: 'Faster way', value: 'O(n log n)' },
           { label: 'Rising', value: 'strictly' },
@@ -170,7 +176,7 @@ export function LisPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Longest increasing subsequence, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={lisSources} pseudocode={lisPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Under each bar, length is the longest rising run that ends with that value, and after is the position of the value before it in that run. The grey lines join each value to the one it comes after.">
@@ -195,6 +201,7 @@ export function LisPage() {
               </Board>
 
               <StepNote>{current ? current.note : 'Press play. Each position looks back at every earlier one to find the longest rising run it can end.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Comparisons" value={`${comparisons} of ${(n * (n - 1)) / 2}`} />

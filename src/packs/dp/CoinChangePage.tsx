@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, TextField, cx, inputClass } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { DpTable } from './DpTable';
 import { parseNumbers, parseWhole } from './parse';
 import { Board, Box, PresetRow, TableLegend, type BoxTone } from './parts';
 import { show } from './table';
+import { coinTrace } from './trace';
 
 export const COIN_SUMMARY =
   'Find the fewest coins that add up to an amount. Always grabbing the biggest coin can fail; a table of every smaller amount never does.';
@@ -53,6 +55,8 @@ export function CoinChangePage() {
   const trace = useMemo(() => (coins.value && amount.value !== undefined ? runCoinChange(coins.value, amount.value) : undefined), [coins.value, amount.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? coinTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -81,6 +85,8 @@ export function CoinChangePage() {
         summary={COIN_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(A × k)' },
+          { label: 'Best, average, worst', value: 'all O(A × k)' },
+          { label: 'A, k', value: 'amount, number of coin values' },
           { label: 'Table', value: 'A + 1 cells' },
           { label: 'Coins', value: 'as many of each as needed' },
           { label: 'Greedy', value: 'can be wrong' },
@@ -120,7 +126,7 @@ export function CoinChangePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Coin change, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={coinSources} pseudocode={coinPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Each cell is the fewest coins that make its amount, and ∞ means it cannot be made yet. The small +c is the last coin used. An arc joins an amount to the smaller amount left after one coin.">
@@ -140,6 +146,7 @@ export function CoinChangePage() {
               </Board>
 
               <StepNote>{current ? current.note : `Press play to work out the fewest coins for every amount from 0 up to ${trace.amount}.`}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Amounts finished" value={`${current?.settled ?? 0} of ${trace.amount}`} />

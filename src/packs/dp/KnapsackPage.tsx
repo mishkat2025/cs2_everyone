@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, TextField, cx, inputClass } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -24,6 +25,7 @@ import {
 import { knapsackSources } from './knapsackCode';
 import { parseNumbers, parseWhole } from './parse';
 import { Board, Box, PresetRow, TableLegend } from './parts';
+import { knapsackTrace } from './trace';
 
 export const KNAPSACK_SUMMARY =
   'Choose items to fill a bag that holds a limited weight, so their total value is as large as possible. Each item goes in whole or not at all.';
@@ -75,6 +77,8 @@ export function KnapsackPage() {
   const trace = useMemo(() => (items && capacity.value !== undefined ? runKnapsack(items, capacity.value) : undefined), [items, capacity.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  // The text version of the same steps the player plays.
+  const log = useMemo(() => (trace ? knapsackTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -100,6 +104,8 @@ export function KnapsackPage() {
         summary={KNAPSACK_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(n × W)' },
+          { label: 'Best, average, worst', value: 'all O(n × W)' },
+          { label: 'n, W', value: 'items, capacity' },
           { label: 'Table', value: '(n+1) × (W+1)' },
           { label: 'Trying every choice', value: 'O(2ⁿ)' },
           { label: 'Each item', value: 'take or skip' },
@@ -141,7 +147,7 @@ export function KnapsackPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="0/1 knapsack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={knapsackSources} pseudocode={knapsackPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Row i allows only the first i items; column c is the weight the bag can hold. Each cell is the best total value possible. A small up arrow means the row's item was skipped and the value copied from above; take means the item was taken, on top of the best for the weight left over.">
@@ -162,6 +168,7 @@ export function KnapsackPage() {
               </Board>
 
               <StepNote>{current ? current.note : 'Press play to fill the table row by row: first with item A alone, then A and B, and so on.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Cells worked out" value={`${Math.max(0, Math.min(player.step - 1, cellCount))} of ${cellCount}`} />
