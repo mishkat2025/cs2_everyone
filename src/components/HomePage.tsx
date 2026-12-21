@@ -168,6 +168,8 @@ function AreaIntro({ area }: { area: Area }) {
 /** One area's topics, group by group. */
 function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) {
   const sections = sectionsFor(area.id);
+  // On an area page there is no area heading, so the group headings sit straight under the page title.
+  const GroupHeading = withHeading ? 'h3' : 'h2';
   return (
     <section data-area={area.id} aria-label={area.name}>
       {withHeading && (
@@ -190,7 +192,7 @@ function Catalogue({ area, withHeading }: { area: Area; withHeading: boolean }) 
         >
           <div className="flex items-start gap-3 lg:flex-col">
             <GroupGlyph group={section.title} />
-            <h3 className="m-0 text-lg leading-snug font-bold text-ink">{section.title}</h3>
+            <GroupHeading className="m-0 text-lg leading-snug font-bold text-ink">{section.title}</GroupHeading>
           </div>
           <ul className="m-0 grid list-none gap-x-6 gap-y-1 p-0 sm:grid-cols-2 2xl:grid-cols-3">
             {section.items.map((topic) => (
