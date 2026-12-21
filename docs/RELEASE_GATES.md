@@ -154,3 +154,9 @@ Each needs the owner's written word, recorded in `docs/DECISIONS.md`, or the wor
 8. **H — No wrangler dry run;** the first real Cloudflare build of this code is the merge itself. The restore
    point is `main` at `912c1f3` (local tag `pre-motion-baseline`), so a bad deploy can be undone by reverting the
    merge on `main`.
+
+## Owner decision (2026-12-21)
+
+After reading the gate summary, the owner replied "Merge and go live". This is recorded as accepting all eight
+exceptions above so the release can go ahead. It does **not** record the explanation review (D) as done, so every
+topic stays `tested`, not `verified`, until that review happens. `motion-program` was then merged into `main`.

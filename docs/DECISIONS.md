@@ -335,3 +335,12 @@ Format in `docs/spec/R9-decision-log.md`.
 > missing, and is kept so the report can be rebuilt after the owner's review moves topics to `verified`.
 > **Consequences:** the program is "ready for owner review", not complete. Eight exceptions are listed at the end
 > of `docs/RELEASE_GATES.md` for the owner to accept or reject before merging to `main`.
+
+## ADR-017: Release approved by the owner
+
+- **Date:** 2026-12-21
+- **Decision:** The owner approved the merge of `motion-program` into `main` ("Merge and go live") after reading
+  the gate summary. That approval is taken as accepting the eight exceptions in `docs/RELEASE_GATES.md`.
+- **Not implied:** the explanation review (gate D) and a screen-reader check are still not done, so no topic is
+  `verified`. They stay open in `docs/KNOWN_LIMITATIONS.md`.
+- **Rollback:** reverting the merge on `main` returns the site to `912c1f3` (tag `pre-motion-baseline`).
