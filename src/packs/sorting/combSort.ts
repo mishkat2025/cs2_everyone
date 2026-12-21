@@ -83,7 +83,7 @@ export const combSort: Algorithm = {
   summary:
     'Bubble sort with a gap. It compares values far apart first and divides the gap by 1.3 each pass, which clears out the small values that bubble sort leaves stuck near the end.',
   // No average has been proved. Measured on random input it grows like n log n.
-  complexity: { best: 'O(n log n)', average: 'About n log n', worst: 'O(n²)', space: 'O(1)' },
+  complexity: { best: 'O(n log n)', average: 'About n log n', worst: 'O(n²)', space: 'O(1)', n: 'number of values' },
   stable: false,
   defaultValues: '71, 34, 56, 8, 45, 67, 23, 91, 12, 5',
   presets: [

@@ -137,7 +137,8 @@ export const bucketSort: DistributionSort = {
   group: 'Sorting',
   summary:
     'Scatter the values into buckets that each cover a range, sort each small bucket, then read the buckets back in order. It is fast when the values are spread evenly.',
-  complexity: { best: 'O(n + k)', average: 'O(n + k)', worst: 'O(n²)', space: 'O(n + k)' },
+  complexity: { best: 'O(n + k)', average: 'O(n + k)', worst: 'O(n²)', space: 'O(n + k)', n: 'number of values' },
+  where: 'k = buckets',
   stable: true,
   defaultValues: '42, 7, 93, 61, 28, 55, 19, 84, 47, 70, 33, 12',
   limits: { count: 12, max: LIMIT - 1 },

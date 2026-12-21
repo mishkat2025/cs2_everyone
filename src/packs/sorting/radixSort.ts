@@ -110,7 +110,8 @@ export const radixSort: DistributionSort = {
   group: 'Sorting',
   summary:
     'Sorts numbers one digit at a time, starting with the last digit. Each pass deals the values into ten buckets and collects them again, and no two values are ever compared.',
-  complexity: { best: 'O(d · (n + 10))', average: 'O(d · (n + 10))', worst: 'O(d · (n + 10))', space: 'O(n + 10)' },
+  complexity: { best: 'O(d · (n + 10))', average: 'O(d · (n + 10))', worst: 'O(d · (n + 10))', space: 'O(n + 10)', n: 'number of values' },
+  where: 'd = digits of largest',
   stable: true,
   defaultValues: '170, 45, 75, 90, 802, 24, 2, 66',
   limits: { count: 10, max: 999 },

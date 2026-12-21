@@ -112,7 +112,7 @@ export const shellSort: Algorithm = {
   summary:
     'Insertion sort is slow because a value moves one place at a time. Shell sort first sorts values that are a wide gap apart, then shrinks the gap until it is 1.',
   // With halving gaps nobody has proved an average; on random input it measures about n^1.25.
-  complexity: { best: 'O(n log n)', average: 'Depends on gaps', worst: 'O(n²)', space: 'O(1)' },
+  complexity: { best: 'O(n log n)', average: 'Depends on gaps', worst: 'O(n²)', space: 'O(1)', n: 'number of values' },
   stable: false,
   defaultValues: '62, 83, 18, 53, 7, 17, 95, 86, 47, 69, 25, 28',
   presets: [

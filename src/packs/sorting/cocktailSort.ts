@@ -108,7 +108,7 @@ export const cocktailSort: Algorithm = {
   group: 'Sorting',
   summary:
     'Bubble sort that sweeps both ways. A sweep to the right carries the largest value to the back, then a sweep to the left carries the smallest to the front.',
-  complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+  complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', n: 'number of values' },
   stable: true,
   defaultValues: '34, 67, 12, 91, 56, 23, 78, 45, 5',
   presets: [

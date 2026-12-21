@@ -5,6 +5,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -24,24 +25,8 @@ import {
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
-import { parseValues, type BucketView, type CardView, type CountView, type DistStep, type DistributionSort, type Mark } from './distribution';
-
-/** The picture before the first step: every card in the array, nothing counted, nothing highlighted. */
-function startOf(first: DistStep): DistStep {
-  return {
-    ...first,
-    array: first.array.map((card) => card && { ...card, mark: 'idle' as const }),
-    pointers: {},
-    outputPointers: undefined,
-    counts: first.counts && { ...first.counts, blank: true },
-    buckets: first.buckets?.map((bucket) => ({ ...bucket, mark: 'idle' as const })),
-    place: undefined,
-    note: '',
-    line: -1,
-    comparisons: 0,
-    moves: 0,
-  };
-}
+import { parseValues, startOf, type BucketView, type CardView, type CountView, type DistStep, type DistributionSort, type Mark } from './distribution';
+import { distributionTrace } from './trace';
 
 export function DistributionPage({ sort }: { sort: DistributionSort }) {
   const [text, setText] = useState(sort.defaultValues);
@@ -62,6 +47,8 @@ export function DistributionPage({ sort }: { sort: DistributionSort }) {
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const shown = current ?? (steps.length > 0 ? startOf(steps[0]) : undefined);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const trace = useMemo(() => (values && steps.length > 0 ? distributionTrace(sort, values, steps, option) : undefined), [sort, values, steps, option]);
   // The buckets are drawn tall enough for the fullest moment of the whole run, so the picture never jumps.
   const deepest = useMemo(() => Math.max(0, ...steps.flatMap((step) => (step.buckets ?? []).map((bucket) => bucket.cards.length))), [steps]);
 
@@ -70,7 +57,9 @@ export function DistributionPage({ sort }: { sort: DistributionSort }) {
     { label: 'Average', value: sort.complexity.average },
     { label: 'Worst', value: sort.complexity.worst },
     { label: 'Extra memory', value: sort.complexity.space },
+    ...(sort.complexity.n === undefined ? [] : [{ label: 'n', value: sort.complexity.n }]),
     { label: 'Stable', value: sort.stable ? 'Yes' : 'No' },
+    ...(sort.where ? [{ label: 'Where', value: sort.where }] : []),
   ];
   const fact = values ? sort.fact(values, option) : undefined;
 
@@ -133,12 +122,13 @@ export function DistributionPage({ sort }: { sort: DistributionSort }) {
         }
       >
         {values && shown ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${sort.name}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={sort.sources} pseudocode={sort.pseudocode} line={current ? current.line : -1} />}>
               <Picture step={shown} sort={sort} deepest={deepest} />
               <StepNote>{current ? current.note : 'Press play, or step forward, to watch every value find its place.'}</StepNote>
+              {trace && <StepLog trace={trace} player={player} />}
               <CounterRow>
                 <Counter label="Comparisons" value={shown.comparisons} />
                 <Counter label="Values moved" value={shown.moves} />

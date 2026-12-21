@@ -103,7 +103,8 @@ export const countingSort: DistributionSort = {
   group: 'Sorting',
   summary:
     'Sorts small whole numbers without comparing them. It counts how often each value appears, turns the counts into positions and drops every value straight into its place.',
-  complexity: { best: 'O(n + k)', average: 'O(n + k)', worst: 'O(n + k)', space: 'O(n + k)' },
+  complexity: { best: 'O(n + k)', average: 'O(n + k)', worst: 'O(n + k)', space: 'O(n + k)', n: 'number of values' },
+  where: 'k = largest value',
   stable: true,
   defaultValues: '3, 1, 4, 1, 5, 2, 3, 0, 3, 1',
   limits: { count: 12, max: 15 },

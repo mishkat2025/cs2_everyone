@@ -75,6 +75,8 @@ export interface DistributionSort {
   group: 'Sorting';
   summary: string;
   complexity: Complexity;
+  /** What the letters in the running times stand for, for example "k = largest value". Shown beside them. */
+  where?: string;
   stable: boolean;
   howItWorks: string[];
   pseudocode: string[];
@@ -185,6 +187,23 @@ export function createWorld(input: number[]) {
 }
 
 export type World = ReturnType<typeof createWorld>;
+
+/** The picture before the first step: every card in the array, nothing counted, nothing highlighted. */
+export function startOf(first: DistStep): DistStep {
+  return {
+    ...first,
+    array: first.array.map((card) => card && { ...card, mark: 'idle' as const }),
+    pointers: {},
+    outputPointers: undefined,
+    counts: first.counts && { ...first.counts, blank: true },
+    buckets: first.buckets?.map((bucket) => ({ ...bucket, mark: 'idle' as const })),
+    place: undefined,
+    note: '',
+    line: -1,
+    comparisons: 0,
+    moves: 0,
+  };
+}
 
 /** A card as the picture labels it: "7", or "7a" when the value appears more than once. */
 export const cardName = (card: Card) => `${card.value}${card.tag ?? ''}`;
