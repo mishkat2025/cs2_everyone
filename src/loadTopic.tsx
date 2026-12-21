@@ -132,9 +132,9 @@ export function TopicView({ topic }: { topic: CatalogEntry }) {
     );
   }
 
-  // Tall enough that the links under the page do not jump up and then back down.
+  // A screen tall, so the links under the page start out of view and do not jump when the page arrives.
   return (
-    <div role="status" className="min-h-[70vh]">
+    <div role="status" className="min-h-screen">
       <h1 className="mt-3 mb-0 text-4xl leading-[1.05] font-extrabold tracking-tight text-ink sm:text-5xl">{topic.name}</h1>
       <p className="mt-4 mb-0 max-w-[68ch] text-lg leading-relaxed text-ink-2">{topic.summary}</p>
       <p className="mt-6 mb-0 text-base text-muted">Loading the simulation…</p>
