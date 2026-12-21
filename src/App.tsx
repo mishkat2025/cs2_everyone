@@ -137,10 +137,12 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
   const nextMotion = motionPreferences[(motionPreferences.indexOf(motion) + 1) % motionPreferences.length];
   const motionName = { full: 'Full', reduced: 'Reduced', off: 'Off' };
 
+  // On a touch screen the top bar's buttons are at least 44 pixels, so a finger can hit them.
+  const touch = 'pointer-coarse:h-11 pointer-coarse:min-w-11';
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-header/90 backdrop-blur-md">
       <div className="flex items-center gap-3 px-4 pt-3 sm:px-8 lg:hidden">
-        <Button onClick={onMenu} label="Open the list of topics">
+        <Button className={touch} onClick={onMenu} label="Open the list of topics">
           <MenuIcon />
         </Button>
         <Logo />
@@ -170,20 +172,21 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
             onClick={onSearch}
             // On phones only the icon shows, so the name has to be given here.
             aria-label="Find a topic (Ctrl K)"
-            className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 text-sm text-muted transition-[color,border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted hover:text-ink active:scale-[0.97] active:duration-(--duration-instant)"
+            className="flex h-9 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 pointer-coarse:h-11 pointer-coarse:min-w-11 text-sm text-muted transition-[color,border-color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:border-muted hover:text-ink active:scale-[0.97] active:duration-(--duration-instant)"
           >
             <SearchIcon />
             <span className="hidden sm:inline">Find a topic</span>
             <kbd className="hidden rounded border border-line-strong px-1.5 font-mono text-xs text-muted md:inline">Ctrl K</kbd>
           </button>
           <Button
+            className={touch}
             onClick={() => setMotionPreference(nextMotion)}
             label={`Motion: ${motionName[motion].toLowerCase()}. Switch to ${motionName[nextMotion].toLowerCase()}`}
           >
             <MotionIcon level={motion} />
             <span className="hidden xl:inline">Motion: {motionName[motion]}</span>
           </Button>
-          <Button onClick={toggleTheme} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}>
+          <Button className={touch} onClick={toggleTheme} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}>
             {dark ? <SunIcon /> : <MoonIcon />}
           </Button>
         </div>
