@@ -12,8 +12,9 @@ export function PlayerControls({ player }: { player: Player }) {
   const { step, total, playing } = player;
   const empty = total === 0;
 
-  // With the focus on one of the buttons: Home goes back to the start, minus and plus change the speed.
-  // (The arrow keys and space work anywhere on the page: see usePlayerKeys.)
+  // With the focus on one of the buttons: Home goes back to the start, the arrow keys step, minus and plus change
+  // the speed.
+  // (Away from the controls, the arrow keys and space work anywhere on the page: see usePlayerKeys.)
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     // The slider and the speed list use these keys themselves.
@@ -21,6 +22,13 @@ export function PlayerControls({ player }: { player: Player }) {
     if (event.key === 'Home') {
       event.preventDefault();
       player.reset();
+    } else if (event.key === 'ArrowRight') {
+      // The page-wide arrow keys skip buttons, so they are handled here for these ones, for this player only.
+      event.preventDefault();
+      player.next();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      player.previous();
     } else if (event.key === '-') player.changeSpeed(-1);
     else if (event.key === '+' || event.key === '=') player.changeSpeed(1);
   };
