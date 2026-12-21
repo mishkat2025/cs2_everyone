@@ -5,8 +5,10 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S8 — Algorithms program. **Phase:** work done, checked, committed and pushed. Waiting for the
-  owner's review of the cryptography, security, data-structure and algorithm explanations (S5 to S8 exit gates).
+- **Session:** S10 — Hardening. **Phase:** audits done, ten fixes committed and pushed. Record in
+  `docs/HARDENING.md`, decisions in ADR-015. Still waiting for the owner's review of the explanations (S5 to S8
+  exit gates).
+- S8 (algorithms): pushed on 2026-12-21.
 - S9 (remaining categories): nothing to do. The S0 audit found only the four existing areas (cryptography,
   security, data structures, algorithms), and S9 runs only for categories beyond those.
 - S7 (data structures): pushed on 2026-12-21.
@@ -49,12 +51,31 @@ None in progress. All 149 topics are at **tested**; they need the owner's review
 
 ## Known failing checks
 
-- Build: passing. Tests: 4,157 of 4,157 passing (94 files). The test that failed once at the start of S3 was a
+- Build: passing. Tests: 4,157 of 4,157 passing (94 files, end of S10). First load 145.3 KB of 170 KB. The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
   not re-run.
 - Lighthouse SEO: `robots-txt` fails (no `robots.txt`). Pre-existing, not fixed yet.
+- R6 long tasks (S10): one start-up task while the main file runs, 69 ms on a desktop and up to 338 ms on a
+  phone with the CPU slowed 4× (budget: none above 50 ms). Left for the owner (ADR-015).
+
+## What S10 changed (detail in `docs/HARDENING.md` and ADR-015)
+
+- Audited: names, labels, headings and ids on all 153 routes; keyboard (search box, player keys, focus ring);
+  Motion Off and reduced; contrast from the theme tokens in both themes; `aria-current` in the step lists; touch
+  targets, sideways scroll and console errors on all 154 routes at 375×812 and 812×375; LCP, CLS and long tasks
+  on the home page and eight heavy topics; previews at once; timers, listeners and heap over 300 topic visits;
+  the catalog against the S0 sitemap; unknown addresses; the local build against the live site.
+- Fixed (one commit each): step-list current number contrast; Hill cipher sideways scroll; area-page heading
+  order; search box focus trap, focus return and combobox; arrow keys on the playback buttons; home page quick
+  sort note shift (CLS 0.055 → 0.006); topic loading placeholder shift (CLS ≈ 0.072 → ≤ 0.0014); 44 px top-bar
+  and home pause buttons on touch screens; motion button's words only from 1,536 px.
+- Measured after: LCP 1.1 to 2.2 s on a slowed phone; previews never above 4 at once; no timer or listener
+  build-up; heap levels off at about 15.5 MB; no sideways scroll on any route; no console errors.
+- Measured in headless Microsoft Edge (installed, no package added) because the in-app browser pane was hidden
+  and drew no frames (ADR-015).
+- **NOT RUN:** a screen reader, INP, Firefox and Safari, a real phone, lint.
 
 ## What S1 changed (detail in `docs/DECISIONS.md` and `docs/BASELINE.md`)
 
@@ -245,9 +266,10 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S10)
+## First action for the next session (S11)
 
-The owner reviews the explanations and the lists in ADR-011 to ADR-014 (S5 to S8 exit gates). S9 is skipped (no
-categories beyond the four). Then read `docs/spec/SESSIONS.md` S10 (hardening) and start with the full
-accessibility audit (R4) on the built site: keyboard path through one page per family, reduced motion, and the
-text versions with a screen reader; then the R6 performance audit and the memory and cleanup audit.
+The owner reviews the explanations and the lists in ADR-011 to ADR-015 (S5 to S8 exit gates, and the S10 items
+left in `docs/HARDENING.md` section 9: the start-up long task, pre-existing controls under 44 px). Then read
+`docs/spec/SESSIONS.md` S11 (release) and start by checking each R10 gate (A to H) against `docs/HARDENING.md`,
+listing the gates that need an owner-accepted exception (screen reader, other browsers, the long task). Merging
+to `main` deploys the site, so it waits for the owner's word.
