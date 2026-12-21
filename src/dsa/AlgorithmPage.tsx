@@ -19,7 +19,7 @@ import {
   cx,
   inputClass,
 } from '../components/ui';
-import { PILOTS } from '../engine/trace';
+import type { Trace } from '../engine/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 import { ArrayBars } from './ArrayBars';
 import { CallStack } from './CallStack';
@@ -28,7 +28,7 @@ import { CodePanel } from './CodePanel';
 import { HeapTree } from './HeapTree';
 import { SearchTree } from './SearchTree';
 import { arrayTrace, initialStep } from './trace';
-import type { Algorithm, AuxCell, AuxRow } from './types';
+import type { Algorithm, ArrayStep, AuxCell, AuxRow } from './types';
 
 const MAX_VALUES = 16;
 const MAX_VALUE = 99;
@@ -57,7 +57,7 @@ const PRESETS: { label: string; make: () => number[] }[] = [
 ];
 
 /** Reads "5, 3, 8" into numbers, or explains what is wrong with it. */
-function parseValues(text: string): { values?: number[]; error?: string } {
+export function parseValues(text: string): { values?: number[]; error?: string } {
   const parts = text.split(/[\s,]+/).filter(Boolean);
   if (parts.length === 0) return { error: 'Enter some numbers, separated by commas.' };
   if (parts.length > MAX_VALUES) return { error: `Use at most ${MAX_VALUES} numbers so every bar fits.` };
@@ -67,7 +67,14 @@ function parseValues(text: string): { values?: number[]; error?: string } {
   return { values };
 }
 
-export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
+export function AlgorithmPage({
+  algorithm,
+  makeTrace,
+}: {
+  algorithm: Algorithm;
+  /** A pack's own adapter for the text version of the steps; the shared array adapter when left out. */
+  makeTrace?: (values: number[], steps: ArrayStep[], target?: number) => Trace<unknown, unknown, unknown>;
+}) {
   const [text, setText] = useState(algorithm.defaultValues ?? DEFAULT_VALUES);
   const [targetText, setTargetText] = useState(algorithm.defaultTarget ?? '56');
   const targetLabel = algorithm.targetLabel ?? 'Target';
@@ -101,8 +108,11 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
   const shown = current ?? initialStep(values ?? [], steps);
   // The same steps in the shared trace shape, for the text version of the steps.
   const trace = useMemo(
-    () => (PILOTS.includes(algorithm.id) && values && steps.length > 0 ? arrayTrace(algorithm, values, steps, target) : undefined),
-    [algorithm, values, steps, target],
+    () =>
+      values && steps.length > 0
+        ? (makeTrace ? makeTrace(values, steps, target) : arrayTrace(algorithm, values, steps, target))
+        : undefined,
+    [algorithm, values, steps, target, makeTrace],
   );
   const isSort = algorithm.sorts ?? algorithm.group === 'Sorting';
   const sources = algorithm.sources ?? code[algorithm.id];
@@ -112,6 +122,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
     { label: 'Average', value: algorithm.complexity.average },
     { label: 'Worst', value: algorithm.complexity.worst },
     { label: 'Extra memory', value: algorithm.complexity.space },
+    ...(algorithm.complexity.n === undefined ? [] : [{ label: 'n', value: algorithm.complexity.n }]),
     ...(algorithm.stable === undefined ? [] : [{ label: 'Stable', value: algorithm.stable ? 'Yes' : 'No' }]),
   ];
 

@@ -56,6 +56,8 @@ export interface Complexity {
   average: string;
   worst: string;
   space: string;
+  /** What n stands for in the running times above, shown beside them. */
+  n?: string;
 }
 
 export interface Algorithm {

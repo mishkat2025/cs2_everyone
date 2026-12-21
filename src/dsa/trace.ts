@@ -31,12 +31,18 @@ export function initialStep(values: number[], steps: ArrayStep[]): ArrayStep {
   };
 }
 
-// Checked against the counters for bubble sort only (pilots.test.ts). Check it again before another array
-// topic is added to the pilots.
-const eventOf = (step: ArrayStep): ArrayEvent =>
+// A step counts as a move only when the move counter went up in it: quick sort marks the pivot as moved even
+// when it is already in its place and nothing is swapped. Checked against the counters (src/dsa/trace.test.ts)
+// for the eight algorithms of src/dsa: the compare events equal the comparisons for the six sorts, and
+// compare plus found events equal them for the two searches (the step that finds the target is also a
+// comparison); the move events equal the swaps and moves for every one. For bubble sort the events are the
+// same as before (pilots.test.ts). The other topics drawn by AlgorithmPage (src/packs/arrays,
+// src/packs/sorting) have no step that is marked moved without a move, so this rule gives them the same
+// events as before; whether their compare events match their own counters is checked in their own packs.
+const eventOf = (step: ArrayStep, movesBefore: number): ArrayEvent =>
   step.found !== undefined
     ? { type: 'found', position: step.found }
-    : step.moved.length > 0
+    : step.moved.length > 0 && step.moves > movesBefore
       ? { type: 'move', positions: step.moved }
       : step.compare.length > 0
         ? { type: 'compare', positions: step.compare }
@@ -47,7 +53,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 export function arrayTrace(algorithm: Algorithm, values: number[], steps: ArrayStep[], target?: number): ArrayTrace {
   const sorts = algorithm.sorts ?? algorithm.group === 'Sorting';
   const traceSteps = steps.map((step, i): TraceStep<ArrayStep, ArrayEvent> => {
-    const event = eventOf(step);
+    const event = eventOf(step, steps[i - 1]?.moves ?? 0);
     return {
       index: i + 1,
       event,

@@ -9,7 +9,7 @@ export const linearSearch: Algorithm = {
   group: 'Searching',
   summary:
     'Check every value in turn until the target turns up or the array runs out. It works on any array, sorted or not.',
-  complexity: { best: 'O(1)', average: 'O(n)', worst: 'O(n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(n)', worst: 'O(n)', space: 'O(1)', n: 'number of values' },
   howItWorks: [
     'Start at the first position and compare it with the target.',
     'Move one position right and repeat.',
@@ -39,7 +39,7 @@ export const binarySearch: Algorithm = {
   group: 'Searching',
   summary:
     'On a sorted array, look at the middle value. If the target is smaller, throw away the right half; if larger, the left half. Each step halves what is left.',
-  complexity: { best: 'O(1)', average: 'O(log n)', worst: 'O(log n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(log n)', worst: 'O(log n)', space: 'O(1)', n: 'number of sorted values' },
   howItWorks: [
     'The array must be sorted. That is what makes it safe to discard half of it.',
     'Compare the target with the middle value of the current range.',

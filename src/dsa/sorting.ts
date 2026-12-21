@@ -69,7 +69,7 @@ export const selectionSort: Algorithm = {
   group: 'Sorting',
   summary:
     'Find the smallest value in the unsorted part and swap it to the front. Repeat with the rest. It makes few swaps but always scans everything.',
-  complexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+  complexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', n: 'number of values' },
   stable: false,
   howItWorks: [
     'Scan the unsorted part and remember where the smallest value is.',
@@ -119,7 +119,7 @@ export const insertionSort: Algorithm = {
   group: 'Sorting',
   summary:
     'Grow a sorted section at the front. Take the next value and slide it left until it sits in the right place, the way people sort a hand of cards.',
-  complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+  complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', n: 'number of values' },
   stable: true,
   howItWorks: [
     'The first value on its own counts as a sorted section.',
@@ -169,7 +169,7 @@ export const mergeSort: Algorithm = {
   showCallStack: true,
   summary:
     'Split the array in half, sort each half, then merge the two sorted halves. Merging is easy because only the front of each half needs comparing.',
-  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)' },
+  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', n: 'number of values' },
   stable: true,
   howItWorks: [
     'Keep splitting until every piece has one value. One value is already sorted.',
@@ -238,7 +238,7 @@ export const quickSort: Algorithm = {
   showCallStack: true,
   summary:
     'Pick a pivot, move everything smaller to its left and everything larger to its right, then sort each side the same way. The pivot lands in its final position.',
-  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)' },
+  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)', space: 'O(log n), worst O(n)', n: 'number of values' },
   stable: false,
   howItWorks: [
     'This version uses the last value of the section as the pivot.',
@@ -342,7 +342,7 @@ export const heapSort: Algorithm = {
   showHeapTree: true,
   summary:
     'Arrange the array as a max-heap, where every parent is at least as large as its children. Then repeatedly move the largest value, at the front, to the end.',
-  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)' },
+  complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)', n: 'number of values' },
   stable: false,
   howItWorks: [
     'The array is read as a tree: the children of position i are at 2i + 1 and 2i + 2.',
