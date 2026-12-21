@@ -44,8 +44,8 @@
       "partial": 13
     },
     "byStatus": {
-      "tested": 62,
-      "not-started": 87
+      "tested": 86,
+      "not-started": 63
     },
     "withR8Oracle": 37
   },
@@ -3615,13 +3615,25 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/structures/trace.test.ts > stack trace (topic stack) > keeps the contract: default",
+          "src/structures/trace.test.ts > stack trace (topic stack) > keeps the contract: overflow and underflow",
+          "src/structures/trace.test.ts > stack trace (topic stack) > is LIFO against a reference array after every operation, for every preset",
+          "src/structures/trace.test.ts > stack trace (topic stack) > is LIFO on the edges: empty pop and peek, fill to overflow, pop back to underflow",
+          "src/structures/trace.test.ts > stack trace (topic stack) > is LIFO against a reference array after every operation, on random operations",
+          "src/structures/trace.test.ts > stack trace (topic stack) > the trace's result is the stack's own final answer",
+          "src/structures/trace.test.ts > structure input (all five topics) > empty or invalid operations give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > stack"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "queue",
@@ -3660,13 +3672,25 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/structures/trace.test.ts > queue trace (topic queue) > keeps the contract: default",
+          "src/structures/trace.test.ts > queue trace (topic queue) > keeps the contract: wrap around",
+          "src/structures/trace.test.ts > queue trace (topic queue) > is FIFO against a reference array after every operation, for every preset",
+          "src/structures/trace.test.ts > queue trace (topic queue) > is FIFO on the edges: empty dequeue, fill to full, wrap round, empty again",
+          "src/structures/trace.test.ts > queue trace (topic queue) > is FIFO against a reference array after every operation, on random operations",
+          "src/structures/trace.test.ts > queue trace (topic queue) > the trace's result is the queue's own final answer",
+          "src/structures/trace.test.ts > structure input (all five topics) > empty or invalid operations give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > queue"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "linked-list",
@@ -3705,13 +3729,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > keeps the contract: default",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > keeps the contract: value not there",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > keeps pointer integrity and the reference order after every operation, for every preset",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > keeps pointer integrity and the reference order on the edges: duplicates, removing down to empty and past it",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > names which node it means in the text version when two nodes hold the same value",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > keeps pointer integrity and the reference order after every operation, on random operations",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > says which links change, old and new, in the text version",
+          "src/structures/trace.test.ts > linked list trace (topic linked-list) > the trace's result is the list's own final answer",
+          "src/structures/trace.test.ts > structure input (all five topics) > empty or invalid operations give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > linked-list"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "dynamic-array",
@@ -3749,13 +3787,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > keeps the contract: seventeen appends",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > keeps the contract: out of range",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > after every operation, edge case: the array is full when insert 0 comes (grow, then shift), popped to empty and once more",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > after every operation, edge case: grows from 16 to 32 slots, then pops, gets and inserts at the edges",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > after every operation: size <= capacity, capacity doubles from 2, contents match a plain array",
+          "src/packs/linear/trace.test.ts > dynamic-array (dynamic array) trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > dynamic-array"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "doubly-linked-list",
@@ -3793,13 +3845,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > keeps the contract: remove from the middle",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > keeps the contract: value not there",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > after every operation, edge case: duplicates, the first match removed, emptied from both ends and once more",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > after every operation, edge case: an eighth node is refused, then the middle and both ends are removed",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > after every operation: next and prev agree, the ends are null, both walks agree, no cycle, contents match",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > the text version names every pointer that changes, old to new",
+          "src/packs/linear/trace.test.ts > doubly-linked-list (doubly linked list) trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > doubly-linked-list"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "deque",
@@ -3837,13 +3904,26 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > deque trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > deque trace > keeps the contract: wrap round the front",
+          "src/packs/linear/trace.test.ts > deque trace > after every operation, edge case: filled to 8 from both ends, a ninth refused, emptied from alternate ends and once more",
+          "src/packs/linear/trace.test.ts > deque trace > after every operation, edge case: both pointers wrap round more than once",
+          "src/packs/linear/trace.test.ts > deque trace > after every operation: contents match a plain array pushed and popped at both ends",
+          "src/packs/linear/trace.test.ts > deque trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > deque"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "circular-queue",
@@ -3882,13 +3962,26 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > keeps the contract: wrap round",
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > after every operation, edge case: filled to 7, an eighth refused, then a dequeue and a peek",
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > after every operation, edge case: full again after wrapping round, emptied, then refusals",
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > after every operation: front, rear and count agree with 8 slots, contents and refusals match a plain array",
+          "src/packs/linear/trace.test.ts > circular-queue (circular queue) trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > circular-queue"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "lru-cache",
@@ -3926,13 +4019,26 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > keeps the contract: change a value",
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > after every operation, edge case: the least recently used key is used just before an eviction, a key is updated, an evicted key is missed",
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > after every operation, edge case: the front key is put and got again, evictions in a row",
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > after every operation: recency order, contents, hits, misses and evictions match a Map re-inserted on use",
+          "src/packs/linear/trace.test.ts > lru-cache (LRU cache) trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > lru-cache"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "skip-list",
@@ -3970,13 +4076,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > keeps the contract: default",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > keeps the contract: build, search, delete",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > keeps the contract: insert twice",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > after every operation, edge case: twelve values, a thirteenth refused, a value already there accepted, then deleted down to empty",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > after every operation, edge case: deleted to empty, deleted again, and built again",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > after every operation: every level is sorted and inside the one below, level 0 is the set, searches match",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > the text version names every pointer that changes, old to new",
+          "src/packs/linear/trace.test.ts > skip-list (skip list) trace > the result is the generator's own final answer",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > has an adapter for every topic in the pack, and each keeps the contract on every example",
+          "src/packs/linear/trace.test.ts > linear pack traces: every topic, every example, and input > empty and invalid operations give a readable message and no operations to play",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > skip-list"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "hash-table-chaining",
@@ -4014,13 +4135,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > keeps the contract: default",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > keeps the contract: everything in one bucket",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > keeps the contract: 24 keys: the table stops at 23 buckets",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > the generic structure trace the page renders also keeps the contract",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: Collisions, then a resize",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: Everything in one bucket",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: Delete from a chain",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: Growing twice",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: Repeats are ignored",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: 24 keys: the table stops at 23 buckets",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: delete down to empty, then again",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > invariants hold after every operation: repeats and re-insert after delete",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > the result is the generator's own final table",
+          "src/packs/hashing/trace.test.ts > hash-table-chaining trace (Hash table: chaining) > names the link that changed when a node is put in front or unlinked",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hash-table-chaining"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "hash-table-probing",
@@ -4058,13 +4198,30 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > keeps the contract: default",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > keeps the contract: full table",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > the generic structure trace the page renders also keeps the contract",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Textbook: 89 18 49 58 69",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: A cluster grows",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Spread out",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Full table",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: found past a tombstone, then deleted to empty",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: tombstones in a full table",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: delete twice",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > the independent check catches what erase breaks, as the page means it to",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > the result is the generator's own final table",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hash-table-probing"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "bloom-filter",
@@ -4102,13 +4259,29 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > keeps the contract: a false positive",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > keeps the contract: too full",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: a false positive",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: never a false negative",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: too full",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: same items, 32 bits",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: one hash function",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: one hash, 32 bits",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: repeats, four hashes, 16 bits",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > invariants hold after every operation: checks before anything is added",
+          "src/packs/hashing/trace.test.ts > bloom-filter trace (Bloom filter) > the result is the generator's own answer",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > bloom-filter"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "union-find",
@@ -4147,13 +4320,30 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > keeps the contract: default",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > keeps the contract: path compression",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > the generic structure trace the page renders also keeps the contract",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: Join, then find",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: Path compression",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: Union by rank",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: Already connected",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: Everything in one set",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: a chain over all ten",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: self-union and rank 2",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > invariants hold after every operation: three levels, then finds",
+          "src/packs/hashing/trace.test.ts > union-find trace (Union-find) > the result is the generator's own final forest",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > union-find"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "hash-set",
@@ -4191,13 +4381,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > keeps the contract: words with repeats",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > keeps the contract: numbers",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: words with repeats",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: numbers",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: anagrams share a bucket",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: no repeats",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: all the same",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: one value",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > invariants hold after every value: one long chain, 007 is 7",
+          "src/packs/hashing/trace.test.ts > hash-set trace (Hash set) > the result is the generator's own output",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > hash-set"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "binary-search-tree",
@@ -4242,8 +4447,16 @@
           "src/engine/pilots.test.ts > characterization > the binary search tree (2 tests)",
           "src/engine/pilots.test.ts > oracle: the binary search tree (3 tests)",
           "src/engine/pilots.test.ts > the trace contract > binary-search-tree",
-          "src/engine/player.test.ts > the player contract (9 tests)",
           "src/structures/structures.test.ts > binary search tree",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > keeps the contract: default",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > keeps the contract: a preset",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > keeps BST ordering and bounds after every operation, and searches match a reference set, for every preset",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > keeps BST ordering and bounds on the edges: empty search and walk, duplicate inserts, misses",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > keeps BST ordering and bounds after every operation, and searches match a reference set, on random operations",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > gives the comparison path of a search and an insertion in the text version",
+          "src/structures/trace.test.ts > binary search tree trace (topic binary-search-tree) > the trace's result is the tree's own final answer",
+          "src/structures/trace.test.ts > structure input (all five topics) > empty or invalid operations give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
           "src/topics.test.tsx > every topic draws without an error > binary-search-tree"
         ],
         "screenshots": [],
@@ -4290,13 +4503,25 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > keeps the contract: default",
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > keeps the contract: a preset",
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > keeps the heap property and the reference multiset after every operation, for every preset",
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > keeps the heap property and the reference multiset on the edges: empty extract and peek, duplicates, extract to empty",
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > keeps the heap property and the reference multiset after every operation, on random operations",
+          "src/structures/trace.test.ts > min-heap trace (topic min-heap) > the trace's result is the heap's own final answer",
+          "src/structures/trace.test.ts > structure input (all five topics) > empty or invalid operations give a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > min-heap"
+        ],
         "screenshots": [],
         "oracle": "heap-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "trie",
@@ -4334,13 +4559,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > trie trace (trie) > keeps the contract: default",
+          "src/packs/range/trace.test.ts > trie trace (trie) > keeps the contract: a word inside a word",
+          "src/packs/range/trace.test.ts > trie trace (trie) > keeps the contract: missing words",
+          "src/packs/range/trace.test.ts > trie trace (trie) > keeps prefix consistency after every operation, and search and startsWith agree with a plain set (random runs)",
+          "src/packs/range/trace.test.ts > trie trace (trie) > adversarial: duplicate inserts, deleting a word inside a word, deleting to empty and a ten-letter word keep prefix consistency",
+          "src/packs/range/trace.test.ts > trie trace (trie) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > trie trace (trie) > names the path walked in the text version, without pointing at the drawing",
+          "src/packs/range/trace.test.ts > trie trace (trie) > empty or invalid operations give a message and no steps",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > trie"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "tree-traversals",
@@ -4378,13 +4617,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > keeps the contract: default (inorder)",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > keeps the contract: level order",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > keeps the contract: lopsided tree",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > every order equals an independent recursive traversal, and the tree matches after every operation (random runs)",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > adversarial: traversals of an empty tree, a duplicate value, and a chain too deep to draw",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > names the comparison path of an insert in the text version",
+          "src/packs/range/trace.test.ts > traversal trace (tree-traversals) > empty or invalid operations give a message and no steps",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > tree-traversals"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "max-heap",
@@ -4422,13 +4675,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > keeps the contract: default",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > keeps the contract: sorted rising, the worst case",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > keeps the contract: empty it and keep going",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > keeps parent >= children, the same multiset as a reference, and extracts the reference max after every operation (random runs)",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > adversarial: all values equal, drained and refilled",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > adversarial: one value, drained past empty",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > adversarial: the most values, then the most inserts",
+          "src/packs/range/trace.test.ts > heap trace (max-heap) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the max-heap page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the segment-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the fenwick-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the sparse-table page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > max-heap"
+        ],
         "screenshots": [],
         "oracle": "heap-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "avl-tree",
@@ -4466,13 +4738,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > keeps the contract: default",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > keeps the contract: delete with two children",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > keeps the contract: missing values",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > AVL rules, BST order and the key set hold at the end of every operation (operation boundaries only), on every preset, the edge cases and 40 random runs",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > the result is the generator's own final answer",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > tells the comparison path of a search, node by node",
+          "src/packs/balanced/trace.test.ts > avl-tree trace (AVL tree) > names each node on the path by the value it was compared with, even after a delete copies a successor into it",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > avl-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > red-black-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > b-tree",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > avl-tree"
+        ],
         "screenshots": [],
         "oracle": "avl-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "red-black-tree",
@@ -4510,13 +4797,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > keeps the contract: default",
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > keeps the contract: a bend: two rotations",
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > keeps the contract: repeats and misses",
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > red-black rules, BST order and the key set hold at the end of every operation (operation boundaries only), on every preset, the edge cases and 40 random runs",
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > the result is the generator's own final answer",
+          "src/packs/balanced/trace.test.ts > red-black-tree trace (red-black tree) > tells the comparison path of an insert while it walks down",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > avl-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > red-black-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > b-tree",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > red-black-tree"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "b-tree",
@@ -4555,13 +4856,29 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > keeps the contract: default",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > keeps the contract: the root splits twice",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > keeps the contract: repeated keys",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > B-tree rules (t = 2) and the key set hold at the end of every operation (operation boundaries only), on every preset, the edge cases and 40 random runs",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > the result is the generator's own final answer",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > tells the path of nodes a search visits, by their keys",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > names the next node by its keys before the step that changes it",
+          "src/packs/balanced/trace.test.ts > b-tree trace (B-tree) > an empty tree ends empty",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > avl-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > red-black-tree",
+          "src/packs/balanced/trace.test.ts > balanced trees: empty and invalid input give a message, not steps > b-tree",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > b-tree"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "segment-tree",
@@ -4600,13 +4917,31 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > keeps the contract: default",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > keeps the contract: six values, uneven halves",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > every node holds the brute-force sum of its range, and every query matches brute force, after every operation (random runs)",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > adversarial: two values at the limits",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > adversarial: seven values, last position",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > adversarial: all zeros",
+          "src/packs/range/trace.test.ts > segment trace (segment-tree) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the max-heap page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the segment-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the fenwick-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the sparse-table page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > segment-tree"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "fenwick-tree",
@@ -4645,13 +4980,30 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > keeps the contract: default",
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > keeps the contract: a range from 1",
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > each tree[i] is the sum of (i − lowbit(i), i], and every prefix sum and range query matches brute force, after every operation (random runs)",
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > adversarial: two values that cancel",
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > adversarial: sixteen values, the last position",
+          "src/packs/range/trace.test.ts > fenwick trace (fenwick-tree) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the max-heap page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the segment-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the fenwick-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the sparse-table page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > fenwick-tree"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "sparse-table",
@@ -4690,13 +5042,31 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > keeps the contract: default",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > keeps the contract: negative numbers",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > every table[k][i] is the brute-force minimum of [i, i + 2^k), and every query matches brute force (random runs)",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > adversarial: two equal values",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > adversarial: sixteen values, power-of-two ranges",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > adversarial: a repeated minimum",
+          "src/packs/range/trace.test.ts > sparse trace (sparse-table) > the result is the generator's own answer",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the max-heap page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the segment-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the fenwick-tree page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > the sparse-table page shows its steps as text inside the step-by-step region",
+          "src/packs/range/trace.test.ts > range pack pages: steps as text and input checks (max-heap, segment-tree, fenwick-tree, sparse-table) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/packs/range/trace.test.ts > range pack text version wording > no sentence points at the picture",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sparse-table"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "structure-invariants"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "linear-search",

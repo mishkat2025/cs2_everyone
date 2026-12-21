@@ -176,3 +176,43 @@ Format in `docs/spec/R9-decision-log.md`.
 > closing note, with the policy on, says the page "would have accepted a script" though the policy would still
 > block it; RFC 6238 says a code must not be accepted twice, and the TOTP page does not say whether its server
 > does this. The port-scanning page has no empty-steps guard, but its controls cannot reach that state.
+
+> **ADR-013 — Data structures stage: steps as text, invariant tests, pointers and paths** · 2026-12-21 ·
+> accepted (agent decision; S7 of the session plan)
+> **Context:** S7 asks every data-structure topic for the same treatment as cryptography and security, plus
+> invariants checked after every operation, pointer changes shown for list operations and the comparison path
+> shown for tree search and insertion. All 25 topics were already interactive (L3).
+> **Decision:** (1) One adapter per pack (`src/structures/trace.ts`, `src/packs/{linear,hashing,range,balanced}/
+> trace.ts`) wraps the steps the page already plays; "All N steps as text" sits under the step explanation in
+> every page's `role="region"` box. Counters are running totals the steps already hold (operations, failures,
+> comparisons, probes, rotations, hops and so on). (2) `StructurePage` drops the pilot gate, so every structure
+> gets a text version, and takes an optional `makeTrace` prop so the 14 pack topics drawn by the shared page use
+> their pack's own adapter (`linearTraces`, `balancedTraces`, and the chaining, probing, union-find, trie and
+> traversal adapters, passed from each pack's `index.tsx`). (3) Tests in each `trace.test.ts` (210 tests):
+> the trace contract on the default and a second input, the result equals the generator's own answer, and
+> invariants checked by independent code written in the tests after every operation on every preset, seeded
+> random runs and named edge cases (BST order; AVL balance from recomputed heights; red-black colour and
+> black-height rules; B-tree key counts, order and leaf depth; min- and max-heap property; list pointer
+> integrity; hash placement, load factor and contents against a Map; probe reachability; Bloom bits and no
+> false negatives; union-find forest, rank and connectivity against a breadth-first reference; trie prefixes;
+> traversals against recursion; segment, Fenwick and sparse tables against brute force; LRU order against a
+> reference Map). No invariant failed on the site's own steps; no algorithm was changed. No "simplified" note:
+> these pages run the real method.
+> **Pointers and paths, what the pages already did and what was added (text version only, from step data):**
+> doubly linked list, LRU cache, union-find and skip list already show each pointer write as its own step with
+> old and new; the linked list draws the cut link and the new link over the removed node, and its text now
+> adds "Links changed: head from 12 to 5; 5.next set to 12."; chaining and hash set add a "Links:" sentence.
+> Trie, tree traversals, skip list and segment tree already highlight the whole path. The BST, AVL, red-black
+> and B-tree pictures highlight only the node being compared; their text now adds "Comparison path so far:
+> 50, 30, 40." (B-tree by node keys), and probing adds "Slots probed so far". Keeping the whole path
+> highlighted in those four pictures would change what existing steps show (a new mark and legend colour), so
+> it is left for the owner.
+> **Input:** every page shows a readable message and no player for empty or invalid input; no gaps found.
+> **Left for the owner:** the whole comparison path in the BST, AVL, red-black and B-tree pictures (above); the
+> doubly linked list's search could keep passed nodes outlined (`SvgBox` has an `outlined` option); red-black
+> and B-tree pages have no delete, so delete is not covered there; the probing preset "Without tombstones"
+> breaks reachability on purpose (it teaches why tombstones exist) and is left out of that invariant, with a
+> test that the checker catches it; existing text: the hash set's final note says "1 values in" for one value
+> (`src/packs/hashing/hashSet.ts:128`), and popping a stack's last value says "top moves down to index -1"
+> (correct, may read oddly). The singly linked list's picture stores nodes in link order, so a cycle cannot be
+> drawn or tested there. The dynamic array's 32-slot refusal cannot be reached within 24 operations.

@@ -5,8 +5,9 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S6 — Security program. **Phase:** work done, checked, committed and pushed. Waiting for the
-  owner's review of the security and cryptography explanations (S5 and S6 exit gates).
+- **Session:** S7 — Data structures program. **Phase:** work done, checked, committed and pushed. Waiting for
+  the owner's review of the cryptography, security and data-structure explanations (S5 to S7 exit gates).
+- S6 (security): pushed on 2026-12-21.
 - S5 (cryptography): pushed on 2026-12-21 at the owner's word ("yes, push").
 - S4 (card previews, all 149): the owner said "yes, go on" on 2026-12-21.
 - S4 first part (18 previews): the owner said "yes, do the rest" on 2026-12-15.
@@ -25,8 +26,8 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 | By status | Topics |
 |---|---|
-| not-started | 87 |
-| tested | 62 (all 34 cryptography and 26 security topics, plus the bubble sort and BST pilots) |
+| not-started | 63 |
+| tested | 86 (all 34 cryptography, 26 security and 25 data-structure topics, plus the bubble sort pilot) |
 | planned, in-development, implemented, verified | 0 |
 
 | By level | Existing | Target |
@@ -34,19 +35,19 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 | L3 | 149 | 149 |
 | L0, L1, L2 | 0 | 0 |
 
-Coverage (R5): tested 62 / 149, verified 0 / 149. All 149 existing experiences are candidates
+Coverage (R5): tested 86 / 149, verified 0 / 149. All 149 existing experiences are candidates
 for **Retained**; none counts until it has characterization tests.
 
 Adapter feasibility: easy 129, moderate 20, rewrite 0. Family fit: clean 136, partial 13.
 
 ## In-progress topic and exact next file
 
-None in progress. The cryptography and security topics and the two other pilots are at **tested**; they need the
+None in progress. The cryptography, security and data-structure topics and the bubble sort pilot are at **tested**; they need the
 owner's review and a screen-reader check to reach **verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 2,752 of 2,752 passing (78 files). The test that failed once at the start of S3 was a
+- Build: passing. Tests: 2,962 of 2,962 passing (83 files). The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
@@ -131,6 +132,20 @@ owner's review and a screen-reader check to reach **verified**.
   has no sideways scroll.
 - **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review (S6 exit gate), lint.
 
+## What S7 changed (detail in ADR-013)
+
+- Every data-structure page (25) has "All N steps as text", from one adapter per pack; `StructurePage` takes
+  an optional `makeTrace` prop so pack topics drawn by the shared page use their own adapter. Tests in
+  `src/structures/trace.test.ts` and `src/packs/{linear,hashing,range,balanced}/trace.test.ts` (210 tests):
+  the contract, the generator's own answer, and invariants checked by independent code after every operation.
+  No invariant failed on the site's own steps.
+- Pointer changes and comparison paths: added to the text version where the steps hold them (linked list,
+  chaining, hash set, BST, AVL, red-black, B-tree, probing). Keeping the whole path highlighted in the BST,
+  AVL, red-black and B-tree pictures is left for the owner (it changes what existing steps show).
+- Browser (built site): all 25 pages show the step list inside the simulation box, Next moves it, no console
+  errors; the doubly linked list at 375 px has no sideways scroll and 44 px controls.
+- **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review (S7 exit gate), lint.
+
 ## Decisions awaiting the owner
 
 The S0 exit gate needs the owner to review three things: the inventory count (149), the existing-experience
@@ -206,8 +221,10 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S5)
+## First action for the next session (S8)
 
-The owner reviews the cryptography and security explanations and the wording lists in ADR-011 and ADR-012.
-Then read `docs/spec/SESSIONS.md` S7 (data structures program) and do the same for the data structures:
-steps as text on every page (the BST pilot shows the way), oracle tests, registry.
+The owner reviews the explanations and the lists in ADR-011 to ADR-013. Then read `docs/spec/SESSIONS.md` S8
+(algorithms program) and do the same for the 64 algorithm topics: steps as text on every stepped player (the
+bubble sort pilot shows the way), each algorithm tested against a reference (R8), counters from the trace, and
+the graph-input checks S8 lists (disconnected graphs, unreachable targets, Dijkstra with negative weights,
+Bellman-Ford negative cycles).
