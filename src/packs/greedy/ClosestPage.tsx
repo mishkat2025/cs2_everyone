@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Button, Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, Segmented, SimLayout, StepNote, Swatch, TextField, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -25,6 +26,7 @@ import {
 import { bruteSources, divideSources } from './closestCode';
 import { parsePoints, pointsText } from './parse';
 import { Board, Box, PresetRow, SvgTag } from './parts';
+import { closestTrace } from './trace';
 import { Plane, scaler, VIEW, type DotTone } from './plane';
 
 export const CLOSEST_SUMMARY =
@@ -143,6 +145,7 @@ export function ClosestPage({ initialMethod = 'divide' }: { initialMethod?: Meth
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? closestTrace(trace, method) : undefined), [trace, method]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const tones = points ? pointTones(points.length, current) : [];
@@ -161,6 +164,8 @@ export function ClosestPage({ initialMethod = 'divide' }: { initialMethod?: Meth
           { label: 'Divide and conquer', value: 'O(n log² n)' },
           { label: 'With a merge by y', value: 'O(n log n)' },
           { label: 'Published', value: '1975' },
+          { label: 'Divide and conquer, best case (thin strips)', value: 'O(n log n)' },
+          { label: 'Extra space', value: 'O(1) brute, O(n) divide' },
         ]}
       />
 
@@ -204,7 +209,7 @@ export function ClosestPage({ initialMethod = 'divide' }: { initialMethod?: Meth
           </Legend>
         }
       >
-        <div className="flex flex-col gap-5">
+        <div role="region" aria-label="Closest pair of points, step by step" className="flex flex-col gap-5">
           {trace && <PlayerControls player={player} />}
           <SimLayout
             code={
@@ -302,6 +307,7 @@ export function ClosestPage({ initialMethod = 'divide' }: { initialMethod?: Meth
                     ? 'Press play to sort the points by x, split them in half again and again, and check the strip around each dividing line.'
                     : 'Press play to measure the distance between every pair of points, keeping the smallest.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
             <CounterRow>
               <Counter label="Points" value={points?.length ?? 0} />
               <Counter label="Distances measured" value={current?.checks ?? 0} />

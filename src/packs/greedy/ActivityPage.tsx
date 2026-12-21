@@ -5,6 +5,7 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_ACTIVITIES, MAX_TIME, activityPseudocode, greedyBy, makeActivities,
 import { activitySources } from './activityCode';
 import { parsePairs } from './parse';
 import { Board, PresetRow, SvgTag, list } from './parts';
+import { activityTrace } from './trace';
 
 export const ACTIVITY_SUMMARY =
   'Fit as many activities as possible into one room, none overlapping. Sorting by finish time and taking each one that fits gives the most, every time.';
@@ -187,6 +189,7 @@ export function ActivityPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? activityTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const state = current?.state ?? [];
@@ -207,6 +210,8 @@ export function ActivityPage() {
           { label: 'After sorting', value: 'one pass' },
           { label: 'Greedy choice', value: 'earliest finish' },
           { label: 'Result', value: 'most activities' },
+          { label: 'Best = average = worst (n activities)', value: 'O(n log n)' },
+          { label: 'Extra space', value: 'O(n)' },
         ]}
       />
 
@@ -238,13 +243,14 @@ export function ActivityPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Activity selection, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={activitySources} pseudocode={activityPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Each row is one activity, a bar from its start to its finish. The dashed line marks when the room becomes free: the finish of the last activity chosen. The bottom row collects the chosen activities.">
                 <Timeline activities={trace.activities} step={current} />
               </Board>
               <StepNote>{current ? current.note : 'Press play to sort the activities by when they finish, then take every one that starts after the last one taken has ended.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Activities" value={trace.activities.length} />
                 <Counter label="Chosen" value={chosenCount} />

@@ -5,6 +5,7 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_DEADLINE, MAX_JOBS, MAX_PROFIT, bestProfit, jobsPseudocode, nameJob
 import { jobsSources } from './jobsCode';
 import { parseNumbers } from './parse';
 import { Board, PresetRow, SvgTag } from './parts';
+import { jobsTrace } from './trace';
 
 export const JOBS_SUMMARY =
   'Each job takes one time slot and pays only if done by its deadline. Take jobs from the best paid down, each in the latest free slot before its deadline.';
@@ -171,6 +173,7 @@ export function JobsPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? jobsTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const placed = current?.state.filter((s) => s === 'placed').length ?? 0;
@@ -189,6 +192,9 @@ export function JobsPage() {
           { label: 'Greedy choice', value: 'most profit' },
           { label: 'Each job', value: 'one slot' },
           { label: 'Slot chosen', value: 'latest free' },
+          { label: 'Best case (n jobs, latest deadline d)', value: 'O(n log n + d)' },
+          { label: 'Worst case', value: 'O(n log n + n × d)' },
+          { label: 'Extra space', value: 'O(n + d)' },
         ]}
       />
 
@@ -219,13 +225,14 @@ export function JobsPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Job scheduling with deadlines, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={jobsSources} pseudocode={jobsPseudocode} line={current ? current.line : -1} />}>
               <Board caption="Each job takes one slot of time. A job with deadline 3 may use slot 1, 2 or 3. The jobs are tried from the best paid down, and each looks for a free slot starting at its deadline and moving earlier.">
                 <Picture trace={trace} step={current} />
               </Board>
               <StepNote>{current ? current.note : 'Press play to sort the jobs by profit, then drop each one into the latest free slot before its deadline.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Jobs placed" value={placed} />
                 <Counter label="Jobs skipped" value={skipped} />

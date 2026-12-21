@@ -5,12 +5,14 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { MAX_MESSAGE, MAX_SYMBOLS, checkMessage, depthOf, fixedWidth, huffmanPseudocode, layoutForest, runHuffman, show, type HuffNode, type HuffStep, type HuffTrace } from './huffman';
 import { huffmanSources } from './huffmanCode';
 import { Board, Box, PresetRow, SvgTag } from './parts';
+import { huffmanTrace } from './trace';
 
 export const HUFFMAN_SUMMARY =
   'Gives common letters short codes and rare ones long codes, built by joining the two rarest letters again and again. No code starts another, so the bits need no gaps.';
@@ -154,6 +156,7 @@ export function HuffmanPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? huffmanTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const letters = trace ? [...trace.message] : [];
@@ -188,6 +191,8 @@ export function HuffmanPage() {
           { label: 'Codes', value: 'prefix-free' },
           { label: 'Result', value: 'shortest possible' },
           { label: 'Invented', value: '1952, D. Huffman' },
+          { label: 'Best = average = worst (n letters, k different)', value: 'O(n + k log k)' },
+          { label: 'Extra space', value: 'O(k)' },
         ]}
       />
 
@@ -221,7 +226,7 @@ export function HuffmanPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Huffman coding, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={huffmanSources} pseudocode={huffmanPseudocode} line={current ? current.line : -1} />}>
               <Panel title="Message" hint={`${letters.length} characters`}>
@@ -235,6 +240,7 @@ export function HuffmanPage() {
               </Board>
 
               <StepNote>{current ? current.note : 'Press play to count the letters, build the code tree from the two lightest trees at a time, then encode and decode the message.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <div className="grid gap-4 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
                 <Panel title="Code table" hint={current && current.coded > 0 ? 'count × length = bits' : undefined}>

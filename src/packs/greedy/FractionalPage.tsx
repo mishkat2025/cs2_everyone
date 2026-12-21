@@ -6,6 +6,7 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField, cx, inputClass } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -28,6 +29,7 @@ import {
 import { fractionalSources } from './fractionalCode';
 import { parseNumbers, parseWhole } from './parse';
 import { Board, Box, PresetRow, list } from './parts';
+import { fractionalTrace } from './trace';
 
 export const FRACTIONAL_SUMMARY =
   'Fill a bag with the most value when items can be cut: take them in order of value per unit of weight and cut the last one to fit. Greedy is best here, unlike the 0/1 version.';
@@ -194,6 +196,7 @@ export function FractionalPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? fractionalTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const inBag = current ? current.taken.reduce((total, w) => total + w, 0) : 0;
@@ -214,6 +217,8 @@ export function FractionalPage() {
           { label: 'Greedy choice', value: 'value ÷ weight' },
           { label: 'Items cut', value: 'at most one' },
           { label: 'Whole items only', value: 'greedy can fail' },
+          { label: 'Best = average = worst (n items)', value: 'O(n log n)' },
+          { label: 'Extra space', value: 'O(n)' },
         ]}
       />
 
@@ -248,13 +253,14 @@ export function FractionalPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Fractional knapsack, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={fractionalSources} pseudocode={fractionalPseudocode} line={current ? current.line : -1} />}>
               <Board caption="The green part of each bar is how much of that item is in the bag. In the bag, each block is as tall as the weight it holds; a dashed block is a cut item.">
                 <Picture trace={trace} step={current} />
               </Board>
               <StepNote>{current ? current.note : 'Press play to rate each item by its value per unit of weight, then fill the bag from the best item down.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Weight in the bag" value={`${inBag} of ${trace.capacity}`} />
                 <Counter label="Value in the bag" value={current ? num(current.value) : 0} />

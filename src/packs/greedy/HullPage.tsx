@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Button, Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -11,6 +12,7 @@ import { BOARD, MAX_POINTS, checkPoints, hullPseudocode, pointName, runHull, typ
 import { hullSources } from './hullCode';
 import { parsePoints, pointsText } from './parse';
 import { Board, Box, PresetRow, SvgTag, list, type BoxTone } from './parts';
+import { hullTrace } from './trace';
 import { Plane, scaler, type DotTone } from './plane';
 
 export const HULL_SUMMARY =
@@ -111,6 +113,7 @@ export function HullPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  const log = useMemo(() => (trace ? hullTrace(trace) : undefined), [trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const tones = points ? pointStates(points.length, current) : [];
@@ -148,6 +151,8 @@ export function HullPage() {
           { label: 'After sorting', value: 'O(n)' },
           { label: 'Test', value: 'cross product' },
           { label: 'Published', value: '1972' },
+          { label: 'Best = average = worst (n points)', value: 'O(n log n)' },
+          { label: 'Extra space', value: 'O(n)' },
         ]}
       />
 
@@ -186,7 +191,7 @@ export function HullPage() {
           </Legend>
         }
       >
-        <div className="flex flex-col gap-5">
+        <div role="region" aria-label="Convex hull, step by step" className="flex flex-col gap-5">
           {trace && <PlayerControls player={player} />}
           <SimLayout code={<CodePanel sources={hullSources} pseudocode={hullPseudocode} line={current ? current.line : -1} />}>
             <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_17rem]">
@@ -231,6 +236,7 @@ export function HullPage() {
                   ? current.note
                   : 'Press play to find the lowest point, sort the rest by angle around it, and walk round keeping only left turns.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
             <CounterRow>
               <Counter label="Points" value={points?.length ?? 0} />
               <Counter label="On the stack" value={current?.stack.length ?? 0} />
