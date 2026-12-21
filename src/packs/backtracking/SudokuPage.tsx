@@ -5,11 +5,13 @@
 
 import { useMemo, useState } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, PageHeader, Panel, StepNote, Swatch, cx, inputClass } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Board, PresetRow, StepCard, StrideChoice, strideSteps, type Stride } from './parts';
 import { cellName, parsePuzzle, runSudoku, sudokuPseudocode, type SudokuStep } from './sudoku';
 import { sudokuSources } from './sudokuCode';
+import { sudokuTrace } from './trace';
 
 export const SUDOKU_SUMMARY =
   'Fill a 9 by 9 grid so every row, column and box holds 1 to 9. Backtracking tries each digit in turn and rubs out its last choice when it gets stuck.';
@@ -175,6 +177,7 @@ export function SudokuPage() {
   const long = all.length > LONG_RUN;
   const steps = useMemo(() => (long ? strideSteps(all, stride) : all), [all, long, stride]);
   const player = usePlayer(steps.length, steps);
+  const log = useMemo(() => (trace ? sudokuTrace(trace, steps) : undefined), [trace, steps]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -188,6 +191,7 @@ export function SudokuPage() {
         summary={SUDOKU_SUMMARY}
         stats={[
           { label: 'Digits per cell', value: 'up to 9' },
+          { label: 'Best case, no undos', value: 'at most 9e tries' },
           { label: 'Worst case, e empty cells', value: '9ᵉ tries' },
           { label: 'Call stack', value: 'one call per empty cell' },
           { label: 'Fewest givens for one answer', value: '17' },
@@ -226,6 +230,7 @@ export function SudokuPage() {
       <StepCard
         ready={!!trace}
         player={player}
+        region="Sudoku solver, step by step"
         extra={long ? <StrideChoice stride={stride} onChange={setStride} total={all.length} /> : undefined}
         legend={
           <>
@@ -269,6 +274,7 @@ export function SudokuPage() {
             ? current.note
             : `Press play to fill the ${emptyCount} empty cells. The first is at ${trace ? cellName(trace.puzzle.indexOf(0)) : 'the top left'}, and the solver starts by trying 1 there.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
 
         <CounterRow>
           <Counter label="Digits tried" value={(current?.tries ?? 0).toLocaleString('en-GB')} />

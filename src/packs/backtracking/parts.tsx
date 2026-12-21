@@ -50,11 +50,14 @@ export function StepCard({
   ready = true,
   notReady = 'Fix the input above to see the steps.',
   extra,
+  region,
   children,
 }: {
   legend: ReactNode;
   player: Player;
   code?: ReactNode;
+  /** The name of the step-by-step region for screen readers, for example "Tower of Hanoi, step by step". */
+  region?: string;
   /** False while the input has an error: the card then says so instead. */
   ready?: boolean;
   notReady?: string;
@@ -65,7 +68,7 @@ export function StepCard({
   return (
     <Card title="Step by step" action={<Legend>{legend}</Legend>}>
       {ready ? (
-        <div className="flex flex-col gap-5">
+        <div role={region ? 'region' : undefined} aria-label={region} className="flex flex-col gap-5">
           <div className="flex flex-col gap-3">
             <PlayerControls player={player} />
             {extra}

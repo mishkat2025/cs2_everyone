@@ -5,6 +5,7 @@
 import { LayoutGroup, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, PageHeader, Panel, StepNote, Swatch, cx, inputClass } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CallStack } from '../../dsa/CallStack';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { MAX_DISCS, MIN_DISCS, PEG_NAMES, fewestMoves, frameName, hanoiPseudocod
 import { hanoiSources } from './hanoiCode';
 import { parseWhole } from './parse';
 import { Board, PresetRow, StepCard } from './parts';
+import { hanoiTrace } from './trace';
 
 export const HANOI_SUMMARY =
   'Move a tower of discs to another peg, one disc at a time, never putting a bigger disc on a smaller one. Recursion solves it in 2ⁿ − 1 moves.';
@@ -100,6 +102,7 @@ export function HanoiPage() {
   const trace = useMemo(() => (parsed.value === undefined ? undefined : runHanoi(parsed.value)), [parsed.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  const log = useMemo(() => (trace ? hanoiTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -117,6 +120,7 @@ export function HanoiPage() {
           { label: 'Moves for n discs', value: '2ⁿ − 1' },
           { label: 'Time', value: 'O(2ⁿ)' },
           { label: 'Deepest call stack', value: 'n calls' },
+          { label: 'Best, average, worst', value: 'all 2ⁿ − 1 moves, n = discs' },
           { label: 'Posed by', value: 'Lucas, 1883' },
         ]}
       />
@@ -134,6 +138,7 @@ export function HanoiPage() {
       <StepCard
         ready={!!trace}
         player={player}
+        region="Tower of Hanoi, step by step"
         legend={
           <>
             <Swatch className="border-2 border-compare bg-bar">Discs the running call must move</Swatch>
@@ -154,6 +159,7 @@ export function HanoiPage() {
         <StepNote>
           {current ? current.note : `Press play to move ${n} discs from A to C. Watch the call stack on the right grow and shrink as the calls start and return.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
 
         <CounterRow>
           <Counter label="Moves" value={`${current?.moves ?? 0} of ${fewestMoves(n)}`} />

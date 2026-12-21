@@ -5,6 +5,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, PageHeader, Segmented, StepNote, Swatch, TextField, cx, inputClass } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CallStack } from '../../dsa/CallStack';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { parseNumbers, parseWhole } from './parse';
 import { Board, PresetRow, StepCard } from './parts';
 import { MAX_FACTORIAL, MAX_SUM_ITEMS, recursionPseudocode, runRecursion, type RecursionMode, type RecursionStep, type RecursionTrace } from './recursion';
 import { recursionSources } from './recursionCode';
+import { recursionTrace } from './trace';
 
 export const RECURSION_SUMMARY =
   'A function that calls itself on a smaller problem, until it reaches one it can answer at once. Watch the calls pile up on the stack, then return one by one.';
@@ -129,6 +131,7 @@ export function RecursionPage() {
   }, [mode, parsedN.value, parsedList.value]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  const log = useMemo(() => (trace ? recursionTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -146,6 +149,7 @@ export function RecursionPage() {
           { label: 'Time', value: 'O(n)' },
           { label: 'Stack space', value: 'O(n)' },
           { label: "Python's default limit", value: '1,000 calls' },
+          { label: 'Best, average, worst', value: 'all O(n): n is the number, or the length of the list' },
         ]}
       />
 
@@ -185,6 +189,7 @@ export function RecursionPage() {
       <StepCard
         ready={!!trace}
         player={player}
+        region="Recursion and the call stack, step by step"
         legend={
           <>
             <Swatch className="border-2 border-compare">Running now</Swatch>
@@ -212,6 +217,7 @@ export function RecursionPage() {
               ? `Press play to call ${trace.rows[0].name}. Each call that is not the base case makes a smaller call and waits for it.`
               : ''}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
 
         <CounterRow>
           <Counter label="Calls made" value={current?.calls ?? 0} />

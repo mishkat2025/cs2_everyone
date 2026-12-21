@@ -5,12 +5,14 @@
 
 import { useMemo, useState } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, Field, HowItWorks, PageHeader, Panel, Segmented, StepNote, Swatch, cx, inputClass } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { parseWhole } from './parse';
 import { Board, PresetRow, StepCard, StrideChoice, strideSteps, type Stride } from './parts';
 import { MAX_QUEENS, MIN_QUEENS, queensPseudocode, runQueens, type QueensMode, type QueensStep } from './queens';
 import { queensSources } from './queensCode';
+import { queensTrace } from './trace';
 
 export const QUEENS_SUMMARY =
   'Place N queens on an N by N chessboard so that no two attack each other. Backtracking tries a square, and undoes it when a row runs out of safe squares.';
@@ -166,6 +168,7 @@ export function QueensPage() {
   const long = all.length > LONG_RUN;
   const steps = useMemo(() => (long ? strideSteps(all, stride) : all), [all, long, stride]);
   const player = usePlayer(steps.length, steps);
+  const log = useMemo(() => (trace ? queensTrace(trace, steps) : undefined), [trace, steps]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -182,6 +185,8 @@ export function QueensPage() {
           { label: 'Solutions for 8 queens', value: '92' },
           { label: 'Squares tried for all 92', value: '15,720' },
           { label: 'Without backtracking', value: '8⁸ ≈ 16.7 million' },
+          { label: 'Worst case, n by n board', value: 'O(n!) placements' },
+          { label: 'Extra space', value: 'O(n): one queen per row' },
           { label: 'Posed by', value: 'Bezzel, 1848' },
         ]}
       />
@@ -210,6 +215,7 @@ export function QueensPage() {
       <StepCard
         ready={!!trace}
         player={player}
+        region="N-Queens, step by step"
         extra={long ? <StrideChoice stride={stride} onChange={setStride} total={all.length} /> : undefined}
         legend={
           <>
@@ -253,6 +259,7 @@ export function QueensPage() {
             ? current.note
             : `Press play to place ${n} queens, one row at a time, starting at row 0, column 0. ${mode === 'all' ? 'The search keeps going after each solution until every square has been tried.' : 'The search stops at the first solution.'}`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
 
         <CounterRow>
           <Counter label="Squares tried" value={current?.tries ?? 0} />

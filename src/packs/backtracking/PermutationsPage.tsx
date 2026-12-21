@@ -5,12 +5,14 @@
 
 import { useMemo, useState } from 'react';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, PageHeader, Panel, Segmented, StepNote, Swatch, TextField, cx } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { parseItems } from './parse';
 import { Board, PresetRow, StepCard } from './parts';
 import { MAX_ORDER_ITEMS, MAX_SUBSET_ITEMS, choicePseudocode, runChoices, showResult, type ChoiceMode, type ChoiceNode, type ChoiceStep, type ChoiceTrace } from './subsets';
 import { choiceSources } from './subsetsCode';
+import { choicesTrace } from './trace';
 
 export const PERMUTATIONS_SUMMARY =
   'List every subset of a few items, then every ordering of them. One recursive function makes a choice, calls itself for the rest, and undoes the choice on the way back.';
@@ -157,6 +159,7 @@ export function PermutationsPage() {
   const trace = useMemo(() => (parsed.value ? runChoices(mode, parsed.value) : undefined), [parsed.value, mode]);
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
+  const log = useMemo(() => (trace ? choicesTrace(trace) : undefined), [trace]);
   usePlayerKeys(player);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
@@ -174,6 +177,7 @@ export function PermutationsPage() {
           { label: 'Subsets of n items', value: '2ⁿ' },
           { label: 'Orderings of n items', value: 'n!' },
           { label: 'Call stack depth', value: 'n + 1' },
+          { label: 'Time, best = average = worst', value: 'O(n · 2ⁿ) subsets, O(n · n!) orderings' },
           { label: 'Orderings of 10 items', value: '3,628,800' },
         ]}
       />
@@ -207,6 +211,7 @@ export function PermutationsPage() {
       <StepCard
         ready={!!trace}
         player={player}
+        region="Subsets and permutations, step by step"
         legend={
           <>
             <Swatch className="bg-compare">The call running now</Swatch>
@@ -256,6 +261,7 @@ export function PermutationsPage() {
             ? current.note
             : `Press play to list every ${mode === 'subsets' ? 'subset' : 'ordering'} of ${trace ? trace.items.join(', ') : 'the items'}. The faint tree shows every call the search will make.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
 
         <CounterRow>
           <Counter label={mode === 'subsets' ? 'Subsets found' : 'Orderings found'} value={`${current?.results ?? 0} of ${trace?.leaves ?? 0}`} />
