@@ -6,10 +6,10 @@ import { PlayerControls } from '../components/PlayerControls';
 import { Card, ErrorNote, HowItWorks, Legend, PageHeader, Panel, PresetButton, SimLayout, StepNote, Swatch, cx } from '../components/ui';
 import { CodePanel } from '../dsa/CodePanel';
 import { StepLog } from '../components/StepLog';
-import { PILOTS } from '../engine/trace';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
+import type { Trace } from '../engine/trace';
 import { structureTrace } from './trace';
-import { MAX_OPS, MAX_VALUE, opText, parseOps, type OpDef, type Structure } from './types';
+import { MAX_OPS, MAX_VALUE, opText, parseOps, type Op, type OpDef, type Step, type Structure } from './types';
 
 const WORDS = ['cat', 'car', 'cart', 'dog', 'do', 'dot', 'ten', 'tea', 'to', 'in', 'inn'];
 
@@ -26,10 +26,13 @@ function randomArgument(operation: OpDef): string {
 export function StructurePage({
   structure,
   group,
+  makeTrace,
 }: {
   structure: Structure;
   /** The sidebar heading the structure sits under, shown in the trail above the title. */
   group?: string;
+  /** The structure's own adapter for the text version of the steps; without one, the plain operation-by-operation trace. */
+  makeTrace?: (ops: Op[], steps: Step<unknown>[]) => Trace<unknown, unknown, unknown>;
 }) {
   const [text, setText] = useState(structure.defaultOps);
 
@@ -39,8 +42,11 @@ export function StructurePage({
   usePlayerKeys(player);
   // The same steps in the shared trace shape, for the text version of the steps.
   const trace = useMemo(
-    () => (PILOTS.includes(structure.id) && parsed.ops && steps.length > 0 ? structureTrace(structure, parsed.ops, steps) : undefined),
-    [structure, parsed.ops, steps],
+    () =>
+      parsed.ops && steps.length > 0
+        ? (makeTrace ? makeTrace(parsed.ops, steps) : structureTrace(structure, parsed.ops, steps))
+        : undefined,
+    [structure, parsed.ops, steps, makeTrace],
   );
 
   // Before the first step, show the empty structure.
@@ -151,6 +157,7 @@ export function StructurePage({
                 <StepNote error={current?.error}>
                   {current ? current.note : 'Press play, or step forward, to carry out the operations one at a time.'}
                 </StepNote>
+                {trace && <StepLog trace={trace} player={player} />}
 
                 <Panel title="Results so far">
                   {results.length === 0 ? (
@@ -166,7 +173,6 @@ export function StructurePage({
                   )}
                 </Panel>
             </SimLayout>
-            {trace && <StepLog trace={trace} player={player} />}
           </div>
         ) : (
           <p className="m-0 text-base text-ink-2">Fix the operations above to see the steps.</p>
