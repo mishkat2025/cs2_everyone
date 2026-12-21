@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -26,6 +27,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { MAX_VALUE, MIN_VALUE, parseRanges, parseSigned, show, type Range } from './parse';
 import { prefixPseudocode, prefixSources, runPrefixSums, type PrefixAnswer, type PrefixStep, type PrefixTrace } from './prefixSums';
+import { prefixTrace } from './trace';
 
 const MAX_VALUES = 12;
 const MAX_QUESTIONS = 4;
@@ -324,6 +326,8 @@ export function PrefixSumsPage() {
     [parsed.values, ranges.ranges],
   );
   const steps = trace?.steps ?? NO_STEPS;
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (trace && trace.steps.length > 0 ? prefixTrace(trace) : undefined), [trace]);
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
 
@@ -344,6 +348,7 @@ export function PrefixSumsPage() {
         stats={[
           { label: 'Build the table', value: 'O(n)' },
           { label: 'Each question', value: 'O(1)' },
+          { label: 'Best, average, worst', value: 'The same in every case, n = number of values' },
           { label: 'Extra memory', value: 'O(n)' },
           { label: 'Change one value', value: 'O(n)' },
         ]}
@@ -400,7 +405,7 @@ export function PrefixSumsPage() {
         }
       >
         {trace && steps.length > 0 ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Prefix sums, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={prefixSources} pseudocode={prefixPseudocode} line={current ? current.line : -1} />}>
               <PrefixBoard trace={trace} step={current} />
@@ -409,6 +414,7 @@ export function PrefixSumsPage() {
                   ? current.note
                   : 'Press play, or step forward, to fill in the table of running totals and then answer the questions from it.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <Questions trace={trace} step={current} />
               <CounterRow>
                 <Counter label="Table cells filled" value={`${current?.filled ?? 0} of ${n + 1}`} />

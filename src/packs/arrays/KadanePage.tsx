@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -24,6 +25,7 @@ import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { kadanePseudocode, kadaneSources, runKadane, type KadaneStep } from './kadane';
 import { MAX_VALUE, MIN_VALUE, parseSigned, show } from './parse';
+import { kadaneTrace } from './trace';
 
 const MAX_VALUES = 16;
 const DEFAULT_VALUES = '-2, 1, -3, 4, -1, 2, 1, -5, 4, 3, -6, 2';
@@ -247,6 +249,8 @@ export function KadanePage() {
   const parsed = useMemo(() => parseSigned(text, MAX_VALUES), [text]);
   const trace = useMemo(() => (parsed.values ? runKadane(parsed.values) : undefined), [parsed.values]);
   const steps = trace?.steps ?? NO_STEPS;
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (trace && trace.steps.length > 0 ? kadaneTrace(trace) : undefined), [trace]);
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
 
@@ -263,6 +267,7 @@ export function KadanePage() {
         summary={KADANE_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(n)' },
+          { label: 'Best, average, worst', value: 'O(n) each, n = number of values' },
           { label: 'Extra memory', value: 'O(1)' },
           { label: 'Trying every run', value: 'O(n²)' },
           { label: 'Problem posed', value: '1977' },
@@ -305,7 +310,7 @@ export function KadanePage() {
         }
       >
         {trace && steps.length > 0 ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Kadane's algorithm, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={kadaneSources} pseudocode={kadanePseudocode} line={current ? current.line : -1} />}>
               <RunBars values={trace.values} step={current} />
@@ -314,6 +319,7 @@ export function KadanePage() {
                   ? current.note
                   : 'Press play, or step forward, to walk along the array once and watch the best run appear.'}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Current run sum" value={current ? show(current.current) : 'none'} />
                 <Counter label="Best sum so far" value={current ? show(current.best) : 'none'} />

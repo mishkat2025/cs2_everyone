@@ -19,7 +19,7 @@ export const jumpSearch: Algorithm = {
   sorts: false,
   summary:
     'On a sorted array, leap ahead a block at a time until a block ends at or past the target, then walk through that one block. It needs about √n looks.',
-  complexity: { best: 'O(1)', average: 'O(√n)', worst: 'O(√n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(√n)', worst: 'O(√n)', space: 'O(1)', n: 'the number of values, already sorted' },
   howItWorks: [
     'The array must be sorted. Cut it into blocks of about √n values: 16 values make four blocks of 4.',
     'Look only at the last value of each block. If it is smaller than the target, the whole block is too small, so jump over it.',
@@ -204,7 +204,7 @@ export const interpolationSearch: Algorithm = {
   sorts: false,
   summary:
     'Guess where the target should be from its value, the way you open a dictionary near the back for a word starting with T. On evenly spread data it needs very few looks.',
-  complexity: { best: 'O(1)', average: 'O(log log n)', worst: 'O(n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(log log n)', worst: 'O(n)', space: 'O(1)', n: 'the number of values, already sorted; the average needs evenly spread values' },
   howItWorks: [
     'The array must be sorted. Keep a range from low to high that could still hold the target.',
     'Binary search always looks in the middle. Interpolation search asks how far the target is between the two end values, and looks the same fraction of the way along the range.',
@@ -394,7 +394,7 @@ export const exponentialSearch: Algorithm = {
   sorts: false,
   summary:
     'Look at positions 1, 2, 4, 8 and so on until one reaches the target, then binary search between the last two. It is quick when the target sits near the front.',
-  complexity: { best: 'O(1)', average: 'O(log i)', worst: 'O(log n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(log i)', worst: 'O(log n)', space: 'O(1)', n: 'the number of values, already sorted; i is the position of the target' },
   howItWorks: [
     'The array must be sorted. First check position 0.',
     'Then look at position 1, then 2, 4, 8 and so on, doubling the bound each time, while the value there is smaller than the target.',
@@ -588,7 +588,7 @@ export const ternarySearch: Algorithm = {
   sorts: false,
   summary:
     'Like binary search, but with two middle points that cut the range into three parts. Each round keeps one third and throws two thirds away.',
-  complexity: { best: 'O(1)', average: 'O(log n)', worst: 'O(log n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(log n)', worst: 'O(log n)', space: 'O(1)', n: 'the number of values, already sorted' },
   howItWorks: [
     'The array must be sorted. Keep a range from low to high that could still hold the target.',
     'Pick two points, m1 one third of the way along the range and m2 two thirds of the way along.',

@@ -7,16 +7,17 @@ import type { PackTopic } from '../../topic';
 import { KADANE_SUMMARY, KadanePage } from './KadanePage';
 import { PREFIX_SUMMARY, PrefixSumsPage } from './PrefixSumsPage';
 import { exponentialSearch, interpolationSearch, jumpSearch, ternarySearch } from './searches';
+import { barsTraces } from './trace';
 import { slidingWindow, twoPointers } from './windows';
 
-/** A topic drawn by the page the sorting and searching algorithms share. */
+/** A topic drawn by the page the sorting and searching algorithms share, with this pack's text version of its steps. */
 const onBars = (algorithm: Algorithm, keywords: string): PackTopic => ({
   id: algorithm.id,
   name: algorithm.name,
   group: algorithm.group,
   summary: algorithm.summary,
   keywords,
-  render: () => <AlgorithmPage algorithm={algorithm} />,
+  render: () => <AlgorithmPage algorithm={algorithm} makeTrace={barsTraces[algorithm.id]} />,
 });
 
 /** The topics this pack adds to the site, in the order the sidebar lists them. */

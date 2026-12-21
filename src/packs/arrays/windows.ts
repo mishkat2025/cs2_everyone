@@ -40,7 +40,7 @@ export const twoPointers: Algorithm = {
   sorts: false,
   summary:
     'Find two values in a sorted array that add up to a target. A pointer starts at each end and they walk inwards, so each value is looked at once instead of trying every pair.',
-  complexity: { best: 'O(1)', average: 'O(n)', worst: 'O(n)', space: 'O(1)' },
+  complexity: { best: 'O(1)', average: 'O(n)', worst: 'O(n)', space: 'O(1)', n: 'the number of values, already sorted (sorting them first takes O(n log n))' },
   howItWorks: [
     'The array must be sorted. Put a pointer called left on the smallest value and one called right on the largest.',
     'Add the two values they point at and compare the sum with the target.',
@@ -221,7 +221,7 @@ export const slidingWindow: Algorithm = {
   sorts: false,
   summary:
     'Find the largest sum of any k neighbours. Add up the first k once, then slide the window along: add the value that comes in and subtract the one that goes out.',
-  complexity: { best: 'O(n)', average: 'O(n)', worst: 'O(n)', space: 'O(1)' },
+  complexity: { best: 'O(n)', average: 'O(n)', worst: 'O(n)', space: 'O(1)', n: 'the number of values; k, the window size, does not change it' },
   howItWorks: [
     'A window is a run of k neighbouring values. The question is which window has the largest sum.',
     'Add up the first k values. That is the sum of the first window, and the best so far.',
