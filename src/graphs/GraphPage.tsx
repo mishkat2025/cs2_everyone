@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../components/PlayerControls';
+import { StepLog } from '../components/StepLog';
 import {
   Card,
   ErrorNote,
@@ -21,6 +22,7 @@ import {
 import { CodePanel } from '../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../hooks/usePlayer';
 import { Tag } from '../structures/parts';
+import { graphTrace } from './trace';
 import { MAX_EDGES, MAX_NODES, parseGraph, type GraphStep, type Traversal } from './traversals';
 
 // Sizes in the drawing's own units. The picture is then scaled to fill its box.
@@ -73,6 +75,11 @@ export function GraphPage({ traversal }: { traversal: Traversal }) {
   const steps = useMemo(() => (parsed.graph && from ? traversal.run(parsed.graph, from) : []), [traversal, parsed.graph, from]);
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(
+    () => (parsed.graph && from && steps.length > 0 ? graphTrace(traversal, parsed.graph, from, steps) : undefined),
+    [traversal, parsed.graph, from, steps],
+  );
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const shown: GraphStep = current ?? { line: -1, note: '', order: [], frontier: [], tree: [] };
@@ -118,7 +125,7 @@ export function GraphPage({ traversal }: { traversal: Traversal }) {
         }
       >
         {parsed.graph && parsed.edges && steps.length > 0 ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${traversal.name}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
 
             <SimLayout code={<CodePanel sources={traversal.sources} pseudocode={traversal.pseudocode} line={shown.line} />}>
@@ -177,6 +184,7 @@ export function GraphPage({ traversal }: { traversal: Traversal }) {
               </div>
 
               <StepNote>{current ? current.note : 'Press play, or step forward, to watch the search spread through the graph.'}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               {/*
                 Under the note, because these grow and shrink and nothing below them has to move.

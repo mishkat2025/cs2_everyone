@@ -91,6 +91,7 @@ export const bfs: Traversal = {
     'Because a queue is first in, first out, every node one step away is visited before any node two steps away.',
     'That is why the path BFS finds to a node uses the fewest edges possible.',
     'A node is marked as seen when it joins the queue, not when it leaves, so it is never added twice.',
+    'Cost, with V the number of nodes and E the number of edges, each node keeping a list of its neighbours: every reachable node is taken from the queue once and every edge between reachable nodes is looked along twice, once from each end. That is O(V + E) in the worst and the average case. The best case is a start node with no edges: one visit, though a seen array for all V nodes, as in the Java, C++ and C code, still takes O(V) to set up. The C code keeps a grid of 0s and 1s instead of neighbour lists, so it checks all V possible neighbours of every node it visits: O(V²) in the worst case.',
   ],
   pseudocode: [
     'bfs(start):',
@@ -227,6 +228,8 @@ export const dfs: Traversal = {
     'The same node can be pushed more than once, by different neighbours. The "already visited" check after popping throws the extra copies away.',
     'The recursive version of DFS does the same thing: the stack is then the call stack of the program.',
     'Neighbours are pushed last one first, so the first neighbour ends up on top and is visited first.',
+    'Cost, with V the number of nodes and E the number of edges, each node keeping a list of its neighbours: every reachable node is visited once and every edge between reachable nodes is looked along twice, once from each end. That is O(V + E) in the worst and the average case. The best case is a start node with no edges: one visit, though a visited array for all V nodes, as in the Java, C++ and C code, still takes O(V) to set up. The C code keeps a grid of 0s and 1s instead of neighbour lists, so it checks all V possible neighbours of every node it visits: O(V²) in the worst case.',
+    'Because a node can sit on the stack more than once, the stack can hold up to one entry per edge. That is why the extra memory is O(V + E) here, and O(V) for the recursive version.',
   ],
   pseudocode: [
     'dfs(start):',
