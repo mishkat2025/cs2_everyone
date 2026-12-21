@@ -475,7 +475,7 @@ export function HillPage() {
       </Card>
 
       <Card title="Which keys work, and how the cipher is broken" bodyClassName="grid gap-6 xl:grid-cols-2">
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
           <h3 className="m-0 text-base font-semibold text-ink">A key must have an inverse</h3>
           <Prose>
             The receiver undoes the key by multiplying with its inverse matrix. That inverse exists only when the
