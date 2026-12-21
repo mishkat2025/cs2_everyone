@@ -5,6 +5,7 @@
 import { useMemo, useState } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { MAX_BASE, MAX_EXPONENT, MAX_MODULUS, runPower, type PowerStep, type Pow
 import { powerPseudocode, powerSources } from './fastPowerCode';
 import { attempt, fmt } from './parse';
 import { Board, Examples, IntField, NumBox } from './parts';
+import { powerTrace } from './trace';
 
 export const POWER_SUMMARY =
   'Works out base^exponent mod m with a handful of multiplications by squaring once per bit of the exponent. RSA and Diffie-Hellman could not work without it.';
@@ -38,6 +40,8 @@ export function FastPowerPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? powerTrace(trace) : undefined), [trace]);
 
   return (
     <>
@@ -51,6 +55,8 @@ export function FastPowerPage() {
           { label: 'One at a time', value: 'e multiplications' },
           { label: 'A 2048-bit exponent', value: 'about 3 000' },
           { label: 'Running time', value: 'O(log e)' },
+          { label: 'Best / average / worst', value: 'b + 1 / about 1.5b / 2b multiplications, b = bits of e ≥ 1' },
+          { label: 'Extra memory', value: 'O(1): numbers below m' },
         ]}
       />
 
@@ -83,7 +89,7 @@ export function FastPowerPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Fast exponentiation, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={powerSources} pseudocode={powerPseudocode} line={current?.line ?? -1} />}>
               <Board>
@@ -110,6 +116,7 @@ export function FastPowerPage() {
                   ? current.note
                   : `How do you work out ${trace.base}^${fmt(trace.exponent)} mod ${fmt(trace.modulus)} without multiplying ${fmt(trace.exponent)} times? Read the exponent's bits from the left: square for every bit, and multiply by the base for every 1. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <div className="grid gap-4 xl:grid-cols-2">
                 <Ladder trace={trace} step={current} />
                 <Comparison trace={trace} step={current} />

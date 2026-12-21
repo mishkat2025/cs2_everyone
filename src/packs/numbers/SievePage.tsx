@@ -4,12 +4,14 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, Segmented, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
 import { attempt, fmt } from './parse';
 import { Board, Examples, IntField } from './parts';
+import { sieveTrace } from './trace';
 import { MAX_LIMIT, MIN_LIMIT, runSieve, type SieveCell, type SieveStep } from './sieve';
 import { sievePseudocode, sieveSources } from './sieveCode';
 
@@ -52,6 +54,8 @@ export function SievePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? sieveTrace(trace, pace === 'grouped') : undefined), [trace, pace]);
 
   return (
     <>
@@ -62,6 +66,7 @@ export function SievePage() {
         stats={[
           { label: 'Running time', value: 'O(n log log n)' },
           { label: 'Memory', value: 'n true/false flags' },
+          { label: 'Best, average, worst (n = the limit)', value: 'O(n log log n) every time' },
           { label: 'Primes up to 100', value: '25' },
           { label: 'Described', value: 'about 240 BC' },
         ]}
@@ -98,7 +103,7 @@ export function SievePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Sieve of Eratosthenes, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={sieveSources} pseudocode={sievePseudocode} line={current?.line ?? -1} />}>
               <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_17rem] 2xl:grid-cols-1 min-[1800px]:grid-cols-[minmax(0,1fr)_17rem]">
@@ -112,6 +117,7 @@ export function SievePage() {
                   ? current.note
                   : `Which numbers up to ${trace.n} are prime? The sieve never divides: it walks up the grid, and each time it meets a number nothing has crossed off, that number is prime and its multiples get crossed off. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="p, the number being tried" value={current && current.p > 0 ? current.p : '–'} />
                 <Counter label="Primes found" value={current?.primesFound ?? 0} />

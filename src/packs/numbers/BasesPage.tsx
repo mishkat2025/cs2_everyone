@@ -5,6 +5,7 @@
 import { useMemo, useState } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, ErrorNote, HowItWorks, Legend, PageHeader, Panel, Segmented, SimLayout, StepNote, Swatch, TextField, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_VALUE, readValue, runBases, toBase, type BaseFrom, type BaseStep, t
 import { basesPseudocode, basesSources } from './basesCode';
 import { attempt, fmt } from './parse';
 import { Board, Examples, NumBox, boxTone, type BoxTone } from './parts';
+import { basesTrace } from './trace';
 
 export const BASES_SUMMARY =
   'Writes a number in base 2 and base 16 by dividing and keeping the remainders, and reads it back by adding place values. Computers store everything as bits.';
@@ -49,6 +51,8 @@ export function BasesPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? basesTrace(trace) : undefined), [trace]);
 
   // Switching the starting base keeps the same number, rewritten in the new base.
   const changeFrom = (next: BaseFrom) => {
@@ -69,6 +73,8 @@ export function BasesPage() {
           { label: 'One hex digit', value: '4 bits' },
           { label: 'One byte', value: '8 bits, 2 hex digits' },
           { label: 'Largest 16-bit value', value: 'FFFF = 65 535' },
+          { label: 'Best, average, worst', value: 'one step per digit: O(log n)' },
+          { label: 'Extra memory', value: 'O(log n): the digits' },
         ]}
       />
 
@@ -102,7 +108,7 @@ export function BasesPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Binary and hexadecimal, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={basesSources} pseudocode={basesPseudocode} line={current?.line ?? -1} />}>
               <Board>
@@ -117,6 +123,7 @@ export function BasesPage() {
                     ? `How is ${fmt(trace.value)} written with only 0s and 1s? Divide by 2 again and again: each remainder is one bit, starting from the right. Press play, or step forward.`
                     : `What number is ${from === 'bin' ? trace.binary : trace.hex} in ${NAMES[from]}? Every digit has a place value; add up what each digit is worth. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)]">
                 <div className="flex flex-wrap items-start gap-4 lg:flex-col">
                   <NumBox label="Decimal" value={current?.decimal != null ? fmt(current.decimal) : from === 'dec' ? fmt(trace.value) : undefined} tone={current?.done ? 'done' : from === 'dec' ? 'plain' : 'cipher'} />

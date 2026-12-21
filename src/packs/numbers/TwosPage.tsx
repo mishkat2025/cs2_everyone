@@ -4,11 +4,13 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, Segmented, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { attempt, signed } from './parse';
 import { Board, Examples, IntField, boxTone, type BoxTone } from './parts';
+import { twosTrace } from './trace';
 import { bitText, encode, highest, lowest, runTwos, weight, type Bit, type TwosOp, type TwosStep, type TwosTrace, type Width } from './twos';
 import { twosPseudocode, twosSources } from './twosCode';
 
@@ -48,6 +50,8 @@ export function TwosPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? twosTrace(trace) : undefined), [trace]);
   const range = `From ${signed(lowest(width))} to ${highest(width)}.`;
 
   return (
@@ -62,6 +66,8 @@ export function TwosPage() {
           { label: 'To negate', value: 'flip the bits, add 1' },
           { label: 'Top bit worth', value: '−2^(n−1)' },
           { label: 'Used by', value: 'nearly every CPU' },
+          { label: 'Adding, every case', value: 'one step per bit: O(n) for n bits' },
+          { label: 'Extra memory', value: 'one carry bit' },
         ]}
       />
 
@@ -104,7 +110,7 @@ export function TwosPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Two's complement, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={twosSources} pseudocode={twosPseudocode} line={current?.line ?? -1} />}>
               <Board>
@@ -124,6 +130,7 @@ export function TwosPage() {
                   ? current.note
                   : `How does a computer work out ${signed(trace.a)} ${op === 'add' ? '+' : '−'} ${trace.b < 0 ? `(${signed(trace.b)})` : trace.b} with only ${width} bits and no minus sign? First each number is written in bits, then an ordinary adder adds them. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label={`Fits in ${width} bits`} value={`${signed(lowest(width))} to ${highest(width)}`} />
                 <Counter label="True answer" value={signed(trace.exact)} />

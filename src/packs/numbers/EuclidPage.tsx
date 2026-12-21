@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Segmented, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_EUCLID, article, runEuclid, type EuclidMode, type EuclidStep, type 
 import { euclidPseudocode, euclidSources } from './euclidCode';
 import { attempt, fmt, signed } from './parse';
 import { Board, Examples, IntField } from './parts';
+import { euclidTrace } from './trace';
 
 export const EUCLID_SUMMARY =
   'Finds the greatest common divisor of two numbers by repeated remainders, pictured as cutting a rectangle into squares. The extended version also finds the x and y that RSA needs.';
@@ -42,6 +44,8 @@ export function EuclidPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? euclidTrace(trace) : undefined), [trace]);
 
   return (
     <>
@@ -51,6 +55,8 @@ export function EuclidPage() {
         summary={EUCLID_SUMMARY}
         stats={[
           { label: 'Divisions', value: 'O(log min(a, b))' },
+          { label: 'Best / average / worst', value: '1 / O(log min(a, b)) / O(log min(a, b)) divisions' },
+          { label: 'Extra memory', value: 'O(1): a few numbers' },
           { label: 'Slowest inputs', value: 'Fibonacci neighbours' },
           { label: 'Written down', value: 'about 300 BC' },
           { label: 'Used in', value: 'RSA key generation' },
@@ -89,7 +95,7 @@ export function EuclidPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Euclid's algorithm, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={euclidSources[trace.mode]} pseudocode={euclidPseudocode[trace.mode]} line={current?.line ?? -1} />}>
               <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] 2xl:grid-cols-1 min-[1800px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -103,6 +109,7 @@ export function EuclidPage() {
                   ? current.note
                   : `What is the largest square that tiles ${article(trace.a)} ${trace.a} by ${trace.b} rectangle exactly? Its side is gcd(${trace.a}, ${trace.b}). Cut off the biggest squares that fit, then do the same to what is left. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Divisions" value={current ? current.rows - (trace.mode === 'gcd' ? 0 : 2) : 0} />
                 <Counter label="Squares cut" value={fmt(current?.squaresShown ?? 0)} />

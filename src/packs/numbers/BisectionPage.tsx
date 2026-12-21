@@ -5,6 +5,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { GlideBand } from '../../components/GlideBand';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Panel, SimLayout, StepNote, Swatch, cx } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { MAX_N, MAX_PLACES, runBisection, showDyadic, toNumber, type BisectStep,
 import { bisectionPseudocode, bisectionSources } from './bisectionCode';
 import { attempt, fmt } from './parse';
 import { Board, Examples, IntField, NumBox } from './parts';
+import { bisectionTrace } from './trace';
 
 export const BISECTION_SUMMARY =
   'Finds a square root by trapping it between low and high and halving the gap each time. The same idea as binary search, and the simplest way to solve an equation by computer.';
@@ -36,6 +38,8 @@ export function BisectionPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (trace ? bisectionTrace(trace) : undefined), [trace]);
   const tries = current?.probes ?? 0;
 
   return (
@@ -50,6 +54,9 @@ export function BisectionPage() {
           { label: 'Whole part of √n', value: 'about log₂ n tries' },
           { label: 'Each decimal place', value: 'about 3.3 more' },
           { label: 'Running time', value: 'O(log n)' },
+          { label: 'Best, average, worst', value: 'O(log n + places) tries' },
+          { label: 'Works because', value: 'mid² ≤ n is true up to √n, then false' },
+          { label: 'Extra memory', value: 'O(1): low, high, mid' },
         ]}
       />
 
@@ -80,7 +87,7 @@ export function BisectionPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Square roots by bisection, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={bisectionSources} pseudocode={bisectionPseudocode} line={current?.line ?? -1} />}>
               <Board>
@@ -100,6 +107,7 @@ export function BisectionPage() {
                   ? current.note
                   : `What is the square root of ${fmt(trace.n)}? Guess the middle of the range it must lie in, square the guess, and throw away the half that cannot hold the answer. Press play, or step forward.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <History trace={trace} step={current} />
               <CounterRow>
                 <Counter label="Tries so far" value={`${tries} of ${trace.probes.length}`} />
