@@ -278,3 +278,34 @@ Format in `docs/spec/R9-decision-log.md`.
 > one value; SCC's counter `arrowsFollowed` also counts arrows to visited nodes; LCS, edit distance and
 > knapsack notes name cells as "above" or "diagonal" (the text version prefixes each with its cell). Static
 > cards (comparison tables, finished boards) have no step list, as before.
+
+> **ADR-015 — Hardening: how it was measured and what was fixed** · 2026-12-21 · accepted (agent decisions;
+> the owner asked for the recommended choice while away)
+> **Context:** S10 audits accessibility (R4), performance (R6), cleanup, phone sizes, routes and the look of
+> unchanged areas, and fixes what it finds within the owner rules (no dependencies, no deployment changes, no
+> change to what a simulation teaches). Full record in `docs/HARDENING.md`.
+> **Decisions and reasons.**
+> (1) *Measuring in headless Microsoft Edge.* The in-app browser pane stayed hidden all session, so the page drew
+> no frames: no LCP, no animation frames, and previews never started. The already-installed Edge was driven from
+> Node over the DevTools protocol (a throwaway script outside the repository, no package added) for every
+> frame-dependent check. It is Chromium, like the in-app browser, so it is not counted as a second browser.
+> (2) *Pre-existing defects fixed although they predate the program,* because they fail R4, R6 or WCAG and the
+> fixes change no simulation's behaviour or text: the search box's focus (Tab escaped the modal box, Escape then
+> stopped working, focus was lost on close), the area pages' heading order (h1 → h3), the Hill cipher page's
+> 172 px sideways scroll, and the home page quick sort's note shifting the page on phones (CLS up to 0.055).
+> Each is one small commit and looks the same on a desktop.
+> (3) *Program-made defects fixed:* the current step's number in the step list (contrast 3.89:1 in the light
+> theme), the topic loading placeholder (CLS ≈ 0.072 on every topic opened cold on a phone, from S1's on-demand
+> loading), the motion button's words squeezing the area tabs at 1280 px (S1), and arrow keys doing nothing with
+> focus on a playback button (S3 shared controls; now handled in `PlayerControls` for its own player, so the
+> elliptic-curves page with two players steps only the focused one).
+> (4) *44 px on touch screens* for the top-bar buttons and the home page's pause button, through the
+> `pointer-coarse:` variant already used by the player, so mouse users see no change.
+> **Not done, on purpose:** raising every existing page's own controls (text boxes, example buttons, code tabs,
+> copy button) to 44 px: they meet WCAG 2.2 AA (24 px), R4's 44 px names the simulation controls, and it would
+> touch dozens of pages. The start-up long task (69 ms desktop, up to 338 ms on a 4× slowed phone) needs the
+> main file split further: a structural change for the owner. The light theme's decorative yellow bar beside the
+> simplified note (1.61:1) is left, because the bold label carries the meaning.
+> **Consequences:** R6's CLS budget is met on the measured runs (home 0.006 after scrolling, topics ≤ 0.0014);
+> previews never exceeded 4 at once; timers and listeners do not accumulate over 300 topic visits and the heap
+> levels off at about 15.5 MB. **NOT RUN:** a screen reader, INP, Firefox and Safari, a real phone.
