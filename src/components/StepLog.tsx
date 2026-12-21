@@ -35,7 +35,9 @@ export function StepLog({ trace, player }: { trace: Trace<unknown, unknown, unkn
                       now ? 'border-accent bg-accent-soft font-semibold text-ink' : 'border-transparent text-ink-2',
                     )}
                   >
-                    <span className="w-8 shrink-0 text-right font-mono text-muted tabular-nums">{step.index}</span>
+                    <span className={cx('w-8 shrink-0 text-right font-mono tabular-nums', now ? 'text-ink-2' : 'text-muted')}>
+                      {step.index}
+                    </span>
                     <span className="min-w-0">
                       {now && <span className="sr-only">Current step. </span>}
                       {step.a11y}
