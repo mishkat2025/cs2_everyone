@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, Segmented, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -11,6 +12,7 @@ import { PresetRow } from './parts';
 import { MAX_RLE_TEXT, parseCode, parsePlain, rleEncode, rlePseudocode, runDecode, runEncode, type RleMode, type RleStep, type RleTrace } from './rle';
 import { rleSources } from './rleCode';
 import { Strip, type StripProps } from './Strip';
+import { rleTrace } from './trace';
 
 export const RLE_SUMMARY =
   'The simplest compression: a run of the same letter becomes a count and the letter, so aaaab becomes 4a1b. Great for long runs, and worse than nothing without them.';
@@ -65,6 +67,7 @@ export function RlePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? rleTrace(trace) : undefined), [trace]);
 
   const inLength = trace?.input.length ?? 0;
   const outLength = trace?.output.length ?? 0;
@@ -81,6 +84,8 @@ export function RlePage() {
           { label: 'Best case', value: 'one run: 20 letters to 3' },
           { label: 'Worst case', value: 'twice as long' },
           { label: 'Lossless', value: 'yes' },
+          { label: 'Extra memory', value: 'O(1) besides the output' },
+          { label: 'n', value: 'length of the text' },
         ]}
       />
 
@@ -136,7 +141,7 @@ export function RlePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Run-length encoding, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={rleSources} pseudocode={rlePseudocode} line={current ? current.line : -1} />}>
               <Strip {...rleStrip(trace, current)} />
@@ -147,6 +152,7 @@ export function RlePage() {
                     ? `Press play to read ${trace.input} from left to right, turning each run of one letter into a count and the letter.`
                     : `Press play to read ${trace.input} from left to right: each count says how many times to write the letter after it.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label={encoding ? 'Text length' : 'Code length'} value={inLength} />
                 <Counter label={encoding ? 'Code so far' : 'Output so far'} value={current?.output.length ?? 0} />

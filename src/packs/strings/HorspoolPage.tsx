@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Label, Legend, PageHeader, Panel, SimLayout, StepNote } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { runNaive } from './naive';
 import { KeyTable, PresetRow, SearchFields, SearchLegend, columnsFor, describeMatches, searchStrip } from './parts';
 import { parseSearch, type Tone } from './search';
 import { Strip } from './Strip';
+import { horspoolTrace } from './trace';
 
 export const HORSPOOL_SUMMARY =
   'Compare the pattern from its right end, then jump ahead by a table of letters. On ordinary text most letters are skipped without ever being read.';
@@ -47,6 +49,7 @@ export function HorspoolPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? horspoolTrace(trace) : undefined), [trace]);
   const columns = useMemo(() => (trace ? columnsFor(steps, trace.text, trace.pattern) : 0), [steps, trace]);
 
   return (
@@ -57,10 +60,12 @@ export function HorspoolPage() {
         aka="Horspool's algorithm"
         summary={HORSPOOL_SUMMARY}
         stats={[
+          { label: 'Best case', value: 'O(n / m)' },
           { label: 'Ordinary text', value: 'about n / m tries' },
           { label: 'Worst case', value: 'O(n × m)' },
           { label: 'Table', value: 'one entry per letter' },
           { label: 'Published', value: '1980' },
+          { label: 'n and m', value: 'text, pattern lengths' },
         ]}
       />
 
@@ -87,7 +92,7 @@ export function HorspoolPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Boyer-Moore-Horspool, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={horspoolSources} pseudocode={horspoolPseudocode} line={current ? current.line : -1} />}>
               <div>
@@ -99,6 +104,7 @@ export function HorspoolPage() {
                   ? current.note
                   : `Press play. First Horspool works out how far ${trace.pattern} may jump for each letter, then it searches ${trace.text}, comparing from the right.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <Panel title="Shift table" hint={`Letters not listed shift by m = ${trace.pattern.length}`}>
                 <KeyTable label={`Shift table: ${tableEntries(trace, current).map((entry) => `${entry.key} ${entry.value}`).join(', ')}.`} entries={tableEntries(trace, current)} />
               </Panel>

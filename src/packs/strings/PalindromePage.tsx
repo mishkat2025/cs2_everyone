@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, SimLayout, StepNote, Swatch, TextField } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { palindromeSources } from './palindromeCode';
 import { PresetRow } from './parts';
 import { parseLetters } from './search';
 import { Strip, type StripProps } from './Strip';
+import { palindromeTrace } from './trace';
 
 export const PALINDROME_SUMMARY =
   'Find the longest stretch of a text that reads the same both ways, by growing outwards from every possible centre. Simple, needs no extra memory, and takes O(n²) at worst.';
@@ -54,6 +56,7 @@ export function PalindromePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? palindromeTrace(trace) : undefined), [trace]);
   const centre = current?.centre ? 2 * current.centre.from + current.centre.length - 1 : undefined;
 
   return (
@@ -65,9 +68,12 @@ export function PalindromePage() {
         summary={PALINDROME_SUMMARY}
         stats={[
           { label: 'Centres', value: '2n − 1' },
+          { label: 'Best case', value: 'O(n)' },
+          { label: 'Ordinary text', value: 'about O(n)' },
           { label: 'Worst case', value: 'O(n²)' },
           { label: 'Extra memory', value: 'O(1)' },
           { label: 'Linear-time rival', value: 'Manacher, 1975' },
+          { label: 'n', value: 'text length' },
         ]}
       />
 
@@ -99,7 +105,7 @@ export function PalindromePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Longest palindrome, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={palindromeSources} pseudocode={palindromePseudocode} line={current ? current.line : -1} />}>
               <Strip {...palStrip(trace, current)} />
@@ -108,6 +114,7 @@ export function PalindromePage() {
                   ? current.note
                   : `Press play. Every palindrome has a centre: a letter, or the gap between two letters. ${trace.text} has ${2 * trace.text.length - 1} of them, and each one is grown outwards in turn.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Comparisons" value={current?.comparisons ?? 0} />
                 <Counter label={`Centre c, from 0 to ${2 * trace.text.length - 2}`} value={centre ?? '-'} />

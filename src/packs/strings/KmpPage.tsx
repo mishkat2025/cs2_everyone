@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Label, Legend, PageHeader, SimLayout, StepNote } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -13,6 +14,7 @@ import { runNaive } from './naive';
 import { PresetRow, SearchFields, SearchLegend, columnsFor, describeMatches, matchBands } from './parts';
 import { parseSearch } from './search';
 import { Strip, type StripProps } from './Strip';
+import { kmpTrace } from './trace';
 
 export const KMP_SUMMARY =
   'Find a pattern without ever stepping back in the text. A small table, built from the pattern alone, says how far the pattern can jump after a mismatch.';
@@ -86,6 +88,7 @@ export function KmpPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? kmpTrace(trace) : undefined), [trace]);
   const phase = current ? current.phase : 'start';
   // Near the end of the text the pattern can hang off it; leave room for that from the start.
   const searchColumns = useMemo(() => (trace ? columnsFor(trace.steps.slice(trace.searchStart), trace.text, trace.pattern) : 0), [trace]);
@@ -100,8 +103,10 @@ export function KmpPage() {
         stats={[
           { label: 'Build the table', value: 'O(m)' },
           { label: 'Search', value: 'O(n)' },
+          { label: 'Best, average, worst', value: 'O(n + m)' },
           { label: 'Extra memory', value: 'O(m)' },
           { label: 'Published', value: '1977' },
+          { label: 'n and m', value: 'text, pattern lengths' },
         ]}
       />
 
@@ -128,7 +133,7 @@ export function KmpPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Knuth-Morris-Pratt, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={kmpSources} pseudocode={kmpPseudocode} line={current ? current.line : -1} />}>
               <div>
@@ -147,6 +152,7 @@ export function KmpPage() {
                   ? current.note
                   : `Press play. First KMP studies ${trace.pattern} on its own to fill the table fail, then it searches ${trace.text} using that table.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Comparisons for the table" value={current?.buildComparisons ?? 0} />
                 <Counter label="Comparisons in the search" value={current?.comparisons ?? 0} />

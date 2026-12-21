@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, PageHeader, SimLayout, StepNote } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -11,6 +12,7 @@ import { naiveSources } from './naiveCode';
 import { PresetRow, SearchFields, SearchLegend, describeMatches, searchStrip } from './parts';
 import { Strip } from './Strip';
 import { parseSearch, type SearchStep } from './search';
+import { naiveTrace } from './trace';
 
 export const NAIVE_SUMMARY =
   'Try the pattern at every position of the text and compare letter by letter. Simple and often fast enough, but repetitive text can make it check the same letters over and over.';
@@ -35,6 +37,7 @@ export function NaivePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? naiveTrace(trace) : undefined), [trace]);
 
   return (
     <>
@@ -44,10 +47,12 @@ export function NaivePage() {
         aka="brute-force search"
         summary={NAIVE_SUMMARY}
         stats={[
+          { label: 'Best case', value: 'O(n)' },
           { label: 'Worst case', value: 'O(n × m)' },
           { label: 'Ordinary text', value: 'about O(n)' },
           { label: 'Extra memory', value: 'O(1)' },
           { label: 'Positions tried', value: 'n − m + 1' },
+          { label: 'n and m', value: 'text, pattern lengths' },
         ]}
       />
 
@@ -74,7 +79,7 @@ export function NaivePage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Naive string search, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={naiveSources} pseudocode={naivePseudocode} line={current ? current.line : -1} />}>
               <Strip {...searchStrip(current, trace.text, trace.pattern)} />
@@ -83,6 +88,7 @@ export function NaivePage() {
                   ? current.note
                   : `Press play to slide ${trace.pattern} along ${trace.text}, one place at a time, comparing from the left each time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Letter comparisons" value={current?.comparisons ?? 0} />
                 <Counter label={`Position s, from 0 to ${trace.text.length - trace.pattern.length}`} value={current ? current.shift : '-'} />

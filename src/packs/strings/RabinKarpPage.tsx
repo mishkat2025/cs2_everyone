@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import { Card, Counter, CounterRow, ErrorNote, HowItWorks, Legend, NumberField, PageHeader, Panel, SimLayout, StepNote, Swatch } from '../../components/ui';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
@@ -12,6 +13,7 @@ import { letterValue, parseHashSettings, rkPseudocode, runRabinKarp, type RkStep
 import { rabinKarpSources } from './rabinKarpCode';
 import { parseSearch, plural, type Tone } from './search';
 import { Strip, type Band, type BandTone, type StripProps } from './Strip';
+import { rabinKarpTrace } from './trace';
 
 export const RABIN_KARP_SUMMARY =
   'Compare numbers instead of letters: each window of the text gets a hash that is updated in a few sums as the window slides. Letters are checked only when the hashes agree.';
@@ -86,6 +88,7 @@ export function RabinKarpPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace ? rabinKarpTrace(trace) : undefined), [trace]);
 
   const hashTone: Tone = current?.verdict === 'differ' ? 'mismatch' : current?.verdict ? 'match' : 'idle';
 
@@ -97,10 +100,13 @@ export function RabinKarpPage() {
         aka="rolling hash search"
         summary={RABIN_KARP_SUMMARY}
         stats={[
+          { label: 'Best case', value: 'O(n + m)' },
           { label: 'Usual time', value: 'O(n + m)' },
           { label: 'Worst case', value: 'O(n × m)' },
           { label: 'Update per slide', value: 'O(1)' },
+          { label: 'Extra memory', value: 'O(1)' },
           { label: 'Published', value: '1987' },
+          { label: 'n and m', value: 'text, pattern lengths' },
         ]}
       />
 
@@ -137,7 +143,7 @@ export function RabinKarpPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Rabin-Karp, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={rabinKarpSources} pseudocode={rkPseudocode} line={current ? current.line : -1} />}>
               <Strip {...rkStrip(trace, current)} />
@@ -146,6 +152,7 @@ export function RabinKarpPage() {
                   ? current.note
                   : `Press play. Rabin-Karp turns ${trace.pattern} and every ${trace.pattern.length}-letter window of the text into a number from 0 to ${trace.modulus - 1}, and compares those numbers.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)]">
                 <Panel title="Hashes">
                   <KeyTable
