@@ -3,6 +3,7 @@
 import { StructurePage } from '../../structures/StructurePage';
 import type { Structure } from '../../structures/types';
 import type { PackTopic } from '../../topic';
+import { balancedTraces } from './trace';
 import { avl } from './avl';
 import { bTree } from './bTree';
 import { redBlack } from './redBlack';
@@ -23,5 +24,5 @@ export const topics: PackTopic[] = structures.map((structure) => ({
   group: 'Balanced trees',
   summary: structure.summary,
   keywords: keywords[structure.id],
-  render: () => <StructurePage structure={structure} group="Balanced trees" />,
+  render: () => <StructurePage structure={structure} group="Balanced trees" makeTrace={balancedTraces[structure.id as keyof typeof balancedTraces]} />,
 }));
