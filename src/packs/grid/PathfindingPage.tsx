@@ -19,6 +19,7 @@ import {
   Swatch,
   cx,
 } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { type GridMap, MUD, MUD_COST, OPEN, WALL, cellName, plural } from './grid';
@@ -27,6 +28,7 @@ import { ControlGroup, PresetRow, StepCard } from './parts';
 import { GRID_SIZES, PATH_PRESETS, type GridSize, type PresetId, presetMap } from './pathPresets';
 import { FRONTIER, PATH, SEARCHES, type SearchKind, VISITED, runSearch, searchPseudocode, stateAt } from './pathfinding';
 import { searchSources } from './pathfindingCode';
+import { pathfindingTrace } from './trace';
 
 export const PATHFINDING_SUMMARY =
   'Find a route across a grid around walls and through mud. Five searches differ only in which waiting square they look at next, and that one choice changes everything.';
@@ -82,6 +84,7 @@ export function PathfindingPage() {
   const state = useMemo(() => stateAt(map, steps, player.step), [map, steps, player.step]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const done = steps.length > 0 && player.step === steps.length;
+  const log = useMemo(() => (trace.error ? undefined : pathfindingTrace(map, kind, trace)), [map, kind, trace]);
 
   /** Drawing on the grid: what happens depends on the square the drag starts on. */
   const paint = (cell: number, first: boolean) => {
@@ -140,6 +143,8 @@ export function PathfindingPage() {
         stats={[
           { label: 'BFS and DFS', value: 'O(n)' },
           { label: 'Dijkstra and A*', value: 'O(n log n)' },
+          { label: 'Best case, goal beside the start (not DFS)', value: 'O(1)' },
+          { label: 'Extra space, n squares', value: 'O(n)' },
           { label: 'Moves', value: 'Up, right, down, left' },
           { label: 'Mud costs', value: String(MUD_COST) },
         ]}
@@ -194,6 +199,7 @@ export function PathfindingPage() {
       <StepCard
         player={player}
         ready={!trace.error}
+        region="Pathfinding on a grid, step by step"
         legend={
           <>
             <Swatch className="bg-accent">S start, G goal</Swatch>
@@ -215,6 +221,7 @@ export function PathfindingPage() {
             ? current.note
             : `${about.label} starts with only the start square S in the frontier. Press play, or step forward, to watch it spread towards G. Draw on the grid first if you like.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
         <CounterRow>
           <Counter label="Squares visited" value={current?.visited ?? 0} />
           <Counter label="In the frontier" value={current?.frontier ?? 1} />

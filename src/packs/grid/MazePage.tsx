@@ -20,6 +20,7 @@ import {
   Swatch,
   cx,
 } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { plural } from './grid';
@@ -35,6 +36,7 @@ import {
 } from './maze';
 import { backtrackerSources, primSources } from './mazeCode';
 import { ControlGroup, PresetRow, StepCard } from './parts';
+import { mazeTrace } from './trace';
 
 export const MAZE_SUMMARY =
   'Carve a maze with exactly one route between any two cells, using a random walk that backs up from dead ends, or a maze that grows outwards. Then solve it.';
@@ -80,6 +82,7 @@ export function MazePage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace && !trace.error ? mazeTrace(trace, method, seed) : undefined), [trace, method, seed]);
   const marks = useMemo(() => (trace ? mazeStateAt(trace, player.step) : undefined), [trace, player.step]);
   const error = seedError ?? trace?.error;
   const waitingName = method === 'backtracker' ? 'On the stack' : 'In the frontier';
@@ -112,6 +115,8 @@ export function MazePage() {
         summary={MAZE_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(cells)' },
+          { label: 'Best, average, worst', value: 'All O(cells)' },
+          { label: 'Extra space', value: 'O(cells)' },
           { label: 'Walls knocked down', value: 'cells - 1' },
           { label: 'Routes between two cells', value: 'Exactly 1' },
           { label: 'Random', value: 'Seeded' },
@@ -146,6 +151,7 @@ export function MazePage() {
         player={player}
         ready={Boolean(trace && !trace.error)}
         notReady="Fix the seed above to carve a maze."
+        region="Maze generation, step by step"
         legend={
           <>
             <Swatch className="bg-compare">Working on</Swatch>
@@ -183,6 +189,7 @@ export function MazePage() {
                     method === 'backtracker' ? 'backtracker walk and back up' : 'maze grow from its frontier'
                   }, then the solver find the way through.`}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
             <CounterRow>
               <Counter label="Cells in the maze" value={`${current?.carved ?? 0} of ${w * h}`} />
               <Counter label={waitingName} value={solving ? 0 : current?.waiting ?? 0} />

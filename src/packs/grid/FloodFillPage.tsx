@@ -18,6 +18,7 @@ import {
   Swatch,
   cx,
 } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -26,6 +27,7 @@ import { GridBoard } from './GridBoard';
 import { type FloodStep, type Order, PAINTS, type Picture, floodPseudocode, parsePicture, pictureAt, runFlood } from './floodFill';
 import { floodSources } from './floodFillCode';
 import { ControlGroup, Empty, PresetRow, StepCard } from './parts';
+import { floodTrace } from './trace';
 
 export const FLOOD_SUMMARY =
   'The paint-bucket tool: repaint one square and every square of the same colour joined to it. A to-do list of squares decides the order, as a queue or a stack.';
@@ -84,6 +86,10 @@ export function FloodFillPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(
+    () => (trace.error ? undefined : floodTrace({ cols: picture.cols, rows: picture.rows, start, paint, order, diagonal }, trace)),
+    [trace, picture, start, paint, order, diagonal],
+  );
   const image = useMemo(() => pictureAt(picture, steps, player.step, paint), [picture, steps, player.step, paint]);
   const { cols, rows } = picture;
   const list = order === 'queue' ? 'queue' : 'stack';
@@ -155,6 +161,8 @@ export function FloodFillPage() {
         summary={FLOOD_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(n)' },
+          { label: 'Best case, nothing to paint', value: 'O(1)' },
+          { label: 'Extra space, n squares', value: 'O(n)' },
           { label: 'Each square', value: 'Added once' },
           { label: 'To-do list', value: 'Queue or stack' },
           { label: 'Neighbours', value: '4 or 8' },
@@ -227,6 +235,7 @@ export function FloodFillPage() {
       <StepCard
         player={player}
         ready={!trace.error}
+        region="Flood fill, step by step"
         legend={
           <>
             {PAINTS.map((p) => (
@@ -271,6 +280,7 @@ export function FloodFillPage() {
               ? `${cellName(start, cols)} is already ${oldName}, so pouring ${oldName} there changes nothing. Step forward to see the check that stops it, or pick another colour.`
               : `The paint goes in at ${cellName(start, cols)}, a ${oldName} square, and turns it ${PAINTS[paint].name}. Press play, or step forward, to watch it spread to every ${oldName} square joined to it.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
         <CounterRow>
           <Counter label="Squares painted" value={current?.count ?? 0} />
           <Counter label={`In the ${list}`} value={todo.length} />

@@ -12,6 +12,7 @@ export function StepCard({
   code,
   ready = true,
   notReady = 'Fix the input above to see the steps.',
+  region,
   children,
 }: {
   legend: ReactNode;
@@ -20,12 +21,14 @@ export function StepCard({
   /** False while the input has an error: the card then says so instead. */
   ready?: boolean;
   notReady?: string;
+  /** What screen readers call the player and picture, for example "Flood fill, step by step". */
+  region: string;
   children: ReactNode;
 }) {
   return (
     <Card title="Step by step" action={<Legend>{legend}</Legend>}>
       {ready ? (
-        <div className="flex flex-col gap-5">
+        <div role="region" aria-label={region} className="flex flex-col gap-5">
           <PlayerControls player={player} />
           <SimLayout code={code}>{children}</SimLayout>
         </div>

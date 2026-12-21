@@ -19,6 +19,7 @@ import {
   Swatch,
   cx,
 } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -27,6 +28,7 @@ import { astarSources } from './astarCode';
 import { type GridMap, OPEN, WALL, cellName, parseMap, plural } from './grid';
 import { GridBoard } from './GridBoard';
 import { ControlGroup, Empty, PresetRow, StepCard } from './parts';
+import { astarTrace } from './trace';
 
 export const ASTAR_SUMMARY =
   'The shortest path, found by always looking next at the square with the lowest f = g + h: the cost so far plus a guess of the cost left. A good guess saves most of the work.';
@@ -82,6 +84,7 @@ export function AStarPage() {
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
+  const log = useMemo(() => (trace.error ? undefined : astarTrace(map, heuristic, trace)), [map, heuristic, trace]);
   const { cols, rows } = map;
   const h = trace.h;
 
@@ -174,6 +177,9 @@ export function AStarPage() {
         summary={ASTAR_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(E log V)' },
+          { label: 'V squares, E moves', value: 'E ≤ 4V' },
+          { label: 'Best case, d path moves', value: 'O(d log d)' },
+          { label: 'Extra space', value: 'O(V)' },
           { label: 'Finds', value: 'Cheapest path' },
           { label: 'Needs', value: 'h never too high' },
           { label: 'Published', value: '1968' },
@@ -232,6 +238,7 @@ export function AStarPage() {
       <StepCard
         player={player}
         ready={!trace.error}
+        region="A* search, step by step"
         legend={
           <>
             <Swatch className="bg-compare">Taken out now</Swatch>
@@ -285,6 +292,7 @@ export function AStarPage() {
             ? current.note
             : `The start ${cellName(map.start, cols)} is the only square in the open list, with g = 0 and f = 0 + ${h[map.start]} = ${h[map.start]}. Press play, or step forward, to watch A* work towards G.`}
         </StepNote>
+        {log && <StepLog trace={log} player={player} />}
         <CounterRow>
           <Counter label="Squares closed" value={closed.size} />
           <Counter label="In the open list" value={open.length} />
