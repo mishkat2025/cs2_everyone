@@ -309,3 +309,29 @@ Format in `docs/spec/R9-decision-log.md`.
 > **Consequences:** R6's CLS budget is met on the measured runs (home 0.006 after scrolling, topics ≤ 0.0014);
 > previews never exceeded 4 at once; timers and listeners do not accumulate over 300 topic visits and the heap
 > levels off at about 15.5 MB. **NOT RUN:** a screen reader, INP, Firefox and Safari, a real phone.
+
+> **ADR-016 — Release: how the gates were judged and how the deployment was checked** · 2026-12-21 · accepted
+> (agent decisions; the owner asked for the recommended choice on routine approvals while away; the merge to
+> `main` is left for the owner)
+> **Context:** S11 asks for a production build, a check that the Cloudflare deployment works unchanged without
+> deploying, a coverage report, known limitations, a changelog and the R10 release gates. Full record in
+> `docs/RELEASE_GATES.md`.
+> **Decisions and reasons.**
+> (1) *Gate results are strict.* A gate passes only when every part of its criterion has evidence. B is
+> needs-owner (no pixel comparison), D needs-owner (no human review of the explanations), F needs-owner (no
+> screen reader) and G fails (the start-up long task is measured above 50 ms; INP not measured). Priority 1.4
+> rule 8 (honesty) outranks finishing the program.
+> (2) *Gate H passes without a wrangler dry run.* Wrangler is not installed and installing it was not allowed;
+> no deployment file exists in the repository on either branch, so H was judged on what the repository
+> controls: the build command, the output folder and its layout, compared with a build of `main` in a
+> temporary worktree. The worktree used a junction to the project's `node_modules`, which is valid because
+> `package-lock.json` is unchanged; the junction and the worktree were removed afterwards. The dashboard
+> settings could not be read and are named as a caveat.
+> (3) *The R6 "engine plus controls" figure is an estimate* from gzipping the five source files one by one
+> (≈ 6.7 KB, before minifying), because the build bundles them with other code and no per-module size tool exists
+> without a dependency. It overstates the real size, so a pass on it is safe.
+> (4) *The coverage report is generated, not written.* `scripts/coverage-report.mjs` counts everything from
+> `docs/TOPIC_INVENTORY.json`, fails if any count does not add up to the number of topics or an evidence file is
+> missing, and is kept so the report can be rebuilt after the owner's review moves topics to `verified`.
+> **Consequences:** the program is "ready for owner review", not complete. Eight exceptions are listed at the end
+> of `docs/RELEASE_GATES.md` for the owner to accept or reject before merging to `main`.
