@@ -9,6 +9,7 @@ import { LabPage, type LabConfig } from './LabPage';
 import { WideSvg, SvgTag, nodeFill, nodeInk, nodeStroke } from './parts';
 import { MAX_SEG_VALUES, runSegmentTree, segPseudocode, type SegState } from './segmentTree';
 import { segSources } from './segmentTreeCode';
+import { segmentTrace } from './trace';
 
 export const SEGMENT_SUMMARY =
   'A tree where every node stores the sum of one stretch of the array. Any range sum is a few stored nodes added together, and changing a value touches one path.';
@@ -224,6 +225,7 @@ const config: LabConfig<SegState> = {
     { label: 'A single position', values: '9, 4, 6, 1, 8', commands: 'query 3 3, update 3 5, query 3 4' },
   ],
   run: runSegmentTree,
+  toTrace: segmentTrace,
   legend: [
     { className: 'bg-plain', label: 'Array value' },
     { className: 'bg-compare', label: 'Looking at' },

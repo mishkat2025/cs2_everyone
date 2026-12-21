@@ -5,6 +5,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   ErrorNote,
@@ -20,6 +21,7 @@ import {
   cx,
 } from '../../components/ui';
 import type { Sources } from '../../dsa/code';
+import type { Trace } from '../../engine/trace';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { MAX_COMMANDS, commandText, parseCommands, parseValues, type Command, type CommandDef, type ValueRule } from './input';
@@ -64,6 +66,8 @@ export interface LabConfig<S> {
   pseudocode: string[];
   sources: Sources;
   howItWorks: string[];
+  /** Wraps a run in the shared trace shape, for the text version of the steps (trace.ts). */
+  toTrace?: (values: number[], commands: Command[], run: LabTrace<S>) => Trace<unknown, unknown, unknown>;
   /** Cards between the step-by-step card and How it works. */
   after?: ReactNode;
 }
@@ -85,6 +89,11 @@ export function LabPage<S>({ config }: { config: LabConfig<S> }) {
     [config, parsed.values, commands.commands],
   );
   const steps: LabStep<S>[] = trace?.steps ?? NO_STEPS;
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(
+    () => (trace && trace.steps.length > 0 && parsed.values && commands.commands && config.toTrace ? config.toTrace(parsed.values, commands.commands, trace) : undefined),
+    [config, trace, parsed.values, commands.commands],
+  );
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
 
@@ -153,7 +162,7 @@ export function LabPage<S>({ config }: { config: LabConfig<S> }) {
         }
       >
         {trace && state !== undefined ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label={`${config.name}, step by step`} className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={config.sources} pseudocode={config.pseudocode} line={current ? current.line : -1} />}>
               {/* The build, then the operations, with the one being carried out picked out. */}
@@ -184,6 +193,7 @@ export function LabPage<S>({ config }: { config: LabConfig<S> }) {
                   ? current.note
                   : `Press play, or step forward, to build the structure from the ${n} values and then carry out the operations one at a time.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               {config.Extra && <config.Extra state={state} step={player.step} />}
 

@@ -9,6 +9,7 @@ import { LabPage, type LabConfig } from './LabPage';
 import { MAX_HEAP_VALUES, heapPseudocode, runHeap, type HeapState } from './maxHeap';
 import { heapSources } from './maxHeapCode';
 import { Box, CircleTree, type CircleNode } from './parts';
+import { heapTrace } from './trace';
 
 export const HEAP_SUMMARY =
   'A tree kept in an array where every parent is at least as large as its children. Sifting down from the last parent turns any array into a heap in O(n) time.';
@@ -109,6 +110,7 @@ const config: LabConfig<HeapState> = {
     { label: 'Empty it and keep going', values: '5, 9', commands: 'extractMax, extractMax, extractMax, insert 4' },
   ],
   run: runHeap,
+  toTrace: heapTrace,
   legend: [
     { className: 'bg-plain', label: 'Not yet sifted' },
     { className: 'bg-compare', label: 'Comparing' },

@@ -12,6 +12,7 @@ import { fenwickSources } from './fenwickCode';
 import { show, type CommandDef } from './input';
 import { LabPage, type LabConfig } from './LabPage';
 import { binary, boxTone } from './parts';
+import { fenwickTrace } from './trace';
 
 export const FENWICK_SUMMARY =
   'One array where cell i holds the sum of the last (i & −i) values up to i. Prefix sums and changes both take O(log n) jumps, found by flipping bits.';
@@ -183,6 +184,7 @@ const config: LabConfig<FenState> = {
     { label: 'A range from 1', values: '5, -2, 9, 1, -7, 3, 8', commands: 'range 1 6, range 4 4, add 4 -10, range 3 5' },
   ],
   run: runFenwick,
+  toTrace: fenwickTrace,
   legend: [
     { className: 'bg-plain', label: 'Array value' },
     { className: 'bg-compare', label: 'Looking at' },

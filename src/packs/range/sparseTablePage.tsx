@@ -10,6 +10,7 @@ import { show, type CommandDef } from './input';
 import { LabPage, type LabConfig } from './LabPage';
 import { MAX_SPARSE_VALUES, runSparseTable, sparsePseudocode, type SparseState, type SparseTone } from './sparseTable';
 import { sparseSources } from './sparseTableCode';
+import { sparseTrace } from './trace';
 
 export const SPARSE_SUMMARY =
   'Precompute the minimum of every stretch whose length is a power of two. Then the minimum of any range comes from two overlapping stretches in O(1).';
@@ -156,6 +157,7 @@ const config: LabConfig<SparseState> = {
     { label: 'Negative numbers', values: '4, -6, 3, -2, 8, -9, 5, 0, 1', commands: 'min 0 4, min 2 8, min 6 8' },
   ],
   run: runSparseTable,
+  toTrace: sparseTrace,
   legend: [
     { className: 'bg-plain', label: 'Array value' },
     { className: 'bg-compare', label: 'In the range' },
