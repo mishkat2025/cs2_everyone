@@ -1,6 +1,6 @@
 // The search box that opens with Ctrl+K: type a few letters, pick a topic.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { areas, topics, type Topic } from '../topics';
 import { SearchIcon } from './Icons';
 import { cx } from './ui';
@@ -25,6 +25,16 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
   const [text, setText] = useState('');
   const [picked, setPicked] = useState(0);
   const list = useRef<HTMLUListElement>(null);
+  const listId = useId();
+
+  // Give focus back to whatever had it (the search button, a link...) when the box closes. It is read while
+  // rendering, before the text box takes focus.
+  const [before] = useState(() => document.activeElement);
+  useEffect(() => {
+    return () => {
+      if (before instanceof HTMLElement && before.isConnected) before.focus();
+    };
+  }, [before]);
 
   const results = useMemo(() => {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean);
@@ -50,6 +60,8 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Escape') onClose();
+    // The text box is the only thing to focus here; Tab must not wander to the page behind the box.
+    else if (event.key === 'Tab') event.preventDefault();
     else if (event.key === 'ArrowDown') {
       event.preventDefault();
       setPicked((old) => Math.min(old + 1, results.length - 1));
@@ -74,6 +86,11 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
           <input
             autoFocus
             type="text"
+            role="combobox"
+            aria-expanded={results.length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={results.length > 0 ? `${listId}-${picked}` : undefined}
             value={text}
             onChange={(event) => {
               setText(event.target.value);
@@ -90,10 +107,11 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
         {results.length === 0 ? (
           <p className="m-0 px-5 py-6 text-base text-ink-2">Nothing matches “{text.trim()}”. Try a shorter word.</p>
         ) : (
-          <ul ref={list} role="listbox" className="scroll-thin m-0 max-h-[55vh] list-none overflow-y-auto p-2">
+          <ul ref={list} id={listId} role="listbox" aria-label="Topics found" className="scroll-thin m-0 max-h-[55vh] list-none overflow-y-auto p-2">
             {results.map((topic, index) => (
               <li
                 key={topic.id}
+                id={`${listId}-${index}`}
                 role="option"
                 aria-selected={index === picked}
                 data-area={topic.area}
