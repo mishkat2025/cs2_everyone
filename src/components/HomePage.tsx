@@ -137,7 +137,8 @@ function LiveBoard() {
         </button>
       </figcaption>
       <ArrayBars step={shown} max={Math.max(...BOARD_VALUES)} />
-      <div className="mt-3">
+      {/* Room for the longest note, so the text below does not jump as notes of two to four lines take turns. */}
+      <div className="mt-3 max-xl:min-h-[4.75rem] max-sm:min-h-[6.375rem]">
         <StepNote>{current ? current.note : 'Twelve numbers, about to be sorted.'}</StepNote>
       </div>
       <p className="m-0 mt-3 text-sm text-muted">
