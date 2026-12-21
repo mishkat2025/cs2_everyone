@@ -44,10 +44,9 @@
       "partial": 13
     },
     "byStatus": {
-      "tested": 86,
-      "not-started": 63
+      "tested": 149
     },
-    "withR8Oracle": 37
+    "withR8Oracle": 95
   },
   "categories": [
     {
@@ -5104,13 +5103,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > linear-search (13 tests)",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > linear-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Compare notes such as '34 is not 56. Move on.' do not name the position. arrayTrace is shared with the pack searches, so I did not add the position."
+      ]
     },
     {
       "id": "binary-search",
@@ -5148,13 +5157,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > binary-search (13 tests)",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > binary-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): With duplicates the search returns whichever equal position the halving reaches, not the first one. That is correct for 'any index' and the page claims nothing more."
+      ]
     },
     {
       "id": "jump-search",
@@ -5192,13 +5211,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > jump-search trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > jump-search trace > keeps the contract: not in the array",
+          "src/packs/arrays/trace.test.ts > jump-search trace > keeps the contract: duplicates of the target",
+          "src/packs/arrays/trace.test.ts > jump-search trace > agrees with indexOf on the named edge cases",
+          "src/packs/arrays/trace.test.ts > jump-search trace > agrees with indexOf on 300 random arrays, for values that are there and values that are not",
+          "src/packs/arrays/trace.test.ts > jump-search trace > ends on the generator’s own answer",
+          "src/packs/arrays/trace.test.ts > jump-search trace > refuses empty and invalid input on the page",
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > jump-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "interpolation-search",
@@ -5236,13 +5287,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > keeps the contract: not in the array",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > keeps the contract: duplicates of the target",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > agrees with indexOf on the named edge cases",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > agrees with indexOf on 300 random arrays, for values that are there and values that are not",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > ends on the generator’s own answer",
+          "src/packs/arrays/trace.test.ts > interpolation-search trace > refuses empty and invalid input on the page",
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > interpolation-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "exponential-search",
@@ -5280,13 +5363,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > exponential-search trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > keeps the contract: not in the array",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > keeps the contract: duplicates of the target",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > agrees with indexOf on the named edge cases",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > agrees with indexOf on 300 random arrays, for values that are there and values that are not",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > ends on the generator’s own answer",
+          "src/packs/arrays/trace.test.ts > exponential-search trace > refuses empty and invalid input on the page",
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > exponential-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "ternary-search",
@@ -5324,13 +5439,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > ternary-search trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > keeps the contract: not in the array",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > keeps the contract: duplicates of the target",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > agrees with indexOf on the named edge cases",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > agrees with indexOf on 300 random arrays, for values that are there and values that are not",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > ends on the generator’s own answer",
+          "src/packs/arrays/trace.test.ts > ternary-search trace > refuses empty and invalid input on the page",
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > ternary-search"
+        ],
         "screenshots": [],
         "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "bubble-sort",
@@ -5421,13 +5568,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > selection-sort (29 tests)",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > selection-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "insertion-sort",
@@ -5465,13 +5621,22 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > insertion-sort (29 tests)",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > insertion-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "merge-sort",
@@ -5509,13 +5674,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > merge-sort (29 tests)",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > merge-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The picture merges in place by sliding (moveTo, which shifts up to n elements), so the code as drawn is O(n²) in element shifts and O(1) extra memory. The header describes the textbook copy-into-a-spare-array merge, which howItWorks explains (sorting.ts:180). That is a reasonable teaching choice, so the text is unchanged; the owner may want a note."
+      ]
     },
     {
       "id": "quick-sort",
@@ -5553,13 +5728,24 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > quick-sort (29 tests)",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > quick-sort: placing a pivot that is already in its place > is not counted as a move, in the events or the counters",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > quick-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The picture still colours a pivot as 'Just moved' when it did not move. This is existing page behaviour and was not changed. On all-equal keys this Lomuto version (strict <) is O(n²), which falls under the stated worst case."
+      ]
     },
     {
       "id": "heap-sort",
@@ -5598,13 +5784,23 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/dsa/trace.test.ts > heap-sort (29 tests)",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > insertion and merge sort are stable; selection, quick and heap sort are not",
+          "src/dsa/trace.test.ts > the stability flags on the sorting pages > known examples of tagged duplicates (2a, 2b) changing order",
+          "src/dsa/trace.test.ts > the input box on the sorting and searching pages > refuses empty and invalid input with a readable message, so no player is drawn",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > heap-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Best case O(n log n) is the usual statement for distinct keys; with all keys equal it runs in O(n). Not changed."
+      ]
     },
     {
       "id": "shell-sort",
@@ -5642,13 +5838,37 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > shell-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > takes as many comparisons and swaps as a reference written in the test, and ends with the same array",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > has counters equal to the compare and move events counted from the steps, which never go down",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > shell-sort trace > says it is not stable, and an input with equal values shows why",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > shell-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The StepLog position in src/dsa/AlgorithmPage.tsx (not my file)."
+      ]
     },
     {
       "id": "cocktail-sort",
@@ -5686,13 +5906,37 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > takes as many comparisons and swaps as a reference written in the test, and ends with the same array",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > has counters equal to the compare and move events counted from the steps, which never go down",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > cocktail-sort trace > is stable: equal values keep their input order (the steps carry ids)",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > cocktail-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The StepLog position in AlgorithmPage, as for shell sort."
+      ]
     },
     {
       "id": "comb-sort",
@@ -5730,13 +5974,37 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > comb-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > takes as many comparisons and swaps as a reference written in the test, and ends with the same array",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > has counters equal to the compare and move events counted from the steps, which never go down",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > comb-sort trace > says it is not stable, and an input with equal values shows why",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > comb-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The StepLog position in AlgorithmPage."
+      ]
     },
     {
       "id": "counting-sort",
@@ -5775,13 +6043,40 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > counting-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > counting-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > counting-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > counting-sort trace > is stable, as the page says: tagged equal values keep their input order",
+          "src/packs/sorting/trace.test.ts > counting-sort trace > has counters that never go down and equal the events counted from the steps",
+          "src/packs/sorting/trace.test.ts > counting-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > counting-sort oracles > the count array equals an independent tally after the first pass, and running totals after the second",
+          "src/packs/sorting/trace.test.ts > counting-sort oracles > never compares two values and moves each value twice (into the output and back)",
+          "src/packs/sorting/trace.test.ts > counting-sort oracles > updates a count cell 2n + k times: n tallies, k running totals (even when adding 0) and n places",
+          "src/packs/sorting/trace.test.ts > counting-sort oracles > the text version reads out the count array whenever it changes",
+          "src/packs/sorting/trace.test.ts > counting-sort, radix-sort and bucket-sort text > every sentence that lists the array names exactly the cards in its filled slots, in order",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > counting-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "radix-sort",
@@ -5820,13 +6115,42 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > radix-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > radix-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > radix-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > radix-sort trace > is stable, as the page says: tagged equal values keep their input order",
+          "src/packs/sorting/trace.test.ts > radix-sort trace > has counters that never go down and equal the events counted from the steps",
+          "src/packs/sorting/trace.test.ts > radix-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > radix-sort oracles > after each digit pass the array is sorted by the digits so far, stably (by input position)",
+          "src/packs/sorting/trace.test.ts > radix-sort oracles > the published example gives the published order after each pass",
+          "src/packs/sorting/trace.test.ts > radix-sort oracles > never compares two values and moves each value twice per pass",
+          "src/packs/sorting/trace.test.ts > radix-sort text > names only the filled array slots while values are away in the buckets",
+          "src/packs/sorting/trace.test.ts > radix-sort text > does not point at the picture",
+          "src/packs/sorting/trace.test.ts > counting-sort, radix-sort and bucket-sort text > every sentence that lists the array names exactly the cards in its filled slots, in order",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > radix-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The step note for pass 1 still says 'underlined on each card' under the picture, which is fine there. Only the text version leaves it out."
+      ]
     },
     {
       "id": "bucket-sort",
@@ -5865,13 +6189,38 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > keeps the trace contract on the default input",
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > keeps the trace contract on the second input",
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > ends with a non-decreasing permutation of the input, equal to a numeric sort",
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > is stable, as the page says: tagged equal values keep their input order",
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > has counters that never go down and equal the events counted from the steps",
+          "src/packs/sorting/trace.test.ts > bucket-sort trace > ends on the generator's own final answer",
+          "src/packs/sorting/trace.test.ts > counting-sort, radix-sort and bucket-sort text > every sentence that lists the array names exactly the cards in its filled slots, in order",
+          "src/packs/sorting/trace.test.ts > bucket-sort oracles > matches a reference for every number of buckets the page accepts",
+          "src/packs/sorting/trace.test.ts > bucket-sort oracles > the text version says what a bucket holds after a value joins it",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the card sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > the bar sorts refuse empty and invalid input with a readable message and no values",
+          "src/packs/sorting/trace.test.ts > sorting pack input > a single value gives a short run that ends sorted",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > shell-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > cocktail-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > comb-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > counting-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > radix-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > bucket-sort shows its steps as text inside the step-by-step region",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > every sorting page says what n stands for",
+          "src/packs/sorting/trace.test.ts > sorting pack pages > the card sorts say what the letters in their running times mean",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > bucket-sort"
+        ],
         "screenshots": [],
         "oracle": "sort-property"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "two-pointers",
@@ -5909,13 +6258,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > keeps the contract: no pair adds up",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > keeps the contract: two equal values",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > agrees with trying every pair on the named cases and 500 random arrays",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > ends on the generator’s own answer, with the event that says a pair was found",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > refuses fewer than two values and invalid input on the page",
+          "src/packs/arrays/trace.test.ts > two-pointers trace > wraps the single explanation step the generator gives for fewer than two values",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > two-pointers"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "sliding-window",
@@ -5953,13 +6334,46 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > keeps the contract: a tie keeps the first",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > keeps the contract: window as wide as the array",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > agrees with adding up every window on the named cases and 500 random arrays",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > marks only the slides that beat the best as better",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > ends on the generator’s own answer",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > refuses empty input and a window that does not fit on the page",
+          "src/packs/arrays/trace.test.ts > sliding-window trace > wraps the single explanation step the generator gives for a window that does not fit",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sliding-window"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "kadane",
@@ -5998,13 +6412,45 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > kadane trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > kadane trace > keeps the contract: all negative",
+          "src/packs/arrays/trace.test.ts > kadane trace > keeps the contract: a single value",
+          "src/packs/arrays/trace.test.ts > kadane trace > agrees with adding up every run on the named cases and 1000 random arrays",
+          "src/packs/arrays/trace.test.ts > kadane trace > picks the single largest value when every value is negative",
+          "src/packs/arrays/trace.test.ts > kadane trace > ends on the generator’s own answer and says where the run is after it changes",
+          "src/packs/arrays/trace.test.ts > kadane trace > refuses empty and invalid input before any step is made",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > kadane"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "prefix-sums",
@@ -6043,13 +6489,44 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/arrays/trace.test.ts > searchTrace on an empty array > says there is nothing to find, as the generator does",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > keeps the contract: default",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > keeps the contract: negative values",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > keeps the contract: a single value",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > agrees with adding up directly on the named cases and 500 random arrays",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > ends on the generator’s own answer and says the whole table once it is built",
+          "src/packs/arrays/trace.test.ts > prefix-sums trace > refuses empty and invalid input before any step is made",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > jump-search, interpolation-search, exponential-search, ternary-search: bunched values, repeated runs, a target past both ends",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > two-pointers: all values equal, with and without a pair",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > sliding-window: every window has the same sum, so the first one is kept",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > kadane: ties and zeros",
+          "src/packs/arrays/trace.test.ts > array pack traces on adversarial inputs (checker) > prefix-sums: all zeros and overlapping questions",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > sliding-window",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > kadane",
+          "src/packs/arrays/trace.test.ts > array pack pages show the steps as text inside the step-by-step region (checker) > prefix-sums",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > jump-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > interpolation-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > exponential-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > ternary-search",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > two-pointers",
+          "src/packs/arrays/trace.test.ts > array pack bars pages say what n means (checker) > sliding-window",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > prefix-sums"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "search-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "bfs",
@@ -6087,13 +6564,29 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/graphs/trace.test.ts > Breadth-first search (bfs) trace (155 tests)",
+          "src/graphs/trace.test.ts > Breadth-first search (bfs) oracle (101 tests)",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > an edge written twice, either way round, gives the same steps as writing it once: { id: 'bfs', …(8) }",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > an edge written twice, either way round, gives the same steps as writing it once: { id: 'dfs', …(8) }",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \" , ,\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-A\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-B-3\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"AB-C\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-B, C-D, E-F, G-H, I-J, K-L\" gives a readable message and no graph to walk",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > bfs"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): No browser check was run. The render evidence is the server-render smoke test 'src/topics.test.tsx > every topic draws without an error > bfs'. Optional: the header shows Time O(V + E) next to a C sample that uses an adjacency matrix (O(V²)). This is now explained in How it works; the owner may prefer to change the C sample instead."
+      ]
     },
     {
       "id": "dfs",
@@ -6131,13 +6624,29 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/graphs/trace.test.ts > Depth-first search (dfs) trace (155 tests)",
+          "src/graphs/trace.test.ts > Depth-first search (dfs) oracle (51 tests)",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > an edge written twice, either way round, gives the same steps as writing it once: { id: 'bfs', …(8) }",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > an edge written twice, either way round, gives the same steps as writing it once: { id: 'dfs', …(8) }",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \" , ,\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-A\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-B-3\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"AB-C\" gives a readable message and no graph to walk",
+          "src/graphs/trace.test.ts > Breadth-first and depth-first search (bfs, dfs) typed input > \"A-B, C-D, E-F, G-H, I-J, K-L\" gives a readable message and no graph to walk",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > dfs"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): No browser check was run (render smoke test 'src/topics.test.tsx > every topic draws without an error > dfs' passes). Same note about the C adjacency-matrix sample as bfs."
+      ]
     },
     {
       "id": "topological-sort",
@@ -6175,13 +6684,31 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > topological-sort trace > keeps the contract on the default graph and on the cycle",
+          "src/packs/graphs/trace.test.ts > topological-sort trace > ends with the generator's own order or cycle, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > topological-sort trace > puts every arrow forward, or reports a real cycle, matching a depth-first cycle check (400 seeded graphs)",
+          "src/packs/graphs/trace.test.ts > topological-sort trace > counts nodes placed and arrows removed from the steps themselves",
+          "src/packs/graphs/trace.test.ts > topological-sort trace > handles a single arrow, and a two-node cycle beside a free part",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > topological-sort"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "strongly-connected-components",
@@ -6219,13 +6746,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > strongly-connected-components trace > keeps the contract on the default graph and on the two-way streets",
+          "src/packs/graphs/trace.test.ts > strongly-connected-components trace > ends with the generator's own components, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > strongly-connected-components trace > finds the same components as an independent Tarjan, compared as sets of sets (every preset and 400 seeded graphs)",
+          "src/packs/graphs/trace.test.ts > strongly-connected-components trace > follows every arrow once in each pass, and counts components as the groups are started",
+          "src/packs/graphs/trace.test.ts > strongly-connected-components trace > handles a single arrow and a two-node loop beside a chain",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > strongly-connected-components"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The counter is named 'arrowsFollowed' but it also counts arrows whose end is already visited, as the line-11 and line-17 notes say. The name could be 'arrows looked at'. I did not change it, since it is only a label."
+      ]
     },
     {
       "id": "dijkstra",
@@ -6263,13 +6809,35 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > dijkstra trace > keeps the contract on the default graph and on the one-way streets",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > ends with the generator's own distances, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > says in words what the green edges are",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > agrees with an independent Bellman-Ford on every preset and 300 seeded random graphs, with consistent routes",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > leaves an unreachable node at ∞ and says so",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > refuses a negative weight with a readable message",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > counts edges looked at, distances lowered and nodes finished from the steps themselves",
+          "src/packs/graphs/trace.test.ts > dijkstra trace > handles zero weights, ties and a start with no way out",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > dijkstra"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The stated time is the binary-heap textbook figure. The code re-sorts an array on every pop (dijkstra.ts:136), so the program as written is slower than stated. It is a teaching simulation, so the owner may accept this or add a note."
+      ]
     },
     {
       "id": "bellman-ford",
@@ -6307,13 +6875,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > keeps the contract on the default graph and on the negative cycle",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > ends with the generator's own answer, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > agrees with an independent Floyd-Warshall when no negative cycle can be reached, and finds a real one when it can (400 seeded graphs)",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > is not thrown by a negative cycle that cannot be reached",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > refuses a negative edge that goes both ways, with a readable message",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > marks −∞ exactly the nodes an independent check says a reachable negative cycle spoils (400 seeded graphs)",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > counts edges tried and distances lowered from the steps themselves",
+          "src/packs/graphs/trace.test.ts > bellman-ford trace > handles a single edge and two reachable negative cycles",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > bellman-ford"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "floyd-warshall",
@@ -6352,13 +6941,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > keeps the contract on the default graph and on the negative cycle",
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > ends with the generator's own table, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > equals an independent Bellman-Ford from every node, and flags a negative cycle exactly when there is one (300 seeded graphs)",
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > names as negative exactly the nodes an independent Floyd-Warshall finds below 0 on the diagonal",
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > counts pairs checked and shorter routes written from the steps themselves",
+          "src/packs/graphs/trace.test.ts > floyd-warshall trace > handles a single edge and refuses an eighth node with a readable message",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > floyd-warshall"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Two step notes describe the table ('Column K holds the routes into K and row K ...', and 'from its row's node to its column's node'). They name the table's layout rather than point at the picture, so I left them as they are."
+      ]
     },
     {
       "id": "prim",
@@ -6396,13 +7005,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > prim trace > keeps the contract on the default graph and on two islands",
+          "src/packs/graphs/trace.test.ts > prim trace > ends with the generator's own tree, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > prim trace > spans only the part it starts in on a disconnected graph, as a minimum tree of that part",
+          "src/packs/graphs/trace.test.ts > prim trace > counts edges taken from the queue and tree edges from the steps themselves",
+          "src/packs/graphs/trace.test.ts > prim trace > handles ties, a single negative edge and three islands, and words its result for one edge",
+          "src/packs/graphs/trace.test.ts > prim and kruskal against references > agree with each other and with a brute-force minimum, as spanning trees, on 250 seeded graphs of at most 8 edges",
+          "src/packs/graphs/trace.test.ts > prim and kruskal against references > agree with an independent Kruskal on every preset and 150 larger seeded graphs",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > prim"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Same note as Dijkstra: the queue is an array re-sorted on every take (prim.ts:136), not a heap."
+      ]
     },
     {
       "id": "kruskal",
@@ -6440,13 +7070,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/graphs/trace.test.ts > kruskal trace > keeps the contract on the default graph and on two islands",
+          "src/packs/graphs/trace.test.ts > kruskal trace > ends with the generator's own tree, and its counters as the result",
+          "src/packs/graphs/trace.test.ts > kruskal trace > builds a minimum spanning forest, one tree per part, on a disconnected graph",
+          "src/packs/graphs/trace.test.ts > kruskal trace > counts edges looked at and tree edges from the steps themselves",
+          "src/packs/graphs/trace.test.ts > kruskal trace > handles ties, a single negative edge and three islands",
+          "src/packs/graphs/trace.test.ts > prim and kruskal against references > agree with each other and with a brute-force minimum, as spanning trees, on 250 seeded graphs of at most 8 edges",
+          "src/packs/graphs/trace.test.ts > prim and kruskal against references > agree with an independent Kruskal on every preset and 150 larger seeded graphs",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > dijkstra has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > bellman-ford has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > floyd-warshall has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > prim has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > kruskal has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > topological-sort has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > strongly-connected-components has a labelled region with the text version of its steps",
+          "src/packs/graphs/trace.test.ts > graph pages show the steps as text > shows a readable message and no player when the edges are wrong or empty",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > kruskal"
+        ],
         "screenshots": [],
         "oracle": "graph-cross-check"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "grid-pathfinding",
@@ -6484,13 +7134,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > keeps the contract: default: A* on the wall with a gap",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > keeps the contract: BFS on the small weighted mud grid",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > keeps the contract: DFS on the maze",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > keeps the contract: Dijkstra with the goal walled off",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > ends with the generator’s own answer and running totals that never go down, for every search and preset",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > BFS finds the fewest moves and Dijkstra and A* the cheapest cost, as an independent search says, on every preset",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > agrees with the independent searches on 200 seeded random grids, and says \"no path\" exactly when there is none",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > A* visits no more squares than Dijkstra or BFS on every preset at both sizes",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > counts its totals from the step events: each square added once, cheaper ways only for weighted searches",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > handles the smallest grid, a walled-in start and the goal right beside the start",
+          "src/packs/grid/trace.test.ts > grid-pathfinding trace (Pathfinding on a grid) > refuses a start or goal on a wall with a readable message and no steps",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > grid-pathfinding has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > a-star has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > flood-fill has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > maze-generation has a named region and the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > grid-pathfinding"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "grid-bfs-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): (1) The stated O(n log n) is the heap-based textbook bound; the code's linear-scan pick() makes it O(n^2). (2) The walled-in-start note wording ('seen already' when there are no open neighbours). (3) CompareCard is a finished table, not a stepped player, so it gets no StepLog."
+      ]
     },
     {
       "id": "a-star",
@@ -6529,13 +7200,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > keeps the contract: default: wall in the way, Manhattan guess",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > keeps the contract: a better route, zero guess",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > keeps the contract: no way through",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > finds the cheapest path, equal to an independent breadth-first distance, on every preset with both guesses",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > agrees with the independent breadth-first distance on 200 seeded random grids up to 12 by 8",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > closes no more squares with the Manhattan guess than with the zero guess, or than plain BFS, on the presets",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > counts its totals from the step events: neighbours checked, squares added and better routes",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > handles the smallest grid and a walled-in start",
+          "src/packs/grid/trace.test.ts > a-star trace (A* search) > refuses a grid that is too big, or a wall on the start, with a readable message and no steps",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > grid-pathfinding has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > a-star has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > flood-fill has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > maze-generation has a named region and the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > a-star"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "grid-bfs-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): (1) The stated O(E log V) is the heap bound; the code is O(V^2) because of the linear open-list scan. (2) GuessCard shows two finished boards, so it gets no StepLog."
+      ]
     },
     {
       "id": "flood-fill",
@@ -6573,13 +7263,30 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > keeps the contract: default: rooms, queue, 4 neighbours",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > keeps the contract: diagonal lines, stack, 8 neighbours",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > keeps the contract: already the new colour",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > paints exactly the same-colour region an independent search finds, with 4 or 8 neighbours, queue or stack",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > agrees with the independent region on 150 seeded random pictures",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > counts its totals from the step events, and handles one square and corner-only joins",
+          "src/packs/grid/trace.test.ts > flood-fill trace (Flood fill) > refuses a start outside the picture with a readable message and no steps",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > grid-pathfinding has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > a-star has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > flood-fill has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > maze-generation has a named region and the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > flood-fill"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "grid-bfs-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): OrderCard shows the finished queue and stack orders, so it gets no StepLog."
+      ]
     },
     {
       "id": "maze-generation",
@@ -6617,13 +7324,30 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > keeps the contract: default: backtracker, 10 by 6, seed 7",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > keeps the contract: Prim, 4 by 3, seed 3",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > keeps the contract: backtracker, 16 by 9, seed 21",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > carves a perfect maze for the page presets and 60 seeds with both methods, and the trace says so",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > carves the same maze and the same steps from the same seed",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > counts its totals from the steps: dead ends backed out of, and cells the solver reached",
+          "src/packs/grid/trace.test.ts > maze-generation trace (Maze generation) > refuses sizes and seeds it cannot use with a readable message and no steps",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > grid-pathfinding has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > a-star has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > flood-fill has a named region and the text version",
+          "src/packs/grid/trace.test.ts > grid pages show the steps as text > maze-generation has a named region and the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > maze-generation"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "grid-bfs-reference"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): (1) Prim's splice makes the code O(cells^2) against the stated O(cells). (2) TextureCard shows finished mazes, so it gets no StepLog."
+      ]
     },
     {
       "id": "recursion",
@@ -6661,13 +7385,26 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/backtracking/trace.test.ts > recursion: trace of the call stack (13 tests)",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the recursion page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the tower-of-hanoi page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the permutations page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the n-queens page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the sudoku page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > recursion"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "backtracking-validity"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The existing stat 'factorial(n): n calls deep' (RecursionPage.tsx:148) is out by one at n = 0: factorial(0) is 1 call deep. Wording only, left unchanged. Page counters agree with the trace: Calls made = calls, Deepest so far = deepest."
+      ]
     },
     {
       "id": "tower-of-hanoi",
@@ -6706,13 +7443,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > keeps the contract on the default input (4 discs) and on 2 discs",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 2 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 3 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 4 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 5 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 6 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > 7 discs: 2^n - 1 legal moves, the same as an independent generator, ending with the whole tower on C",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > the moves and calls counters equal the move and call events counted in order (7 discs)",
+          "src/packs/backtracking/trace.test.ts > tower-of-hanoi: trace of the moves > the result is the generator's own answer",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the recursion page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the tower-of-hanoi page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the permutations page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the n-queens page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the sudoku page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > tower-of-hanoi"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "backtracking-validity"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "permutations",
@@ -6750,13 +7507,36 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > keeps the contract on the default input (subsets of a b c) and on the orderings of a b c d",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > subsets of [\"x\"]: the same set as a bitmask enumeration, no duplicates, 2^n of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > subsets of [\"a\",\"b\",\"c\"]: the same set as a bitmask enumeration, no duplicates, 2^n of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > subsets of [\"1\",\"2\",\"3\",\"4\"]: the same set as a bitmask enumeration, no duplicates, 2^n of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > subsets of [\"v\",\"w\",\"x\",\"y\",\"z\"]: the same set as a bitmask enumeration, no duplicates, 2^n of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > orderings of [\"a\"]: the same set as an independent enumeration, no duplicates, n! of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > orderings of [\"a\",\"b\"]: the same set as an independent enumeration, no duplicates, n! of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > orderings of [\"a\",\"b\",\"c\"]: the same set as an independent enumeration, no duplicates, n! of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > orderings of [\"a\",\"b\",\"c\",\"d\"]: the same set as an independent enumeration, no duplicates, n! of them",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > two-character items (10, 1, a): orderings match the enumeration, and the counters equal the events counted in order",
+          "src/packs/backtracking/trace.test.ts > permutations: trace of subsets and orderings > the result is the generator's own answer",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the recursion page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the tower-of-hanoi page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the permutations page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the n-queens page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the sudoku page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > permutations"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "backtracking-validity"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The page shows both subsets and orderings, with one player and a mode switch. Both modes get the step list."
+      ]
     },
     {
       "id": "n-queens",
@@ -6794,13 +7574,26 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/backtracking/trace.test.ts > n-queens: trace of the search (16 tests)",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the recursion page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the tower-of-hanoi page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the permutations page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the n-queens page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the sudoku page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > n-queens"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "backtracking-validity"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): When a long run is played 10 or 100 steps at a time, the step list follows the same steps as the player and says '(step k of the whole run)'. The mini boards of the solutions found are static and get no step list."
+      ]
     },
     {
       "id": "sudoku",
@@ -6838,13 +7631,36 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > keeps the contract on the default input (the nearly finished preset) and on the puzzle with no solution",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > keeps the contract when the page plays a long run 10 or 100 steps at a time",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > nearly finished: the solution is valid, keeps every given and equals an independent solver",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > forty empty cells: the solution is valid, keeps every given and equals an independent solver",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > the classic puzzle: the solution is valid, keeps every given and equals an independent solver",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > the puzzle with no solution is reported as impossible, and an independent solver agrees",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > the puzzle built to defeat the method is reported as given up, not as wrong or impossible; it does have a solution",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > a first empty cell with no digit left is reported as impossible after 9 tries, and an independent solver agrees",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > a puzzle with many answers (only row 1 given) ends on a valid grid that keeps every given",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > the counters equal the events counted in order (the classic puzzle), and the solved step lists the rows",
+          "src/packs/backtracking/trace.test.ts > sudoku: trace of the solver > the result is the generator's own answer",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the recursion page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the tower-of-hanoi page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the permutations page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the n-queens page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > the sudoku page shows its steps as text inside the step-by-step region",
+          "src/packs/backtracking/trace.test.ts > backtracking pages: steps as text and input checks (recursion, tower-of-hanoi, permutations, n-queens, sudoku) > empty and invalid input give a readable message (the page then shows no player)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sudoku"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "backtracking-validity"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The 'Best case, no undos: at most 9e tries' wording is correct but reads oddly (it is an upper bound, not the minimum). The owner may prefer 'No undos: O(e), at most 9 tries per empty cell'."
+      ]
     },
     {
       "id": "fibonacci",
@@ -6883,13 +7699,31 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > fibonacci trace > keeps the contract: default: recursion, n = 6",
+          "src/packs/dp/trace.test.ts > fibonacci trace > keeps the contract: memo, n = 6",
+          "src/packs/dp/trace.test.ts > fibonacci trace > keeps the contract: table, n = 7",
+          "src/packs/dp/trace.test.ts > fibonacci trace > keeps the contract: recursion, n = 1",
+          "src/packs/dp/trace.test.ts > fibonacci trace > keeps the contract: memo, n = 7",
+          "src/packs/dp/trace.test.ts > fibonacci trace > every answer matches BigInt iteration, every way, for n = 1 to 7",
+          "src/packs/dp/trace.test.ts > fibonacci trace > every final cell of the memo and the table matches BigInt iteration",
+          "src/packs/dp/trace.test.ts > fibonacci trace > the call counts match a counting recursion written here",
+          "src/packs/dp/trace.test.ts > fibonacci trace > the result is the generator's own answer, and the counters are the page's",
+          "src/packs/dp/trace.test.ts > fibonacci trace > counters never go down",
+          "src/packs/dp/trace.test.ts > fibonacci trace > the text version does not point at the drawing",
+          "src/packs/dp/trace.test.ts > fibonacci trace > n outside 1 to 7, empty or not a number gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > fibonacci"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The three-ways comparison table is a static card, so it has no step log."
+      ]
     },
     {
       "id": "longest-common-subsequence",
@@ -6927,13 +7761,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > keeps the contract: default: ABCBDAB and BDCABA",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > keeps the contract: nothing in common: CAT and DOG",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > keeps the contract: STONE and LONGEST",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > every final cell matches brute force over subsequences of the prefixes",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > the answer read back is a common subsequence of the brute-force length",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > the result is the generator's own answer, and the counters are the page's",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > counters never go down",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > the text version names the cell and does not point at the drawing",
+          "src/packs/dp/trace.test.ts > longest-common-subsequence trace > an empty or invalid word gives a message and no steps",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > longest-common-subsequence"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Some notes name neighbouring table cells by position: '(up and to the left)', '(above: x)', 'came from above'. In the text version each such step starts with 'Cell (i, j): ', so the neighbour can be worked out, but the owner may want the notes to name cells by coordinates instead."
+      ]
     },
     {
       "id": "edit-distance",
@@ -6971,13 +7820,28 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > edit-distance trace > keeps the contract: default: KITTEN to SITTING",
+          "src/packs/dp/trace.test.ts > edit-distance trace > keeps the contract: same word: LEVEL",
+          "src/packs/dp/trace.test.ts > edit-distance trace > keeps the contract: FLAW to LAWN",
+          "src/packs/dp/trace.test.ts > edit-distance trace > every final cell matches the recursive definition on the prefixes",
+          "src/packs/dp/trace.test.ts > edit-distance trace > the edits found, replayed letter by letter, turn the first word into the second",
+          "src/packs/dp/trace.test.ts > edit-distance trace > the result is the generator's own answer, and the counters are the page's",
+          "src/packs/dp/trace.test.ts > edit-distance trace > counters never go down",
+          "src/packs/dp/trace.test.ts > edit-distance trace > an empty word gives a message and no steps",
+          "src/packs/dp/trace.test.ts > edit-distance trace > the text version names the cell of a fill step and not of a whole first row or column",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > edit-distance"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): As for LCS, notes like 'came from the cell above' and 'the diagonal' name table neighbours by position."
+      ]
     },
     {
       "id": "knapsack",
@@ -7015,13 +7879,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > knapsack trace (18 tests)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > knapsack"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Notes say 'from above' and 'just above' for the previous row. The greedy comparison card is static, so it has no step log."
+      ]
     },
     {
       "id": "coin-change",
@@ -7059,13 +7930,20 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > coin-change trace (24 tests)",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > coin-change"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): When only one coin value is given, the summary reads 'the coins 2' (plural)."
+      ]
     },
     {
       "id": "longest-increasing-subsequence",
@@ -7104,13 +7982,27 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > keeps the contract: default: 3, 1, 8, 2 ...",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > keeps the contract: repeated values",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > keeps the contract: a single value",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > every final length matches brute force over the runs that end at that position",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > the answer read back is a strictly increasing subsequence of the brute-force length",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > the result is the generator's own answer, and the counters are the page's",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > counters never go down",
+          "src/packs/dp/trace.test.ts > longest-increasing-subsequence trace > empty or invalid values give a message",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > longest-increasing-subsequence"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "dp-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Positions are 0-based in the notes and in the summary, which is consistent with the page."
+      ]
     },
     {
       "id": "naive-string-search",
@@ -7148,13 +8040,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > empty, invalid and too-long patterns give a message, so the pages draw no player",
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > a pattern longer than the text finds nothing in every generator",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > keeps the contract: default",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > keeps the contract: worst case",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > keeps the contract: not found",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > finds exactly the brute-force matches, and the first is indexOf",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > the comparisons counter is the count of letter-compare events, and the textbook count",
+          "src/packs/strings/trace.test.ts > naive-string-search trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > naive-string-search"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "kmp",
@@ -7192,13 +8103,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > empty, invalid and too-long patterns give a message, so the pages draw no player",
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > a pattern longer than the text finds nothing in every generator",
+          "src/packs/strings/trace.test.ts > kmp trace > keeps the contract: default",
+          "src/packs/strings/trace.test.ts > kmp trace > keeps the contract: long jumps",
+          "src/packs/strings/trace.test.ts > kmp trace > keeps the contract: one-letter pattern",
+          "src/packs/strings/trace.test.ts > kmp trace > the failure table equals the brute-force longest proper prefix-suffix",
+          "src/packs/strings/trace.test.ts > kmp trace > finds exactly the brute-force matches, and the first is indexOf",
+          "src/packs/strings/trace.test.ts > kmp trace > both comparison counters are the counts of their letter-compare events, within 2m and 2n",
+          "src/packs/strings/trace.test.ts > kmp trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > kmp"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "rabin-karp",
@@ -7236,13 +8167,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > empty, invalid and too-long patterns give a message, so the pages draw no player",
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > a pattern longer than the text finds nothing in every generator",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > keeps the contract: default",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > keeps the contract: tiny modulus",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > finds exactly the brute-force matches, and the first is indexOf",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > every hash shown equals the hash written out as a sum of powers",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > false alarms are exactly the equal-hash windows that are not the pattern, and the letter check rejects them",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > the counters are the counts of their events",
+          "src/packs/strings/trace.test.ts > rabin-karp trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > rabin-karp"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "boyer-moore-horspool",
@@ -7280,13 +8231,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > empty, invalid and too-long patterns give a message, so the pages draw no player",
+          "src/packs/strings/trace.test.ts > string search input (naive-string-search, kmp, rabin-karp, boyer-moore-horspool) > a pattern longer than the text finds nothing in every generator",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > keeps the contract: default",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > keeps the contract: worst case",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > keeps the contract: one-letter pattern",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > the shift table equals an independent computation",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > finds exactly the brute-force matches, and the first is indexOf",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > the comparisons counter is the count of letter-compare events, and matches an independent run",
+          "src/packs/strings/trace.test.ts > boyer-moore-horspool trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > boyer-moore-horspool"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Optional: the owner may want the best case to say 'plus O(m) to build the table'. I left the current wording because it is the usual textbook statement."
+      ]
     },
     {
       "id": "longest-palindrome",
@@ -7324,13 +8296,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > keeps the contract: default",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > keeps the contract: all one letter",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > keeps the contract: one letter",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > the length equals a brute force over all substrings, and the answer is a palindrome in the text",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > the comparisons counter is the count of compare events, each one comparing its two ends",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > longest-palindrome trace > empty and invalid text gives a message, so the page draws no player",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > longest-palindrome"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The generator counts the lo == hi self-comparison at each odd centre as a comparison. That is the site's existing convention and was kept; the counter and the trace agree with it."
+      ]
     },
     {
       "id": "run-length-encoding",
@@ -7368,13 +8359,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > keeps the contract: encode default",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > keeps the contract: encode, no runs",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > keeps the contract: decode default",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > keeps the contract: decode, two-digit count",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > encoding equals an independent encoder, and decoding gives the text back",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > the counters are the runs written so far and the length of the output so far",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > the result is the generator's own answer, and counters never go down",
+          "src/packs/strings/trace.test.ts > run-length-encoding trace > empty and invalid input gives a message, so the page draws no player",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > naive-string-search draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > kmp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > rabin-karp draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > boyer-moore-horspool draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > longest-palindrome draws a region with the text version",
+          "src/packs/strings/trace.test.ts > strings pages show the steps as text > run-length-encoding draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > run-length-encoding"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "string-search-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The existing 'Best case' and 'Worst case' stats describe output size, not running time. Running time is O(n) in every case, so this is not wrong, but the owner may want the labels to say 'size'."
+      ]
     },
     {
       "id": "huffman-coding",
@@ -7413,13 +8424,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > keeps the contract: default",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > keeps the contract: with spaces",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > keeps the contract: one letter",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > every preset: prefix-free, decodes back, and the total length equals the sorted-merge optimum",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > random messages: prefix-free, decodes back, and the total length equals the optimum",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace > empty and oversized messages give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace: edge cases > twelve letters once each, a space, two letters, a lopsided count",
+          "src/packs/greedy/trace.test.ts > huffman-coding trace: edge cases > counters equal the steps counted one by one",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > huffman-coding"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The 'Time O(n log n)' label does not say what n is, while the new label uses n for letters and k for distinct letters. Consider renaming the old label 'Time (k different letters)'. I left the existing text unchanged."
+      ]
     },
     {
       "id": "activity-selection",
@@ -7458,13 +8490,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > activity-selection trace > keeps the contract: default",
+          "src/packs/greedy/trace.test.ts > activity-selection trace > keeps the contract: ends that touch",
+          "src/packs/greedy/trace.test.ts > activity-selection trace > every preset: no two chosen overlap, and the count equals brute force over every subset",
+          "src/packs/greedy/trace.test.ts > activity-selection trace > random activities: no overlap, and as many as brute force",
+          "src/packs/greedy/trace.test.ts > activity-selection trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > activity-selection trace > empty and backwards activities give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > activity-selection trace: edge cases > one activity, three identical ones, one long one over short ones",
+          "src/packs/greedy/trace.test.ts > activity-selection trace: edge cases > counters equal the choose and skip steps counted one by one",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > activity-selection"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Optional: state the best case as O(n) when the activities are already sorted by finish time."
+      ]
     },
     {
       "id": "fractional-knapsack",
@@ -7503,13 +8555,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > keeps the contract: default",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > keeps the contract: everything fits",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > every preset: value equals greedy by ratio, is at least the best 0/1 subset, and capacity holds",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > random items: the same three checks",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace > empty, zero and mismatched input give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace: edge cases > equal ratios, a bag of 1 against a heavy item, a bag bigger than everything",
+          "src/packs/greedy/trace.test.ts > fractional-knapsack trace: edge cases > counters equal the rate and take steps counted one by one",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > fractional-knapsack"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "job-scheduling",
@@ -7548,13 +8619,32 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > keeps the contract: default",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > keeps the contract: everyone wants slot 1",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > every preset (deadlines with profits, one slot each): deadlines respected and profit equals brute force over schedules",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > random jobs: the same checks",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace > empty, out of range and mismatched input give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace: edge cases > everything due at time 1, one job, equal profits, late deadlines only",
+          "src/packs/greedy/trace.test.ts > job-scheduling trace: edge cases > counters equal the slot, place and skip steps counted one by one",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > job-scheduling"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "sieve-of-eratosthenes",
@@ -7593,13 +8683,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > keeps the contract: default: up to 100, one number at a time",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > keeps the contract: up to 48, one number at a time",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > keeps the contract: up to 150, all multiples at once",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > keeps the contract: up to 10, the smallest limit, all multiples at once",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > the primes equal independent trial division, for every limit from 10 to 150",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > each crossed number is composite and is crossed by a prime factor of it",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > the counters equal the crossing-off events counted from the steps, and the moves equal an independent count",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > the result is the generator's own answer",
+          "src/packs/numbers/trace.test.ts > sieve-of-eratosthenes trace > empty and invalid limits give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > sieve-of-eratosthenes"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Nothing. One stepped player; the One number / All multiples switch only changes its input. The page counters (primes found, crossed off, moves) read the same step fields as the trace counters."
+      ]
     },
     {
       "id": "euclid-gcd",
@@ -7638,13 +8749,35 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: default: 1071 and 462",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: 1071 and 462, extended",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: 36 and 60: they swap",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: 100 and 7: many squares at once",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: 7 and 7: one division",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > keeps the contract: 1 and 99 999: a swap, then 99 999 squares at once",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > the gcd equals an independent BigInt gcd, and a × x + b × y = gcd, on 300 random pairs",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > the number of divisions counted matches the remainders an independent loop makes",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > the result is the generator's own answer",
+          "src/packs/numbers/trace.test.ts > euclid-gcd trace > empty and invalid numbers give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > euclid-gcd"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Nothing. Both modes share one player and one StepLog. The page counters Divisions and Squares cut use the same fields as the trace counters (rows − starting rows, squaresShown)."
+      ]
     },
     {
       "id": "fast-exponentiation",
@@ -7682,13 +8815,36 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > keeps the contract: default: 2790^413 mod 3233",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > keeps the contract: 2^1024 mod 1000",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > keeps the contract: exponent 0",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > keeps the contract: 0^0 mod 2",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > keeps the contract: a base that reduces to 0: 999 999 999 999^5 mod 7",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > the result equals BigInt(a) ** BigInt(b) % BigInt(m) for exponents up to 3000",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > the result matches independent square and multiply for exponents up to 40 bits",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > squarings equal the binary digits of the exponent and multiplies equal its 1 digits",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > edge cases equal BigInt **: base 0, exponent 0, a base that is a multiple of m, m = 2",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > the result is the generator's own answer",
+          "src/packs/numbers/trace.test.ts > fast-exponentiation trace > empty and invalid numbers give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > fast-exponentiation"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Nothing. There is one player; the ladder and the comparison bars are drawn from the same step. The page counter 'Multiplications so far' reads step.mults, which equals the trace counter multiplications."
+      ]
     },
     {
       "id": "number-bases",
@@ -7727,13 +8883,36 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: default: 2024 from decimal",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: 0 from decimal",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: 10101100 from binary",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: BEEF from hex",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: 0 from binary",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: 0x00ff from hex, with leading zeros",
+          "src/packs/numbers/trace.test.ts > number-bases trace > keeps the contract: 65 535, the largest, from decimal",
+          "src/packs/numbers/trace.test.ts > number-bases trace > conversions equal parseInt(x, from).toString(to), and round trip, on 300 random values",
+          "src/packs/numbers/trace.test.ts > number-bases trace > the result is the generator's own answer, with one division per binary digit",
+          "src/packs/numbers/trace.test.ts > number-bases trace > leading zeros, prefixes and lower case read as the same number as parseInt",
+          "src/packs/numbers/trace.test.ts > number-bases trace > empty and invalid numbers give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > number-bases"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Nothing. There is one player for all three starting bases, and the page shows no running counters to compare. The note 'from the bottom of the ladder up' is said as 'from the last division back to the first', which is correct."
+      ]
     },
     {
       "id": "twos-complement",
@@ -7772,13 +8951,35 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: default: 45 + (−37) in 8 bits",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: 100 + 50: overflow",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: 0 − (−128): no room for 128",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: 4 bits: 3 − 5",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: −100 + (−50): overflow below",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > keeps the contract: 4 bits: −8 − 1, overflow below",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > every pair in 4 bits and 300 random pairs in 8 bits: patterns, decoding, answer and overflow",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > the result is the generator's own answer",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > an overflow below the range is said as wrapping round to the largest number",
+          "src/packs/numbers/trace.test.ts > twos-complement trace > out-of-range, empty and invalid numbers give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > twos-complement"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): Nothing. There is one player for both widths and both operations. The page counters (range, true answer, stored answer, overflow) are not running totals; the stored answer and overflow match trace.result."
+      ]
     },
     {
       "id": "binary-search-answer",
@@ -7817,13 +9018,37 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: default: √1000 to 3 places",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √2 to 6 places",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √144, a perfect square",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √0, whole part only",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √0 to 3 places",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √1, whole part only",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > keeps the contract: √1 000 000 000 to 6 places, the largest",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > the whole part equals a brute-force scan of the predicate k × k ≤ n over 0 to n",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > the decimals equal a brute-force scan over the range at 10^-p steps",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > the largest n to 6 places equals an independent BigInt integer root of n × 10^12",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > the result is the generator's own answer, and tries count every probe",
+          "src/packs/numbers/trace.test.ts > binary-search-answer (square roots by bisection) trace > empty and invalid input give a message and no steps",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > sieve-of-eratosthenes draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > euclid-gcd draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > fast-exponentiation draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > number-bases draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > twos-complement draws a region with the text version",
+          "src/packs/numbers/trace.test.ts > numbers pages show the steps as text > binary-search-answer draws a region with the text version",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > binary-search-answer"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "bigint-direct"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): The existing stat 'Running time: O(log n)' (BisectionPage.tsx:56) leaves out the decimal places. That is acceptable because places is capped at 6, and the new :57 line gives O(log n + places), so I did not reword it. There is one player; the number lines and history list are drawn from the same step. The page counter 'Tries so far' reads current.probes, the same field as the trace counter."
+      ]
     },
     {
       "id": "convex-hull",
@@ -7861,13 +9086,33 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > convex-hull trace > keeps the contract: default",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > keeps the contract: points on the edges",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > keeps the contract: all on one line",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > every preset: the hull equals an independent monotone chain, counter-clockwise, edge points left out",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > random points, including many on shared lines: the same checks",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > convex-hull trace > too few, repeated and off-board points give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > convex-hull trace: edge cases > a square with its centre and edge midpoints, a vertical line, a triangle",
+          "src/packs/greedy/trace.test.ts > convex-hull trace: edge cases > counters equal the turn tests, pushes and pops counted one by one",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > convex-hull"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified)."
+      ]
     },
     {
       "id": "closest-pair",
@@ -7905,13 +9150,34 @@
         "preview": "mini-trace",
         "retained": true
       },
-      "status": "not-started",
+      "status": "tested",
       "evidence": {
-        "tests": [],
+        "tests": [
+          "src/packs/greedy/trace.test.ts > closest-pair trace > keeps the contract: default, divide and conquer",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > keeps the contract: default, brute force",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > keeps the contract: a grid, divide and conquer",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > every preset: both methods give the distance a search of every pair gives",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > random points: the same check",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > the result is the generator's own answer",
+          "src/packs/greedy/trace.test.ts > closest-pair trace > too few and repeated points give a message instead of steps",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > huffman-coding has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > activity-selection has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > fractional-knapsack has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > job-scheduling has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > convex-hull has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > greedy pages show the steps as text > closest-pair has a step-by-step region with the text version",
+          "src/packs/greedy/trace.test.ts > closest-pair trace: edge cases > two points, points on one vertical line, a grid with many equal distances, a strip pair",
+          "src/packs/greedy/trace.test.ts > closest-pair trace: edge cases > the distances counter equals the measuring steps counted one by one, for both methods",
+          "src/engine/player.test.ts > the player contract (9 tests)",
+          "src/topics.test.tsx > every topic draws without an error > closest-pair"
+        ],
         "screenshots": [],
-        "oracle": null
+        "oracle": "greedy-brute-force"
       },
-      "limitations": []
+      "limitations": [
+        "Human review and screen-reader check not done yet (needed for verified).",
+        "Left for the owner (ADR-014): In divide and conquer, the trace counter 'improvements' counts every time a call's own best improved, including the first pair measured in each base case. It is not the number of times the overall best improved. The page does not show this counter."
+      ]
     }
   ]
 }

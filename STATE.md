@@ -5,8 +5,11 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S7 — Data structures program. **Phase:** work done, checked, committed and pushed. Waiting for
-  the owner's review of the cryptography, security and data-structure explanations (S5 to S7 exit gates).
+- **Session:** S8 — Algorithms program. **Phase:** work done, checked, committed and pushed. Waiting for the
+  owner's review of the cryptography, security, data-structure and algorithm explanations (S5 to S8 exit gates).
+- S9 (remaining categories): nothing to do. The S0 audit found only the four existing areas (cryptography,
+  security, data structures, algorithms), and S9 runs only for categories beyond those.
+- S7 (data structures): pushed on 2026-12-21.
 - S6 (security): pushed on 2026-12-21.
 - S5 (cryptography): pushed on 2026-12-21 at the owner's word ("yes, push").
 - S4 (card previews, all 149): the owner said "yes, go on" on 2026-12-21.
@@ -26,28 +29,27 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 | By status | Topics |
 |---|---|
-| not-started | 63 |
-| tested | 86 (all 34 cryptography, 26 security and 25 data-structure topics, plus the bubble sort pilot) |
-| planned, in-development, implemented, verified | 0 |
+| tested | 149 (all 34 cryptography, 26 security, 25 data-structure and 64 algorithm topics) |
+| not-started, planned, in-development, implemented, verified | 0 |
 
 | By level | Existing | Target |
 |---|---|---|
 | L3 | 149 | 149 |
 | L0, L1, L2 | 0 | 0 |
 
-Coverage (R5): tested 86 / 149, verified 0 / 149. All 149 existing experiences are candidates
+Coverage (R5): tested 149 / 149, verified 0 / 149. All 149 existing experiences are candidates
 for **Retained**; none counts until it has characterization tests.
 
 Adapter feasibility: easy 129, moderate 20, rewrite 0. Family fit: clean 136, partial 13.
 
 ## In-progress topic and exact next file
 
-None in progress. The cryptography, security and data-structure topics and the bubble sort pilot are at **tested**; they need the
-owner's review and a screen-reader check to reach **verified**.
+None in progress. All 149 topics are at **tested**; they need the owner's review and a screen-reader check to reach
+**verified**.
 
 ## Known failing checks
 
-- Build: passing. Tests: 2,962 of 2,962 passing (83 files). The test that failed once at the start of S3 was a
+- Build: passing. Tests: 4,157 of 4,157 passing (94 files). The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
@@ -146,6 +148,28 @@ owner's review and a screen-reader check to reach **verified**.
   errors; the doubly linked list at 375 px has no sideways scroll and 44 px controls.
 - **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review (S7 exit gate), lint.
 
+## What S8 changed (detail in ADR-014)
+
+- Every algorithm page (64) has "All N steps as text", from one adapter per pack (`src/dsa/trace.ts`,
+  `src/graphs/trace.ts`, `src/packs/{arrays,sorting,graphs,grid,backtracking,dp,strings,greedy,numbers}/trace.ts`).
+  `AlgorithmPage` no longer has the pilot gate and takes an optional `makeTrace` prop (used by the array pack).
+- Tests in 11 new `trace.test.ts` files (1,195 tests): the contract, the generator's own answer, counters that
+  never go down and equal the step events, and oracles written in the tests (sorts against the platform sort and
+  tagged duplicates for stability; searches against `indexOf`; Dijkstra against Bellman-Ford; Prim against
+  Kruskal; BFS levels against distances; DP against brute force; string search against all occurrences;
+  numbers against BigInt). No oracle disagreed with the site; no algorithm was changed.
+- One adapter fix: quick sort's "place the pivot" step, when the pivot is already in place, is no longer read as
+  a move. One stats fix: quick sort's extra memory is "O(log n), worst O(n)".
+- Complexity: every page now states best, average and worst case with what n (or V, E, m, W...) means, plus
+  extra memory and stability where they apply (added as `PageHeader` stats in the existing style).
+- Graph checks already existed and are now tested: input validation, disconnected graphs, unreachable nodes,
+  Dijkstra refusing negative weights, Bellman-Ford and Floyd-Warshall detecting negative cycles.
+- Browser (built site): all 64 pages show the step list inside the simulation box, Next moves the player and
+  the list marks the current step, no console errors; Dijkstra at 375 px has no sideways scroll and 44 px
+  controls.
+- Size: first load 145.2 KB of 170 KB; largest on-demand file 34.8 KB of 48 KB.
+- **NOT RUN:** a screen reader, a real phone, other browsers, the owner's review (S8 exit gate), lint.
+
 ## Decisions awaiting the owner
 
 The S0 exit gate needs the owner to review three things: the inventory count (149), the existing-experience
@@ -221,10 +245,9 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S8)
+## First action for the next session (S10)
 
-The owner reviews the explanations and the lists in ADR-011 to ADR-013. Then read `docs/spec/SESSIONS.md` S8
-(algorithms program) and do the same for the 64 algorithm topics: steps as text on every stepped player (the
-bubble sort pilot shows the way), each algorithm tested against a reference (R8), counters from the trace, and
-the graph-input checks S8 lists (disconnected graphs, unreachable targets, Dijkstra with negative weights,
-Bellman-Ford negative cycles).
+The owner reviews the explanations and the lists in ADR-011 to ADR-014 (S5 to S8 exit gates). S9 is skipped (no
+categories beyond the four). Then read `docs/spec/SESSIONS.md` S10 (hardening) and start with the full
+accessibility audit (R4) on the built site: keyboard path through one page per family, reduced motion, and the
+text versions with a screen reader; then the R6 performance audit and the memory and cleanup audit.

@@ -216,3 +216,65 @@ Format in `docs/spec/R9-decision-log.md`.
 > (`src/packs/hashing/hashSet.ts:128`), and popping a stack's last value says "top moves down to index -1"
 > (correct, may read oddly). The singly linked list's picture stores nodes in link order, so a cycle cannot be
 > drawn or tested there. The dynamic array's 32-slot refusal cannot be reached within 24 operations.
+
+> **ADR-014 — Algorithms stage: steps as text, oracle tests, counters and the S8 extras** · 2026-12-21 ·
+> accepted (agent decision; S8 of the session plan; the owner said to take the recommended choice on any
+> approval and record it here)
+> **Context:** S8 asks every algorithm topic for the same treatment as S5 to S7, plus a test against a
+> reference (R8) for each, counters taken from the trace, complexity as best, average and worst case with its
+> assumptions, and input checks on the graph tools (disconnected graphs, unreachable targets, Dijkstra with
+> negative weights, Bellman-Ford negative cycles). All 64 topics were already interactive (L3); bubble sort was
+> the S3 pilot and is unchanged.
+> **Decision:** (1) One adapter per pack wraps the steps the page already plays: `src/dsa/trace.ts` (extended),
+> `src/graphs/trace.ts`, and `src/packs/{arrays,sorting,graphs,grid,backtracking,dp,strings,greedy,numbers}/
+> trace.ts`. No step was changed. Counters are running totals the steps hold or counted from the step events
+> (comparisons, swaps and moves, visits, edges looked at, relaxations, cells filled, calls, placements), and
+> tests check they never go down and equal the events. (2) `AlgorithmPage` drops the pilot gate, so all 17
+> topics it draws get "All N steps as text"; it takes an optional `makeTrace` prop (the S7 `StructurePage`
+> idea), which the array pack uses for its six bar topics (`barsTraces`); the sorting pack's three bar topics
+> use the shared `arrayTrace`. `PILOTS` stays for `src/engine/pilots.test.ts`. On `AlgorithmPage` the list keeps
+> the pilot's place approved in S3 (inside the region, below the counters and call stack); every other page has
+> it directly under the step explanation. The grid, graph and backtracking packs' shared `StepCard` now takes the
+> region's name and adds `role="region"` itself. (3) `arrayTrace` calls a step a move only when the move counter
+> rose. This fixes one case: quick sort's "place the pivot" step when the pivot is already in place (no swap,
+> counter unchanged) was read as a move. A seeded check of 300 inputs on all 17 algorithms showed no other
+> change, and bubble sort's trace is identical. (4) Tests in 11 new `trace.test.ts` files (1,195 tests):
+> the contract on the default and a second input, the result equals the generator's own answer, and oracles
+> written independently in the tests: sorts are permutations, non-decreasing and equal the platform sort, with
+> stability checked on tagged duplicates against each page's "Stable" flag; searches against `indexOf` with
+> not found, single, duplicates and out-of-range targets; BFS levels equal unweighted distances, DFS against an
+> independent DFS; Dijkstra against Bellman-Ford; Bellman-Ford's reported negative cycle is real and sums below
+> 0; Floyd-Warshall against repeated single-source runs; Prim and Kruskal give the same total as an independent
+> Kruskal; topological order respects every arrow; SCC against an independent Tarjan; grid paths against BFS
+> or Dijkstra, flood fill against BFS, mazes are perfect; Hanoi 2ⁿ − 1 legal moves, n-queens counts, Sudoku
+> validity; DP tables against brute force; string search against an all-occurrences brute force and
+> `indexOf`; Huffman cost, activity count, knapsack and job profit against brute force; hull against monotone
+> chain; closest pair against O(n²); numbers against BigInt or direct computation. **No oracle disagreed with
+> the site's own steps; no algorithm was changed.**
+> **S8 extras, what existed and what was added:** (a) The 17 bar pages already stated best, average, worst,
+> extra memory and stability; they now say what n is (`Complexity.n`, shown as "n"). One factual fix to a stats
+> value: quick sort's extra memory "O(log n)" became "O(log n), worst O(n)" (it recurses into both sides, so
+> sorted input makes the stack n deep, as its own How it works says). The distribution sorts gained "n" and
+> "Where" (k, d, buckets). The pack pages had a time figure but often no best/average/worst split, space or
+> assumptions; each now has them as extra `PageHeader` stats in the existing style (Kadane, prefix sums, all
+> graph, grid, backtracking, DP, string, greedy and number pages). BFS and DFS name V and E and the cost of the
+> adjacency-matrix C sample in How it works. (b) Graph input was already validated with readable messages
+> (empty, bad syntax, self loops, missing or out-of-range weights, duplicate pairs, arrows where a page needs
+> two-way edges); disconnected graphs and unreachable nodes were already handled and named: BFS/DFS name the
+> nodes never reached, Dijkstra and Bellman-Ford leave them at ∞ and say so, Prim spans the start's part and
+> names the rest, Kruskal builds a forest and says how many parts, the grid tools end with "There is no path".
+> Now tested. (c) Dijkstra already refuses negative weights with a readable message (`dijkstra.ts:13`, applied in
+> `graph.ts`); Bellman-Ford already detects negative cycles in its checking pass and Floyd-Warshall from the
+> diagonal. No change was needed. **Input:** every page shows a readable message and no player for empty or
+> invalid input; no gaps found.
+> **Left for the owner:** stated times are the textbook bounds, but a few programs as written are slower:
+> Dijkstra and Prim re-sort an array on every take, grid pathfinding and A* scan their open list (O(n²)),
+> maze Prim uses `splice` (O(cells²)), and merge sort's picture merges in place by sliding (the header
+> describes the spare-array merge, which How it works explains). Existing wording: quick sort colours an
+> unmoved pivot "Just moved"; the grid note "Every open square next to it has been seen already" when a start
+> has no open neighbours; recursion's "factorial(n): n calls deep" is out by one at n = 0; Sudoku's "Best
+> case, no undos: at most 9e tries" reads oddly; run-length encoding's best and worst stats are about output
+> size; Huffman's older "Time O(n log n)" does not say what n is; coin change's summary says "the coins 2" for
+> one value; SCC's counter `arrowsFollowed` also counts arrows to visited nodes; LCS, edit distance and
+> knapsack notes name cells as "above" or "diagonal" (the text version prefixes each with its cell). Static
+> cards (comparison tables, finished boards) have no step list, as before.
