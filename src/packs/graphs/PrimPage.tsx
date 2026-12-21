@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -13,6 +14,7 @@ import { EdgeChip, Empty, GraphInputCard, StepCard, nodesText, useGraphInput } f
 import { primPseudocode, runPrim, spanningRules as RULES, type PrimStep } from './prim';
 import { primSources } from './primCode';
 import { SPANNING_PRESETS as PRESETS } from './spanningPresets';
+import { primTrace } from './trace';
 
 export const PRIM_SUMMARY =
   'Grow a minimum spanning tree from one node: the cheapest set of edges that joins every node. Each step adds the cheapest edge leaving the tree.';
@@ -26,6 +28,8 @@ export function PrimPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && start && trace ? primTrace(graph, start, trace) : undefined), [graph, start, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const n = graph?.nodes.length ?? 0;
@@ -38,6 +42,9 @@ export function PrimPage() {
         summary={PRIM_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(E log E)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'Extra memory', value: 'O(E)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Grows', value: 'One tree' },
           { label: 'Edges in the tree', value: 'n − 1' },
           { label: 'Published', value: '1930, 1957' },
@@ -47,6 +54,7 @@ export function PrimPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} withStart />
 
       <StepCard
+        name="Prim's algorithm"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -76,6 +84,7 @@ export function PrimPage() {
                 ? current.note
                 : `Press play, or step forward, to grow the tree from ${start}. Under each node outside the tree you will see its cheapest link to the tree.`}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <div className="@container">
               <div className="grid gap-4 @xl:grid-cols-2">

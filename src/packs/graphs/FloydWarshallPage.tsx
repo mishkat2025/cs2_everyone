@@ -4,6 +4,7 @@
 
 import { Fragment, useMemo, useState } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, SelectField, StepNote, Swatch, cx } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { floydPseudocode, floydRules as RULES, routeOf, runFloydWarshall, type FloydStep } from './floydWarshall';
@@ -11,11 +12,12 @@ import { floydSources } from './floydWarshallCode';
 import { edgeBetween, num, type EdgeMark, type GraphView, type NodeFill, type Preset } from './graph';
 import { GraphPicture } from './GraphPicture';
 import { GraphInputCard, StepCard, nodesText, useGraphInput } from './parts';
+import { floydTrace } from './trace';
 
 export const FLOYD_SUMMARY =
   'Shortest distances between every pair of nodes at once. Each node in turn is allowed as a stop, and the table of distances is improved through it.';
 
-const PRESETS: Preset[] = [
+export const PRESETS: Preset[] = [
   {
     label: 'Textbook example',
     edges: 'A>B:3, A>C:8, A>E:-4, B>D:1, B>E:7, C>B:4, D>A:2, D>C:-5, E>D:6',
@@ -142,6 +144,8 @@ export function FloydWarshallPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && trace ? floydTrace(graph, trace) : undefined), [graph, trace]);
 
   const [routeFrom, setRouteFrom] = useState('A');
   const [routeTo, setRouteTo] = useState('C');
@@ -189,6 +193,8 @@ export function FloydWarshallPage() {
         summary={FLOYD_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(V³)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'V', value: 'Nodes' },
           { label: 'Memory', value: 'O(V²)' },
           { label: 'Finds', value: 'All pairs' },
           { label: 'Weights', value: 'Negative allowed' },
@@ -199,6 +205,7 @@ export function FloydWarshallPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} />
 
       <StepCard
+        name="Floyd-Warshall"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -232,6 +239,7 @@ export function FloydWarshallPage() {
                 ? current.note
                 : 'Press play, or step forward. The table starts with the edges alone, then lets each node in turn be a stop along the way.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             {finished && trace.negative.length === 0 && (
               <Panel title="Read a route from the table" hint="drawn in green on the graph">

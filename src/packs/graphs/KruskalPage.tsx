@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -14,6 +15,7 @@ import { kruskalSources } from './kruskalCode';
 import { EdgeChip, Empty, GraphInputCard, NodeBox, StepCard, nodesText, useGraphInput, type ChipLook } from './parts';
 import { spanningRules as RULES } from './prim';
 import { SPANNING_PRESETS as PRESETS } from './spanningPresets';
+import { kruskalTrace } from './trace';
 
 export const KRUSKAL_SUMMARY =
   'Build a minimum spanning tree by taking edges from cheapest to dearest, skipping any that would close a loop. Union-find tells whether two nodes are already joined.';
@@ -86,6 +88,8 @@ export function KruskalPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && trace ? kruskalTrace(graph, trace) : undefined), [graph, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const n = graph?.nodes.length ?? 0;
@@ -98,6 +102,9 @@ export function KruskalPage() {
         summary={KRUSKAL_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(E log E)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'Extra memory', value: 'O(V + E)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Uses', value: 'Union-find' },
           { label: 'Edges in the tree', value: 'n − 1' },
           { label: 'Published', value: '1956' },
@@ -107,6 +114,7 @@ export function KruskalPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} />
 
       <StepCard
+        name="Kruskal's algorithm"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -134,6 +142,7 @@ export function KruskalPage() {
             <StepNote>
               {current ? current.note : 'Press play, or step forward. First the edges are sorted, then each one is taken or skipped in turn.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <Panel title="Edges, cheapest first" hint={current ? `${current.taken} of ${n - 1} taken` : undefined}>
               {current ? (

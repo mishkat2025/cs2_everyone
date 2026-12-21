@@ -108,6 +108,7 @@ export function StepCard({
   player,
   code,
   ready,
+  name,
   children,
 }: {
   legend: ReactNode;
@@ -115,12 +116,14 @@ export function StepCard({
   code?: ReactNode;
   /** False while the input has an error: the card then says so instead. */
   ready: boolean;
+  /** The topic's name, for the label of the simulation's region: "<name>, step by step". */
+  name: string;
   children: ReactNode;
 }) {
   return (
     <Card title="Step by step" action={<Legend>{legend}</Legend>}>
       {ready ? (
-        <div className="flex flex-col gap-5">
+        <div role="region" aria-label={`${name}, step by step`} className="flex flex-col gap-5">
           <PlayerControls player={player} />
           <SimLayout code={code}>{children}</SimLayout>
         </div>

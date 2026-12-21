@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch, cx } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { bellmanFordPseudocode, bellmanFordRules as RULES, runBellmanFord, type ArcState, type BellmanFordStep } from './bellmanFord';
@@ -11,6 +12,7 @@ import { bellmanFordSources } from './bellmanFordCode';
 import { num, type Arc, type Preset } from './graph';
 import { GraphPicture } from './GraphPicture';
 import { Empty, GraphInputCard, RouteList, StepCard, nodesText, useGraphInput } from './parts';
+import { bellmanFordTrace } from './trace';
 
 export const BELLMAN_FORD_SUMMARY =
   'Shortest routes from one node even when some weights are negative. It relaxes every edge n − 1 times, then once more to catch a negative cycle.';
@@ -18,7 +20,7 @@ export const BELLMAN_FORD_SUMMARY =
 /** The chain used by the lucky and unlucky presets: the same edges, listed in opposite orders. */
 const CHAIN = { A: [70, 300], B: [200, 120], C: [330, 300], D: [460, 120], E: [590, 300], F: [710, 120] } satisfies Preset['positions'];
 
-const PRESETS: Preset[] = [
+export const PRESETS: Preset[] = [
   {
     label: 'Negative edges',
     edges: 'B>C:5, B>D:8, B>E:-4, C>B:-2, D>C:-3, D>E:9, E>C:7, E>A:2, A>B:6, A>D:7',
@@ -169,6 +171,8 @@ export function BellmanFordPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && start && trace ? bellmanFordTrace(graph, start, trace) : undefined), [graph, start, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const finished = steps.length > 0 && player.step === steps.length;
@@ -184,6 +188,10 @@ export function BellmanFordPage() {
         summary={BELLMAN_FORD_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(V × E)' },
+          { label: 'Best', value: 'O(V + E), early stop' },
+          { label: 'Worst', value: 'O(V × E)' },
+          { label: 'Extra memory', value: 'O(V)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Weights', value: 'Negative allowed' },
           { label: 'Detects', value: 'Negative cycles' },
           { label: 'Published', value: '1956, 1958' },
@@ -193,6 +201,7 @@ export function BellmanFordPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} withStart />
 
       <StepCard
+        name="Bellman-Ford"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -219,6 +228,7 @@ export function BellmanFordPage() {
             <StepNote error={finished && Boolean(trace.cycle)}>
               {current ? current.note : `Press play, or step forward. Every pass goes through the ${trace.arcs.length} edges below in the same order.`}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <Panel title="Edges, in the order every pass uses" hint={`pass ${passText}`}>
               <ArcList arcs={trace.arcs} step={current} />

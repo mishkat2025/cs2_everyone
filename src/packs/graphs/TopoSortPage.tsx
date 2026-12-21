@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -12,11 +13,12 @@ import { GraphPicture } from './GraphPicture';
 import { Empty, GraphInputCard, NodeBox, StepCard, nodesText, useGraphInput } from './parts';
 import { directedRules as RULES, runTopoSort, topoPseudocode, type TopoStep } from './topoSort';
 import { topoSources } from './topoSortCode';
+import { topoTrace } from './trace';
 
 export const TOPO_SUMMARY =
   "Order the nodes of a directed graph so every arrow points forward, like tasks placed after the tasks they need. Kahn's algorithm uses in-degrees and a queue.";
 
-const PRESETS: Preset[] = [
+export const PRESETS: Preset[] = [
   {
     label: 'Task plan',
     edges: 'D>A, D>F, B>F, A>C, F>C, F>E, C>G, E>G, B>H, H>E',
@@ -101,6 +103,8 @@ export function TopoSortPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && trace ? topoTrace(graph, trace) : undefined), [graph, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const finished = steps.length > 0 && player.step === steps.length;
@@ -115,6 +119,9 @@ export function TopoSortPage() {
         summary={TOPO_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(V + E)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'Extra memory', value: 'O(V)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Needs', value: 'No cycles' },
           { label: 'Uses a', value: 'Queue' },
           { label: 'Published', value: '1962' },
@@ -124,6 +131,7 @@ export function TopoSortPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} />
 
       <StepCard
+        name="Topological sort"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -151,6 +159,7 @@ export function TopoSortPage() {
                 ? current.note
                 : 'Press play, or step forward. The number under each node will be its in-degree: how many arrows still point at it.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <div className="@container">
               <div className="grid gap-4 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

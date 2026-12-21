@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -13,11 +14,12 @@ import { Empty, GraphInputCard, NodeBox, StepCard, nodesText, useGraphInput } fr
 import { runKosaraju, sccPseudocode, type SccStep } from './scc';
 import { sccSources } from './sccCode';
 import { directedRules as RULES } from './topoSort';
+import { sccTrace } from './trace';
 
 export const SCC_SUMMARY =
   "Split a directed graph into groups where every node can reach every other. Kosaraju's algorithm needs just two depth-first searches, the second on the reversed graph.";
 
-const PRESETS: Preset[] = [
+export const PRESETS: Preset[] = [
   {
     // CLRS figure 22.9, a to h written as A to H (its loop from h to itself is left out).
     label: 'Textbook example',
@@ -50,6 +52,8 @@ export function SccPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && trace ? sccTrace(graph, trace) : undefined), [graph, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const n = graph?.nodes.length ?? 0;
@@ -63,6 +67,9 @@ export function SccPage() {
         summary={SCC_SUMMARY}
         stats={[
           { label: 'Time', value: 'O(V + E)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'Extra memory', value: 'O(V + E)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Searches', value: '2 depth-first' },
           { label: 'Second search', value: 'Arrows reversed' },
           { label: 'Devised', value: '1978' },
@@ -72,6 +79,7 @@ export function SccPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} />
 
       <StepCard
+        name="Strongly connected components"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -100,6 +108,7 @@ export function SccPage() {
                 ? current.note
                 : 'Press play, or step forward. Pass one searches the graph and stacks the nodes as they finish; pass two flips the arrows and peels off one component at a time.'}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <div className="@container">
               <div className="grid gap-4 @2xl:grid-cols-3">

@@ -3,6 +3,7 @@
 
 import { useMemo } from 'react';
 import { Counter, CounterRow, HowItWorks, PageHeader, Panel, StepNote, Swatch } from '../../components/ui';
+import { StepLog } from '../../components/StepLog';
 import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { Tag } from '../../structures/parts';
@@ -11,11 +12,12 @@ import { dijkstraSources } from './dijkstraCode';
 import { num, type Preset } from './graph';
 import { GraphPicture } from './GraphPicture';
 import { Empty, GraphInputCard, NodeBox, RouteList, StepCard, nodesText, useGraphInput } from './parts';
+import { dijkstraTrace } from './trace';
 
 export const DIJKSTRA_SUMMARY =
   'The shortest route from one node to every other, when no weight is negative. It always finishes the closest waiting node next, so each distance is final once found.';
 
-const PRESETS: Preset[] = [
+export const PRESETS: Preset[] = [
   {
     label: 'Roads',
     edges: 'A-B:7, A-C:2, B-C:3, B-D:4, C-E:9, D-E:1, D-F:5, E-F:3, E-G:6, F-G:2',
@@ -46,6 +48,8 @@ export function DijkstraPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps as text, for the list under the step note.
+  const log = useMemo(() => (graph && start && trace ? dijkstraTrace(graph, start, trace) : undefined), [graph, start, trace]);
 
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const done = steps.length > 0 && player.step === steps.length;
@@ -58,6 +62,9 @@ export function DijkstraPage() {
         summary={DIJKSTRA_SUMMARY}
         stats={[
           { label: 'Time', value: 'O((V + E) log V)' },
+          { label: 'Best, average, worst', value: 'Same as time' },
+          { label: 'Extra memory', value: 'O(V + E)' },
+          { label: 'V, E', value: 'Nodes, edges' },
           { label: 'Weights', value: '0 or more' },
           { label: 'Finds', value: 'One to all' },
           { label: 'Published', value: '1959' },
@@ -67,6 +74,7 @@ export function DijkstraPage() {
       <GraphInputCard input={input} presets={PRESETS} rules={RULES} withStart />
 
       <StepCard
+        name="Dijkstra's algorithm"
         ready={Boolean(graph && trace)}
         player={player}
         legend={
@@ -95,6 +103,7 @@ export function DijkstraPage() {
                 ? current.note
                 : `Press play, or step forward, to watch the distances spread out from ${start}. The number under each node will be its distance.`}
             </StepNote>
+            {log && <StepLog trace={log} player={player} />}
 
             <div className="@container">
               <div className="grid gap-4 @xl:grid-cols-2">
