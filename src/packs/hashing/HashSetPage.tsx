@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Button,
   Card,
@@ -26,6 +27,7 @@ import { Stage, Tag } from '../../structures/parts';
 import type { CellState } from '../../structures/types';
 import { MAX_ITEMS, SET_BUCKETS, applySetAction, bucketsOf, hashParts, parseItems, runDedupe, type DedupeStep, type SetAction } from './hashSet';
 import { hashSetPseudocode, hashSetSources } from './hashSetCode';
+import { hashSetTrace } from './trace';
 import { Buckets, HashSum, KeyBox } from './parts';
 
 export const HASH_SET_SUMMARY =
@@ -177,6 +179,8 @@ export function HashSetPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (trace && trace.steps.length > 0 ? hashSetTrace(trace) : undefined), [trace]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
   const read = current ? current.marks.filter((mark) => mark !== 'waiting').length : 0;
   const repeats = current ? current.marks.filter((mark) => mark === 'repeat').length : 0;
@@ -231,11 +235,12 @@ export function HashSetPage() {
         }
       >
         {trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Hash set, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={hashSetSources} pseudocode={hashSetPseudocode} line={current ? current.line : -1} />}>
               <DedupePicture items={trace.items} step={current} />
               <StepNote>{current ? current.note : `Press play to read the ${trace.items.length} values one at a time. Each is looked up in the set: a value already there is a repeat.`}</StepNote>
+              {log && <StepLog trace={log} player={player} />}
               <CounterRow>
                 <Counter label="Values read" value={`${read} of ${trace.items.length}`} />
                 <Counter label="Repeats skipped" value={repeats} />

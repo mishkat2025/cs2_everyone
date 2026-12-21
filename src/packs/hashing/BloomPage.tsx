@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { PlayerControls } from '../../components/PlayerControls';
+import { StepLog } from '../../components/StepLog';
 import {
   Card,
   Counter,
@@ -25,6 +26,7 @@ import { CodePanel } from '../../dsa/CodePanel';
 import { usePlayer, usePlayerKeys } from '../../hooks/usePlayer';
 import { BLOOM_KS, BLOOM_SIZES, MAX_BLOOM_OPS, MAX_ITEM, falsePositiveRate, parseBloomOps, runBloom, type BloomStep } from './bloom';
 import { bloomPseudocode, bloomSources } from './bloomCode';
+import { bloomTrace } from './trace';
 
 export const BLOOM_SUMMARY =
   'A row of bits that answers "have I seen this?" in a few steps and very little memory. It can wrongly say yes, but it never wrongly says no.';
@@ -254,6 +256,8 @@ export function BloomPage() {
   const steps = trace?.steps ?? NO_STEPS;
   const player = usePlayer(steps.length, steps);
   usePlayerKeys(player);
+  // The same steps in the shared trace shape, for the text version of the steps.
+  const log = useMemo(() => (parsed.ops && trace && trace.steps.length > 0 ? bloomTrace(parsed.ops, trace) : undefined), [parsed.ops, trace]);
   const current = player.step > 0 ? steps[player.step - 1] : undefined;
 
   // The newest answer of each check so far.
@@ -344,7 +348,7 @@ export function BloomPage() {
         }
       >
         {parsed.ops && trace ? (
-          <div className="flex flex-col gap-5">
+          <div role="region" aria-label="Bloom filter, step by step" className="flex flex-col gap-5">
             <PlayerControls player={player} />
             <SimLayout code={<CodePanel sources={bloomSources} pseudocode={bloomPseudocode} line={current ? current.line : -1} />}>
               <ol className="m-0 flex list-none flex-wrap gap-1.5 p-0">
@@ -371,6 +375,7 @@ export function BloomPage() {
               <StepNote error={current?.verdict === 'false-positive'}>
                 {current ? current.note : `Press play to add and check the items one hash at a time. The filter has ${m} bits, all 0, and ${k} hash function${k === 1 ? '' : 's'}.`}
               </StepNote>
+              {log && <StepLog trace={log} player={player} />}
 
               <CounterRow>
                 <Counter label="Bits that are 1" value={`${ones} of ${m}`} />
