@@ -3,6 +3,7 @@
 import { StructurePage } from '../../structures/StructurePage';
 import type { Structure } from '../../structures/types';
 import type { PackTopic } from '../../topic';
+import { linearTraces } from './trace';
 import { circularQueue } from './circularQueue';
 import { deque } from './deque';
 import { doublyLinkedList } from './doublyLinkedList';
@@ -29,5 +30,5 @@ export const topics: PackTopic[] = structures.map((structure) => ({
   group: 'Linear',
   summary: structure.summary,
   keywords: keywords[structure.id],
-  render: () => <StructurePage structure={structure} group="Linear" />,
+  render: () => <StructurePage structure={structure} group="Linear" makeTrace={linearTraces[structure.id]} />,
 }));
