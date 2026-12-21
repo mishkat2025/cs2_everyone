@@ -184,7 +184,7 @@ function TopBar({ area, onSearch, onMenu }: { area?: Area; onSearch: () => void;
             label={`Motion: ${motionName[motion].toLowerCase()}. Switch to ${motionName[nextMotion].toLowerCase()}`}
           >
             <MotionIcon level={motion} />
-            <span className="hidden xl:inline">Motion: {motionName[motion]}</span>
+            <span className="hidden 2xl:inline">Motion: {motionName[motion]}</span>
           </Button>
           <Button className={touch} onClick={toggleTheme} label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}>
             {dark ? <SunIcon /> : <MoonIcon />}
