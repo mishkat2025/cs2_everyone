@@ -5,9 +5,10 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 
 ## Current session and phase
 
-- **Session:** S10 — Hardening. **Phase:** audits done, ten fixes committed and pushed. Record in
-  `docs/HARDENING.md`, decisions in ADR-015. Still waiting for the owner's review of the explanations (S5 to S8
-  exit gates).
+- **Session:** S11 — Release. **Phase:** documentation freeze; **ready for owner review, not complete.**
+  Release gates in `docs/RELEASE_GATES.md`: A, C, E, H pass; B, D, F need the owner; G fails (start-up long
+  task). Eight exceptions await the owner's acceptance. Nothing merged to `main`. Decisions in ADR-016.
+- S10 (hardening): audits done, ten fixes, pushed on 2026-12-21 (`docs/HARDENING.md`, ADR-015).
 - S8 (algorithms): pushed on 2026-12-21.
 - S9 (remaining categories): nothing to do. The S0 audit found only the four existing areas (cryptography,
   security, data structures, algorithms), and S9 runs only for categories beyond those.
@@ -27,6 +28,23 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 - **Last commit:** see `git log`; the S1 commits follow `6b2dc51`.
 - **Restore tag `pre-motion-baseline`:** created locally on `912c1f3` (not pushed).
 
+## Release gates (S11, detail and evidence in `docs/RELEASE_GATES.md`)
+
+| Gate | Result | Why |
+|---|---|---|
+| A Structure | pass | 149 = 149 topics, 0 differences from the S0 record; every route opens; on-demand loading approved (ADR-001) |
+| B Visual | needs-owner | compared by eye and by text on ten pages; no pixel comparison |
+| C Function | pass | 4,157 tests; all 149 players step and reset in a browser with no console errors |
+| D Education | needs-owner | every topic has oracle tests, but no human has reviewed the explanations; open wording list |
+| E Technical | pass | player and trace contracts for every topic; no timer or listener build-up; readable input errors |
+| F Accessibility | needs-owner | keyboard, Motion Off, reduced motion, contrast pass; screen reader NOT RUN; older controls under 44 px |
+| G Performance | fail | start-up long task 69 ms desktop, up to 338 ms slowed phone (budget 50 ms); INP NOT RUN |
+| H Production | pass | clean build passes; no deployment file changed; `dist` layout and `index.html` entry match a build of `main`; wrangler dry run NOT RUN (not installed) |
+
+Exceptions the owner must accept or reject (end of `docs/RELEASE_GATES.md`): (1) education review, (2) no
+screen reader, (3) older controls under 44 px, (4) start-up long task, (5) INP not measured, (6) Chromium only,
+(7) no pixel comparison, (8) no wrangler dry run, first Cloudflare build is the merge.
+
 ## Registry counts (`docs/TOPIC_INVENTORY.json`)
 
 | By status | Topics |
@@ -39,8 +57,9 @@ Checkpoint file for the motion, engine and coverage program (see `CLAUDE.md`, fo
 | L3 | 149 | 149 |
 | L0, L1, L2 | 0 | 0 |
 
-Coverage (R5): tested 149 / 149, verified 0 / 149. All 149 existing experiences are candidates
-for **Retained**; none counts until it has characterization tests.
+Coverage (R5, from `node scripts/coverage-report.mjs`, report in `docs/COVERAGE_REPORT.md`): catalog 149 / 149,
+tested 149 / 149, verified 0 / 149. All 149 existing experiences are **Retained** and all have characterization
+tests named in the registry. By area: cryptography 34, security 26, data structures 25, algorithms 64.
 
 Adapter feasibility: easy 129, moderate 20, rewrite 0. Family fit: clean 136, partial 13.
 
@@ -51,7 +70,7 @@ None in progress. All 149 topics are at **tested**; they need the owner's review
 
 ## Known failing checks
 
-- Build: passing. Tests: 4,157 of 4,157 passing (94 files, end of S10). First load 145.3 KB of 170 KB. The test that failed once at the start of S3 was a
+- Build: passing from a clean `dist` (S11). Tests: 4,157 of 4,157 passing (94 files, S11). First load 145.3 KB of 170 KB, CSS 14.3 of 20 KB, largest on-demand file 34.8 of 48 KB (S11). The test that failed once at the start of S3 was a
   time limit in `src/packs/passwords/steps.test.tsx` (5.3 s against 5 s on a busy machine); its limit is now 20 s. Size check (`npm run check:size`): within budget.
 - Lint: no linter exists (**NOT RUN**, owner decision, ADR-004).
 - Lighthouse accessibility `button-name` on the search button: fixed in S2 (aria-label added); Lighthouse
@@ -59,6 +78,19 @@ None in progress. All 149 topics are at **tested**; they need the owner's review
 - Lighthouse SEO: `robots-txt` fails (no `robots.txt`). Pre-existing, not fixed yet.
 - R6 long tasks (S10): one start-up task while the main file runs, 69 ms on a desktop and up to 338 ms on a
   phone with the CPU slowed 4× (budget: none above 50 ms). Left for the owner (ADR-015).
+
+## What S11 changed (detail in `docs/RELEASE_GATES.md` and ADR-016)
+
+- No site code changed. New documents: `docs/COVERAGE_REPORT.md` (built by the new `scripts/coverage-report.mjs`,
+  which fails if counts do not add up to 149), `docs/KNOWN_LIMITATIONS.md`, `CHANGELOG.md` (plain language, by
+  what a visitor notices), `docs/RELEASE_GATES.md`, ADR-016.
+- Deployment check, without deploying: `git diff main..motion-program` touches no deployment file (none exists in
+  the repository on either branch; `build` script unchanged; `package-lock.json` unchanged). A temporary worktree
+  of `main` was built and removed: both `dist` folders hold `assets/`, `favicon.svg`, `index.html`, and both
+  `index.html` files load one `/assets/index-HASH.js` module and one CSS file; the branch adds two preloads and
+  the motion lines.
+- **NOT RUN:** `npx wrangler deploy --dry-run` (wrangler not installed; nothing installed), a real deploy (on
+  purpose), a screen reader, INP, Firefox and Safari, a real phone, the owner's review, lint.
 
 ## What S10 changed (detail in `docs/HARDENING.md` and ADR-015)
 
@@ -266,10 +298,19 @@ Questions, in the order they block work (detail in `docs/PROJECT_AUDIT.md` secti
 - These are observable changes to existing simulations, made at the owner's request. The S0 record
   `docs/audit/raw-catalog.json` was not regenerated.
 
-## First action for the next session (S11)
+## Owner's next steps (the program is ready for owner review, not complete)
 
-The owner reviews the explanations and the lists in ADR-011 to ADR-015 (S5 to S8 exit gates, and the S10 items
-left in `docs/HARDENING.md` section 9: the start-up long task, pre-existing controls under 44 px). Then read
-`docs/spec/SESSIONS.md` S11 (release) and start by checking each R10 gate (A to H) against `docs/HARDENING.md`,
-listing the gates that need an owner-accepted exception (screen reader, other browsers, the long task). Merging
-to `main` deploys the site, so it waits for the owner's word.
+1. **Review the explanations** (S5 to S8 exit gates, gate D): the wording list in `docs/KNOWN_LIMITATIONS.md`
+   section 5 and the slower-than-stated pages in section 4. Say which wording to change, or to leave.
+2. **Accept or reject each of the eight exceptions** at the end of `docs/RELEASE_GATES.md` (gates B, D, F, G, H).
+   Each accepted one is recorded in `docs/DECISIONS.md`. A rejected one becomes work for a later session (for
+   example a screen-reader pass, or splitting the main file for the long task).
+3. **Approve the merge to `main`.** Merging `motion-program` into `main` and pushing puts the site live through
+   Cloudflare. To undo, revert the merge on `main` (restore point `912c1f3`, local tag `pre-motion-baseline`).
+
+## First action for the next session
+
+Wait for the owner's answers to the three steps above. Then record each accepted exception (or schedule the work
+for a rejected one), move reviewed topics to `verified` in `docs/TOPIC_INVENTORY.json`, run
+`node scripts/coverage-report.mjs` again, and update `docs/RELEASE_GATES.md`. Merge to `main` only on the owner's
+explicit word.
