@@ -173,7 +173,7 @@ export function PageHeader({
   simplified?: string;
 }) {
   return (
-    <header className="grid gap-x-12 gap-y-6 pb-1 2xl:grid-cols-[minmax(0,1fr)_auto] 2xl:items-end">
+    <header className="grid gap-x-12 gap-y-6 pb-1 2xl:grid-cols-[minmax(42rem,1fr)_auto] 2xl:items-end">
       <div className="min-w-0">
         <p className="m-0 flex flex-wrap items-center gap-2 text-sm font-medium text-muted">
           {/* The square takes the colour of the area this page belongs to. */}
