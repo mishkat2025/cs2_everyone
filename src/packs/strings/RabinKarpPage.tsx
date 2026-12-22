@@ -19,7 +19,7 @@ export const RABIN_KARP_SUMMARY =
   'Compare numbers instead of letters: each window of the text gets a hash that is updated in a few sums as the window slides. Letters are checked only when the hashes agree.';
 
 const PRESETS = [
-  { label: 'Textbook: one false alarm', text: '2359023141526739921', pattern: '31415', base: '10', modulus: '13' },
+  { label: 'Classic: one false alarm', text: '2359023141526739921', pattern: '31415', base: '10', modulus: '13' },
   { label: 'Letters: abra', text: 'abracadabra', pattern: 'abra', base: '26', modulus: '101' },
   { label: 'Words: hello, with a false alarm', text: 'helloworldhello', pattern: 'hello', base: '26', modulus: '13' },
   { label: 'Tiny modulus: many false alarms', text: 'abcabcabcabcabc', pattern: 'bca', base: '10', modulus: '3' },

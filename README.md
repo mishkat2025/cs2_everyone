@@ -69,11 +69,11 @@ Every attack page has a defence switch, so you can watch the same attack fail on
 
 - A picture first: bars that slide, trees that rebalance, grids that fill, packets that cross a wire.
 - Play, pause, step and scrub controls, with the arrow keys and space as shortcuts.
-- Ready-made examples, including the textbook worked examples, and your own input.
+- Ready-made examples, including classic worked examples, and your own input.
 - A code panel with pseudocode and real Python, Java, C++ and C. The lines for the current step light up in whichever language is picked. Every code sample was compiled, run and checked against the simulation.
 - A light and a dark theme, a topic search (Ctrl+K), and a layout that works on phones.
 
-The classical ciphers follow a university lecture on traditional symmetric-key ciphers (Forouzan, chapter 3). The modern ones are checked against the official test vectors (FIPS 180-4 and 197, RFC 2202, 4231, 4648, 6238 and 8439, NIST SP 800-38A).
+The classical ciphers are checked against published worked examples. The modern ones are checked against the official test vectors (FIPS 180-4 and 197, RFC 2202, 4231, 4648, 6238 and 8439, NIST SP 800-38A).
 
 ## Run it locally
 
@@ -198,8 +198,7 @@ The build output is a folder of static files, so any static host works.
 
 ## Notes
 
-- Conventions follow the lecture: plaintext is lowercase, ciphertext is uppercase, and everything except the letters a to z is dropped.
-- The lecture's Example 3.13 prints a ciphertext that is one letter short (it skips the last "e" of "message"). The app gives the full 45-letter answer.
+- Conventions: plaintext is lowercase, ciphertext is uppercase, and everything except the letters a to z is dropped.
 - RSA, Diffie-Hellman, ElGamal and the elliptic curves use small numbers so every step fits on a page and stays exact in JavaScript numbers.
 - Red-black and B-tree pages show insert and search; delete is left out to keep the code samples short.
 - Everything here is for learning. The classical ciphers can all be broken, the modern ones are shown at toy sizes, and none of it should protect real data.

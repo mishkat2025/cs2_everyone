@@ -25,7 +25,7 @@ export const columnar: Cipher = {
   ],
   examples: [
     {
-      label: 'Slide example: "Meet me at the park", 4 columns',
+      label: '"Meet me at the park", 4 columns',
       text: 'Meet me at the park',
       key: { cols: '4' },
       mode: 'encrypt',

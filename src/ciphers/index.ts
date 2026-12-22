@@ -10,7 +10,7 @@ import { railFence } from './railFence';
 import { columnar } from './columnar';
 import { keyedTransposition } from './keyedTransposition';
 
-/** Every cipher in the app, in the order the lecture introduces them. */
+/** Every cipher in the app, in the order the site lists them. */
 export const ciphers: Cipher[] = [
   additive,
   multiplicative,

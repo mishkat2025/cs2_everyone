@@ -33,13 +33,13 @@ export const affine: Cipher = {
   ],
   examples: [
     {
-      label: 'Example 3.10: encrypt "hello", key (7, 2)',
+      label: 'Encrypt "hello", key (7, 2)',
       text: 'hello',
       key: { k1: '7', k2: '2' },
       mode: 'encrypt',
     },
     {
-      label: 'Example 3.11: decrypt "ZEBBW", key (7, 2)',
+      label: 'Decrypt "ZEBBW", key (7, 2)',
       text: 'ZEBBW',
       key: { k1: '7', k2: '2' },
       mode: 'decrypt',

@@ -19,7 +19,7 @@ export const LCS_SUMMARY =
   'Find the longest run of letters that two words share in the same order, gaps allowed. It is the idea behind tools that compare files and line up DNA.';
 
 const PRESETS = [
-  { label: 'Textbook: ABCBDAB and BDCABA', a: 'ABCBDAB', b: 'BDCABA' },
+  { label: 'Classic: ABCBDAB and BDCABA', a: 'ABCBDAB', b: 'BDCABA' },
   { label: 'STONE and LONGEST', a: 'STONE', b: 'LONGEST' },
   { label: 'SUNDAY and SATURDAY', a: 'SUNDAY', b: 'SATURDAY' },
   { label: 'Nothing in common', a: 'CAT', b: 'DOG' },

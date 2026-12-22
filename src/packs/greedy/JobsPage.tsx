@@ -20,7 +20,7 @@ export const JOBS_SUMMARY =
 
 export const PRESETS = [
   { label: 'Seven jobs', deadlines: '2, 1, 2, 1, 3, 4, 3', profits: '100, 19, 27, 25, 15, 40, 35' },
-  { label: 'Textbook: five jobs', deadlines: '2, 1, 2, 1, 3', profits: '100, 19, 27, 25, 15' },
+  { label: 'Classic: five jobs', deadlines: '2, 1, 2, 1, 3', profits: '100, 19, 27, 25, 15' },
   { label: 'Everyone wants slot 1', deadlines: '1, 1, 1, 1', profits: '20, 50, 10, 40' },
   { label: 'Room for all', deadlines: '4, 3, 2, 1', profits: '10, 20, 30, 40' },
   { label: 'Latest slot matters', deadlines: '3, 1, 3, 2', profits: '50, 40, 30, 20' },

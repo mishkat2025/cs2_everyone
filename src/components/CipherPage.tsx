@@ -136,7 +136,7 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
               <Field
                 label={inputName(mode)}
                 tone={inputTone(mode)}
-                help="Only the letters a to z are used. Spaces, digits and punctuation are dropped, as in the lecture."
+                help="Only the letters a to z are used. Spaces, digits and punctuation are dropped."
               >
                 <textarea
                   value={text}
@@ -160,7 +160,7 @@ export function CipherPage({ cipher }: { cipher: Cipher }) {
             </div>
 
             <div className="mt-6 border-t border-line pt-5">
-              <Label>Examples from the lecture</Label>
+              <Label>Try an example</Label>
               <div className="flex flex-wrap gap-2">
                 {cipher.examples.map((example) => (
                   <PresetButton key={example.label} onClick={() => loadExample(example)}>

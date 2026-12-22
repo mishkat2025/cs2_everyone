@@ -240,7 +240,7 @@ export const probing = defineStructure<ProbeState>({
   ],
   defaultOps: 'insert 89, insert 18, insert 49, insert 58, insert 69, search 69, delete 49, search 69, insert 9',
   presets: [
-    { label: 'Textbook: 89 18 49 58 69', ops: 'insert 89, insert 18, insert 49, insert 58, insert 69, search 69, delete 49, search 69, insert 9' },
+    { label: 'Classic: 89 18 49 58 69', ops: 'insert 89, insert 18, insert 49, insert 58, insert 69, search 69, delete 49, search 69, insert 9' },
     { label: 'Without tombstones', ops: 'insert 89, insert 18, insert 49, insert 58, insert 69, erase 49, search 69, insert 69' },
     { label: 'A cluster grows', ops: 'insert 42, insert 52, insert 43, insert 62, insert 44, insert 46, insert 45, search 72' },
     { label: 'Spread out', ops: 'insert 10, insert 21, insert 32, insert 43, insert 54, search 43, search 65' },

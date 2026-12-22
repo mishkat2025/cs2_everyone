@@ -36,7 +36,7 @@ export const FRACTIONAL_SUMMARY =
 
 export const PRESETS = [
   { label: 'Five items', weights: '10, 20, 30, 5, 15', values: '60, 100, 120, 40, 45', capacity: '45' },
-  { label: 'Textbook: three items', weights: '10, 20, 30', values: '60, 100, 120', capacity: '50' },
+  { label: 'Classic: three items', weights: '10, 20, 30', values: '60, 100, 120', capacity: '50' },
   { label: 'Everything fits', weights: '4, 6, 3', values: '12, 18, 6', capacity: '20' },
   { label: 'Heavy but precious', weights: '1, 40, 8', values: '2, 120, 8', capacity: '30' },
   { label: 'Same value per weight', weights: '2, 4, 6', values: '6, 12, 18', capacity: '9' },
@@ -289,7 +289,7 @@ export function FractionalPage() {
           <p className="m-0 mt-4 max-w-[72ch] text-base text-ink-2">
             {wholeValue < bestValue
               ? `With whole items, the same greedy order gets only ${wholeValue}: after taking ${list(whole.map((i) => trace.items[i].name))} it has room it cannot use. The best mix, ${list(best.map((i) => trace.items[i].name))}, is worth ${bestValue}. `
-              : `Here greedy with whole items happens to find the best mix too (${bestValue}). Try "Textbook: three items" to see it fail. `}
+              : `Here greedy with whole items happens to find the best mix too (${bestValue}). Try "Classic: three items" to see it fail. `}
             Finding the best whole-item mix needs a table of smaller answers: see the dynamic programming page{' '}
             <a href="#knapsack" className="font-semibold text-accent-ink underline">
               0/1 knapsack

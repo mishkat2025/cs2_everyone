@@ -15,7 +15,7 @@ export const ids = ['playfair', 'rail-fence', 'columnar', 'keyed-transposition']
 // ---------- The fixed inputs ----------
 
 /**
- * Playfair: "castle" with the lecture's keyword. Its three pairs use the three rules in turn: "ca" is a
+ * Playfair: "castle" with the page's keyword. Its three pairs use the three rules in turn: "ca" is a
  * rectangle, "st" is in one row, "le" is in one column.
  */
 export const PLAYFAIR = { text: 'castle', key: { keyword: 'monarchy' } };
@@ -23,7 +23,7 @@ export const PLAYFAIR = { text: 'castle', key: { keyword: 'monarchy' } };
 export const RAIL_FENCE = { text: 'cipher', key: { rails: '3' } };
 /** Columnar: the same six letters in a table of three columns, which makes two full rows. */
 export const COLUMNAR = { text: 'cipher', key: { cols: '3' } };
-/** Keyed transposition: five different letters and the lecture's key, so there is exactly one block. */
+/** Keyed transposition: five different letters and the page's key, so there is exactly one block. */
 export const KEYED = { text: 'codes', key: { key: '3 1 4 5 2' } };
 
 // ---------- Frames ----------

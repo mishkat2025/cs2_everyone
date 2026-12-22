@@ -19,7 +19,7 @@ export const FLOYD_SUMMARY =
 
 export const PRESETS: Preset[] = [
   {
-    label: 'Textbook example',
+    label: 'Classic example',
     edges: 'A>B:3, A>C:8, A>E:-4, B>D:1, B>E:7, C>B:4, D>A:2, D>C:-5, E>D:6',
     positions: { A: [80, 200], B: [380, 60], C: [690, 200], D: [540, 365], E: [220, 365] },
   },

@@ -89,7 +89,7 @@ function multiplicativeByHand(text: string, k: number) {
   return [...clean(text)].map((ch) => fromNum(k * (ch.charCodeAt(0) - A))).join('');
 }
 
-/** The lecture's autokey: the first key is a number, then each plaintext letter is the key for the next one. */
+/** Autokey: the first key is a number, then each plaintext letter is the key for the next one. */
 function autokeyByHand(text: string, k1: number) {
   let key = k1;
   return [...clean(text)]
@@ -211,7 +211,7 @@ describe('known-answer vectors', () => {
     );
   });
 
-  it('the lecture examples on the other pages match an independent version', () => {
+  it('the examples on the other pages match an independent version', () => {
     expect(multiplicativeByHand('hello', 7)).toBe('XCZZU');
     expect(run('multiplicative', 'hello', { k: '7' }, 'encrypt').output).toBe('XCZZU');
     expect(autokeyByHand('Attack is today', 12)).toBe('MTMTCMSALHRDY');

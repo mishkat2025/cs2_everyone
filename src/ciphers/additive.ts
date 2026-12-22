@@ -2,7 +2,7 @@ import type { Cipher, StripStep } from './types';
 import { lettersOnly, mod, num, parseIntKey, shiftMapping, stripStep, two } from './util';
 
 export const SAMPLE_MESSAGE =
-  'meet me behind the old library after the lecture ends and bring the notes from last week because the exam covers every chapter we studied this term';
+  'meet me behind the old library after the concert ends and bring the map from last week because the route passes every bridge we crossed this summer';
 
 export const additive: Cipher = {
   id: 'additive',
@@ -21,8 +21,8 @@ export const additive: Cipher = {
   ],
   params: [{ id: 'k', label: 'Key (k)', kind: 'number', default: '15', min: 0, max: 25 }],
   examples: [
-    { label: 'Example 3.3: encrypt "hello", key 15', text: 'hello', key: { k: '15' }, mode: 'encrypt' },
-    { label: 'Example 3.4: decrypt "WTAAD", key 15', text: 'WTAAD', key: { k: '15' }, mode: 'decrypt' },
+    { label: 'Encrypt "hello", key 15', text: 'hello', key: { k: '15' }, mode: 'encrypt' },
+    { label: 'Decrypt "WTAAD", key 15', text: 'WTAAD', key: { k: '15' }, mode: 'decrypt' },
     { label: "Caesar's key of 3", text: 'attack at dawn', key: { k: '3' }, mode: 'encrypt' },
   ],
   attacks: ['brute', 'frequency'],

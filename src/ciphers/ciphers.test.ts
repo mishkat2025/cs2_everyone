@@ -1,4 +1,4 @@
-// Checks every cipher against the worked examples in Lecture 04
+// Checks every cipher against worked examples
 // (Traditional Symmetric-Key Ciphers).
 
 import { cipherCode } from './code';
@@ -14,13 +14,13 @@ const encrypt = (id: string, text: string, key: KeyValues) => findCipher(id)!.ru
 const decrypt = (id: string, text: string, key: KeyValues) => findCipher(id)!.run(text, key, 'decrypt').output;
 
 describe('additive cipher', () => {
-  it('Example 3.3: hello with key 15 gives WTAAD', () => {
+  it('hello with key 15 gives WTAAD', () => {
     expect(encrypt('additive', 'hello', { k: '15' })).toBe('WTAAD');
   });
-  it('Example 3.4: WTAAD with key 15 gives hello', () => {
+  it('WTAAD with key 15 gives hello', () => {
     expect(decrypt('additive', 'WTAAD', { k: '15' })).toBe('hello');
   });
-  it('Example 3.5: UVACLYFZLJBYL with key 7 gives "not very secure"', () => {
+  it('UVACLYFZLJBYL with key 7 gives "not very secure"', () => {
     expect(decrypt('additive', 'UVACLYFZLJBYL', { k: '7' })).toBe('notverysecure');
   });
   it('rejects a key outside 0-25', () => {
@@ -29,7 +29,7 @@ describe('additive cipher', () => {
 });
 
 describe('multiplicative cipher', () => {
-  it('Example 3.8: hello with key 7 gives XCZZU', () => {
+  it('hello with key 7 gives XCZZU', () => {
     expect(encrypt('multiplicative', 'hello', { k: '7' })).toBe('XCZZU');
     expect(decrypt('multiplicative', 'XCZZU', { k: '7' })).toBe('hello');
   });
@@ -40,13 +40,13 @@ describe('multiplicative cipher', () => {
 });
 
 describe('affine cipher', () => {
-  it('Example 3.10: hello with key (7, 2) gives ZEBBW', () => {
+  it('hello with key (7, 2) gives ZEBBW', () => {
     expect(encrypt('affine', 'hello', { k1: '7', k2: '2' })).toBe('ZEBBW');
   });
-  it('Example 3.11: ZEBBW with key (7, 2) gives hello', () => {
+  it('ZEBBW with key (7, 2) gives hello', () => {
     expect(decrypt('affine', 'ZEBBW', { k1: '7', k2: '2' })).toBe('hello');
   });
-  it('Example 3.12: k1 = 1 is the additive cipher and k2 = 0 is the multiplicative cipher', () => {
+  it('k1 = 1 is the additive cipher and k2 = 0 is the multiplicative cipher', () => {
     expect(encrypt('affine', 'hello', { k1: '1', k2: '15' })).toBe(encrypt('additive', 'hello', { k: '15' }));
     expect(encrypt('affine', 'hello', { k1: '7', k2: '0' })).toBe(encrypt('multiplicative', 'hello', { k: '7' }));
   });
@@ -54,9 +54,9 @@ describe('affine cipher', () => {
 
 describe('monoalphabetic substitution cipher', () => {
   const table = 'NOATRBECFUXDQGYLKHVIJMPZSW';
-  it('Example 3.13: encrypts with the key from Figure 3.12', () => {
-    // The slide prints ICFVQRVVNEFV..., which is one letter short: it drops the
-    // R for the last "e" of "message" (45 plaintext letters, 44 on the slide).
+  it('encrypts with the key', () => {
+    // One printed version gives ICFVQRVVNEFV..., which is one letter short: it drops the
+    // R for the last "e" of "message" (45 plaintext letters, 44 there).
     expect(encrypt('substitution', 'this message is easy to encrypt but hard to find the key', { table })).toBe(
       'ICFVQRVVNERFVRNVSIYRGAHSLIOJICNHTIYBFGTICRXRS',
     );
@@ -67,7 +67,7 @@ describe('monoalphabetic substitution cipher', () => {
 });
 
 describe('autokey cipher', () => {
-  it('Example 3.14: "Attack is today" with k1 = 12 gives MTMTCMSALHRDY', () => {
+  it('"Attack is today" with k1 = 12 gives MTMTCMSALHRDY', () => {
     expect(encrypt('autokey', 'Attack is today', { k1: '12' })).toBe('MTMTCMSALHRDY');
     expect(decrypt('autokey', 'MTMTCMSALHRDY', { k1: '12' })).toBe('attackistoday');
   });
@@ -77,36 +77,36 @@ describe('Playfair cipher', () => {
   it('builds the key square from a keyword', () => {
     expect(buildSquare('monarchy')).toBe('monarchybdefgiklpqstuvwxz');
   });
-  it('splits the message into pairs with bogus letters, as on the slides', () => {
+  it('splits the message into pairs with bogus letters', () => {
     expect(preparePairs('instruments').pairs).toEqual(['in', 'st', 'ru', 'me', 'nt', 'sz']);
     expect(preparePairs('hello').pairs).toEqual(['he', 'lx', 'lo']);
     expect(preparePairs('helloe').pairs).toEqual(['he', 'lx', 'lo', 'ez']);
   });
-  it('slide example: instruments with keyword monarchy gives GATLMZCLRQTX', () => {
+  it('instruments with keyword monarchy gives GATLMZCLRQTX', () => {
     expect(encrypt('playfair', 'instruments', { keyword: 'monarchy' })).toBe('GATLMZCLRQTX');
     expect(decrypt('playfair', 'GATLMZCLRQTX', { keyword: 'monarchy' })).toBe('instrumentsz');
   });
-  it('Example 3.15: hello with the square from Figure 3.13 gives ECQZBX', () => {
+  it('hello with the square gives ECQZBX', () => {
     expect(encrypt('playfair', 'hello', { keyword: 'LGDBAQMHECURNIFXVSOKZYWTP' })).toBe('ECQZBX');
   });
 });
 
 describe('Vigenère cipher', () => {
-  it('Example 3.16: "She is listening" with keyword PASCAL gives HHWKSWXSLGNTCG', () => {
+  it('"She is listening" with keyword PASCAL gives HHWKSWXSLGNTCG', () => {
     expect(encrypt('vigenere', 'She is listening', { keyword: 'PASCAL' })).toBe('HHWKSWXSLGNTCG');
     expect(decrypt('vigenere', 'HHWKSWXSLGNTCG', { keyword: 'PASCAL' })).toBe('sheislistening');
   });
 });
 
 describe('rail fence cipher', () => {
-  it('Example 3.22: "Meet me at the park" gives MEMATEAKETETHPR', () => {
+  it('"Meet me at the park" gives MEMATEAKETETHPR', () => {
     expect(encrypt('rail-fence', 'Meet me at the park', { rails: '2' })).toBe('MEMATEAKETETHPR');
     expect(decrypt('rail-fence', 'MEMATEAKETETHPR', { rails: '2' })).toBe('meetmeatthepark');
   });
 });
 
 describe('columnar transposition', () => {
-  it('slide example: "Meet me at the park" in 4 columns gives MMTAEEHREAEKTTP', () => {
+  it('"Meet me at the park" in 4 columns gives MMTAEEHREAEKTTP', () => {
     expect(encrypt('columnar', 'Meet me at the park', { cols: '4' })).toBe('MMTAEEHREAEKTTP');
     expect(decrypt('columnar', 'MMTAEEHREAEKTTP', { cols: '4' })).toBe('meetmeatthepark');
   });
@@ -120,7 +120,7 @@ describe('keyed transposition cipher', () => {
   it('derives the decryption key 2 5 1 3 4 from 3 1 4 5 2', () => {
     expect(invertKey([3, 1, 4, 5, 2])).toEqual([2, 5, 1, 3, 4]);
   });
-  it('slide example: "Enemy attacks tonight" gives EEMYN TAACT TKONS HITZG', () => {
+  it('"Enemy attacks tonight" gives EEMYN TAACT TKONS HITZG', () => {
     expect(encrypt('keyed-transposition', 'Enemy attacks tonight', { key: '3 1 4 5 2' })).toBe('EEMYNTAACTTKONSHITZG');
     expect(decrypt('keyed-transposition', 'EEMYNTAACTTKONSHITZG', { key: '3 1 4 5 2' })).toBe('enemyattackstonightz');
   });

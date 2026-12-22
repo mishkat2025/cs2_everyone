@@ -1,8 +1,8 @@
 import type { Cipher, Mode, PlayfairStep, Pos } from './types';
 import { ALPHABET, KeyError, inputCase, lettersOnly, outputCase } from './util';
 
-/** The secret key square from the lecture's Figure 3.13, written row by row. */
-const LECTURE_SQUARE = 'LGDBAQMHECURNIFXVSOKZYWTP';
+/** A ready-made secret key square, written row by row. */
+const SAMPLE_SQUARE = 'LGDBAQMHECURNIFXVSOKZYWTP';
 
 /**
  * Builds the 5×5 key square: the keyword's letters first (skipping repeats),
@@ -119,11 +119,11 @@ export const playfair: Cipher = {
     },
   ],
   examples: [
-    { label: 'Slide example: "instruments", keyword monarchy', text: 'instruments', key: { keyword: 'monarchy' }, mode: 'encrypt' },
+    { label: '"instruments", keyword monarchy', text: 'instruments', key: { keyword: 'monarchy' }, mode: 'encrypt' },
     {
-      label: 'Example 3.15: "hello" with the square from Figure 3.13',
+      label: '"hello" with a ready-made square',
       text: 'hello',
-      key: { keyword: LECTURE_SQUARE },
+      key: { keyword: SAMPLE_SQUARE },
       mode: 'encrypt',
     },
     { label: 'Decrypt "GATLMZCLRQTX", keyword monarchy', text: 'GATLMZCLRQTX', key: { keyword: 'monarchy' }, mode: 'decrypt' },

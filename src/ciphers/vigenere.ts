@@ -20,7 +20,7 @@ export const vigenere: Cipher = {
   ],
   examples: [
     {
-      label: 'Example 3.16: "She is listening", keyword PASCAL',
+      label: '"She is listening", keyword PASCAL',
       text: 'She is listening',
       key: { keyword: 'PASCAL' },
       mode: 'encrypt',

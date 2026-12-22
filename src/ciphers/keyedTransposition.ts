@@ -52,7 +52,7 @@ export const keyedTransposition: Cipher = {
   ],
   examples: [
     {
-      label: 'Slide example: "Enemy attacks tonight", key 3 1 4 5 2',
+      label: '"Enemy attacks tonight", key 3 1 4 5 2',
       text: 'Enemy attacks tonight',
       key: { key: '3 1 4 5 2' },
       mode: 'encrypt',

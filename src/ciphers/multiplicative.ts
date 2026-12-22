@@ -27,7 +27,7 @@ export const multiplicative: Cipher = {
     },
   ],
   examples: [
-    { label: 'Example 3.8: encrypt "hello", key 7', text: 'hello', key: { k: '7' }, mode: 'encrypt' },
+    { label: 'Encrypt "hello", key 7', text: 'hello', key: { k: '7' }, mode: 'encrypt' },
     { label: 'Decrypt "XCZZU", key 7', text: 'XCZZU', key: { k: '7' }, mode: 'decrypt' },
   ],
   attacks: ['brute'],

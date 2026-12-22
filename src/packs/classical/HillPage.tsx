@@ -32,11 +32,11 @@ import { hillTrace } from './trace';
 
 type Size = '2' | '3';
 
-const STALLINGS_KEY = '17 17 5 21 18 21 2 2 19';
+const CLASSIC_KEY = '17 17 5 21 18 21 2 2 19';
 
 const PRESETS: { label: string; mode: HillMode; size: Size; key: string; text: string }[] = [
-  { label: 'Textbook: "pay more money", 3 by 3 key', mode: 'encrypt', size: '3', key: STALLINGS_KEY, text: 'pay more money' },
-  { label: 'Decrypt LNSHDLEWMTRW with the same key', mode: 'decrypt', size: '3', key: STALLINGS_KEY, text: 'LNSHDLEWMTRW' },
+  { label: 'Classic: "pay more money", 3 by 3 key', mode: 'encrypt', size: '3', key: CLASSIC_KEY, text: 'pay more money' },
+  { label: 'Decrypt LNSHDLEWMTRW with the same key', mode: 'decrypt', size: '3', key: CLASSIC_KEY, text: 'LNSHDLEWMTRW' },
   { label: '2 by 2 key: "help"', mode: 'encrypt', size: '2', key: '3 3 2 5', text: 'help' },
   { label: 'A key written as a word: GYBNQKURP', mode: 'encrypt', size: '3', key: 'GYBNQKURP', text: 'act cat' },
   { label: 'A key that cannot be undone: 1 2 3 4', mode: 'encrypt', size: '2', key: '1 2 3 4', text: 'help' },
@@ -331,7 +331,7 @@ function Collision({ trace }: { trace: HillTrace }) {
 export function HillPage() {
   const [mode, setMode] = useState<HillMode>('encrypt');
   const [size, setSize] = useState<Size>('3');
-  const [keyText, setKeyText] = useState(STALLINGS_KEY);
+  const [keyText, setKeyText] = useState(CLASSIC_KEY);
   const [text, setText] = useState('pay more money');
 
   const result = useMemo(() => runHill(text, keyText, Number(size), mode), [text, keyText, size, mode]);
@@ -385,7 +385,7 @@ export function HillPage() {
               onChange={(next) => {
                 setSize(next);
                 // A key typed for the other size cannot fit, so start from a working key of the new size.
-                if (!parseHillKey(keyText, Number(next)).key) setKeyText(next === '2' ? '3 3 2 5' : STALLINGS_KEY);
+                if (!parseHillKey(keyText, Number(next)).key) setKeyText(next === '2' ? '3 3 2 5' : CLASSIC_KEY);
               }}
               options={[
                 { id: '2', label: '2 by 2' },

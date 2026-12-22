@@ -1,4 +1,4 @@
-// The two attacks from the lecture: brute force and the statistical
+// The two attacks: brute force and the statistical
 // (letter-frequency) attack. Both are ciphertext-only attacks: Eve needs
 // nothing but the intercepted message.
 
@@ -79,7 +79,7 @@ export interface AdditiveGuess {
   /** Index (0-25) of the most common ciphertext letter. */
   topLetter: number;
   topCount: number;
-  /** The key if that letter stands for e: the lecture's method. */
+  /** The key if that letter stands for e: the usual first guess. */
   keyFromE: number;
   /** The key whose decryption fits English best across all 26 letters. */
   bestFitKey: number;

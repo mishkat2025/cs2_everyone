@@ -22,7 +22,7 @@ export const SCC_SUMMARY =
 export const PRESETS: Preset[] = [
   {
     // CLRS figure 22.9, a to h written as A to H (its loop from h to itself is left out).
-    label: 'Textbook example',
+    label: 'Classic example',
     edges: 'A>B, B>C, B>E, B>F, C>D, C>G, D>C, D>H, E>A, E>F, F>G, G>F, G>H',
     positions: { A: [90, 95], B: [300, 95], C: [500, 95], D: [690, 95], E: [90, 315], F: [300, 315], G: [500, 315], H: [690, 315] },
   },

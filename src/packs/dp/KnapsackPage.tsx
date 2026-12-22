@@ -31,7 +31,7 @@ export const KNAPSACK_SUMMARY =
   'Choose items to fill a bag that holds a limited weight, so their total value is as large as possible. Each item goes in whole or not at all.';
 
 const PRESETS = [
-  { label: 'Textbook: four items', weights: '1, 3, 4, 5', values: '1, 4, 5, 7', capacity: '7' },
+  { label: 'Classic: four items', weights: '1, 3, 4, 5', values: '1, 4, 5, 7', capacity: '7' },
   { label: 'Greedy by value per weight is wrong', weights: '1, 2, 3', values: '6, 10, 12', capacity: '5' },
   { label: 'Six items', weights: '3, 4, 5, 2, 6, 1', values: '30, 50, 60, 15, 70, 8', capacity: '10' },
   { label: 'Everything fits', weights: '2, 3, 1', values: '3, 4, 2', capacity: '8' },

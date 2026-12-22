@@ -23,9 +23,9 @@ const ATTACK_NAMES: Record<AttackKind, string> = {
   frequency: 'Statistical',
 };
 
-/** Extra ciphertexts from the lecture, offered as one-click samples. */
-const LECTURE_CIPHERTEXTS: Record<string, { label: string; text: string }[]> = {
-  additive: [{ label: 'Example 3.5', text: 'UVACLYFZLJBYL' }],
+/** Extra ciphertexts, offered as one-click samples. */
+const EXTRA_CIPHERTEXTS: Record<string, { label: string; text: string }[]> = {
+  additive: [{ label: 'Short message', text: 'UVACLYFZLJBYL' }],
 };
 
 interface Props {
@@ -68,7 +68,7 @@ export function AttackPanel({ cipher, currentCiphertext, onStepThrough }: Props)
             <Label>Try a ciphertext</Label>
             <div className="flex flex-wrap gap-2">
               <PresetButton onClick={() => setCiphertext(sample)}>Sample message</PresetButton>
-              {(LECTURE_CIPHERTEXTS[cipher.id] ?? []).map((example) => (
+              {(EXTRA_CIPHERTEXTS[cipher.id] ?? []).map((example) => (
                 <PresetButton key={example.label} onClick={() => setCiphertext(example.text)}>
                   {example.label}
                 </PresetButton>

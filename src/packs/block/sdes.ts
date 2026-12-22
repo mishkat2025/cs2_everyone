@@ -1,4 +1,4 @@
-// Simplified DES: the classroom cipher with a 10-bit key and an 8-bit block.
+// Simplified DES: the learning-size cipher with a 10-bit key and an 8-bit block.
 // It has every part of real DES (permutations, a key schedule, S-boxes and a
 // Feistel ladder) at a size that fits on a page. No React here: run() returns
 // the answer together with every stage that produced it.
@@ -6,7 +6,7 @@
 /** A row of bits, leftmost first. Each entry is 0 or 1. */
 export type Bits = number[];
 
-// The tables, as printed in the textbooks. Entry n means "take bit n of the
+// The tables, as published. Entry n means "take bit n of the
 // input", counting from 1 at the left.
 export const P10 = [3, 5, 2, 7, 4, 10, 1, 9, 8, 6];
 export const P8 = [6, 3, 7, 4, 8, 5, 10, 9];

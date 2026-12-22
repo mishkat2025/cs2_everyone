@@ -18,7 +18,7 @@ export const NAIVE_SUMMARY =
   'Try the pattern at every position of the text and compare letter by letter. Simple and often fast enough, but repetitive text can make it check the same letters over and over.';
 
 const PRESETS = [
-  { label: 'Textbook: abacab', text: 'abacaabaccabacabaabb', pattern: 'abacab' },
+  { label: 'Classic: abacab', text: 'abacaabaccabacabaabb', pattern: 'abacab' },
   { label: 'Worst case: aaab in a row of a', text: 'aaaaaaaaaaaaaaaaaa', pattern: 'aaab' },
   { label: 'Overlapping matches', text: 'abababababa', pattern: 'aba' },
   { label: 'Not in the text', text: 'thequickbrownfox', pattern: 'cat' },

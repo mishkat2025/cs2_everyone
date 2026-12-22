@@ -5,7 +5,7 @@ import { SAMPLE_MESSAGE } from '../ciphers/additive';
 import { lettersOnly } from '../ciphers/util';
 
 describe('brute-force attack', () => {
-  it('Example 3.5: finds key 7 for UVACLYFZLJBYL', () => {
+  it('finds key 7 for UVACLYFZLJBYL', () => {
     const candidates = bruteForce('additive', 'UVACLYFZLJBYL');
     expect(candidates).toHaveLength(25);
     const best = bestCandidate(candidates)!;

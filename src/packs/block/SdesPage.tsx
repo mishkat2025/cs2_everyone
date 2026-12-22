@@ -33,8 +33,8 @@ import { sdesTrace } from './trace';
 type Mode = 'encrypt' | 'decrypt';
 
 const PRESETS: { label: string; key: string; block: string; mode: Mode }[] = [
-  { label: 'Textbook example', key: '1010000010', block: '01110010', mode: 'encrypt' },
-  { label: 'Decrypt the textbook answer', key: '1010000010', block: '01110111', mode: 'decrypt' },
+  { label: 'Classic example', key: '1010000010', block: '01110010', mode: 'encrypt' },
+  { label: 'Decrypt the classic answer', key: '1010000010', block: '01110111', mode: 'decrypt' },
   { label: 'Change one plaintext bit', key: '1010000010', block: '01110011', mode: 'encrypt' },
   { label: 'Change one key bit', key: '1010000011', block: '01110010', mode: 'encrypt' },
   { label: 'All zeros', key: '0000000000', block: '00000000', mode: 'encrypt' },
@@ -319,7 +319,7 @@ export function SdesPage() {
         tags={['Cryptography', 'Block ciphers']}
         title="Simplified DES"
         aka="S-DES"
-        summary="A classroom version of DES with a 10-bit key and an 8-bit block. It has every part of the real cipher: permutations, a key schedule, S-boxes and a two-round Feistel ladder."
+        summary="A small version of DES, made for learning, with a 10-bit key and an 8-bit block. It has every part of the real cipher: permutations, a key schedule, S-boxes and a two-round Feistel ladder."
         stats={[
           { label: 'Key', value: '10 bits' },
           { label: 'Block', value: '8 bits' },

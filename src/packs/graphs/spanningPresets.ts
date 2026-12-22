@@ -6,7 +6,7 @@ import type { Preset } from './graph';
 export const SPANNING_PRESETS: Preset[] = [
   {
     // The example graph of CLRS, figure 23.1, with a to i written as A to I.
-    label: 'Textbook example',
+    label: 'Classic example',
     edges: 'A-B:4, A-H:8, B-C:8, B-H:11, C-D:7, C-F:4, C-I:2, D-E:9, D-F:14, E-F:10, F-G:2, G-H:1, G-I:6, H-I:7',
     start: 'A',
     positions: {

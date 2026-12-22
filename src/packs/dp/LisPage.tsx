@@ -22,7 +22,7 @@ export const LIS_SUMMARY =
 
 const PRESETS = [
   { label: 'Mixed: 3, 1, 8, 2 ...', values: '3, 1, 8, 2, 5, 9, 4, 6, 10, 7' },
-  { label: 'Textbook: 10, 9, 2, 5 ...', values: '10, 9, 2, 5, 3, 7, 99, 18' },
+  { label: 'Classic: 10, 9, 2, 5 ...', values: '10, 9, 2, 5, 3, 7, 99, 18' },
   { label: 'Zigzag', values: '1, 9, 2, 8, 3, 7, 4, 6, 5' },
   { label: 'Already rising', values: '2, 4, 6, 8, 10, 12' },
   { label: 'Falling', values: '9, 7, 5, 3, 1' },

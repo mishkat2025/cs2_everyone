@@ -172,7 +172,7 @@ export const catalog: CatalogEntry[] = [
     "area": "crypto",
     "group": "Block ciphers",
     "name": "Simplified DES",
-    "summary": "The classroom DES: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
+    "summary": "DES made small: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
     "keywords": "sdes s-des des feistel network round key p10 p8 s-box expansion permutation schaefer",
     "source": "packs/block"
   },

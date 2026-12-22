@@ -348,7 +348,7 @@ export function CsrfPage() {
         title="Cross-site request forgery"
         aka="CSRF, XSRF, session riding"
         summary="Your browser shows your bank's cookie with every request to the bank, whichever page asked for it. Another site can use that to send a transfer in your name, unless the bank asks for proof the request came from its own page."
-        simplified="The bank, the sites and the money are pretend, and nothing leaves this page. Each request shows only the few headers this lesson needs; a real browser sends many more, and the login, the session store and the token check are cut down to their bare bones."
+        simplified="The bank, the sites and the money are pretend, and nothing leaves this page. Each request shows only the few headers this page needs; a real browser sends many more, and the login, the session store and the token check are cut down to their bare bones."
         stats={[
           { label: 'Named in', value: '2001' },
           { label: 'Weakness', value: 'CWE-352' },

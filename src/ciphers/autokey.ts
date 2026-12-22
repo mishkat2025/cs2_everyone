@@ -18,7 +18,7 @@ export const autokey: Cipher = {
   params: [{ id: 'k1', label: 'First key (k₁)', kind: 'number', default: '12', min: 0, max: 25 }],
   examples: [
     {
-      label: 'Example 3.14: "Attack is today", k₁ = 12',
+      label: '"Attack is today", k₁ = 12',
       text: 'Attack is today',
       key: { k1: '12' },
       mode: 'encrypt',

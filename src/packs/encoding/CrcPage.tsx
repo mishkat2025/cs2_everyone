@@ -31,7 +31,7 @@ import { crcTrace } from './trace';
 const TEXTBOOK = '11010011101100';
 
 const PRESETS: { label: string; message: string; generator: Generator['id']; flips: number[] }[] = [
-  { label: 'Textbook example, nothing flipped', message: TEXTBOOK, generator: 'crc3', flips: [] },
+  { label: 'Classic example, nothing flipped', message: TEXTBOOK, generator: 'crc3', flips: [] },
   { label: 'One bit flipped: caught', message: TEXTBOOK, generator: 'crc3', flips: [6] },
   { label: 'A burst of 3: caught', message: TEXTBOOK, generator: 'crc3', flips: [8, 9, 10] },
   { label: 'Flips shaped like the generator: missed', message: TEXTBOOK, generator: 'crc3', flips: [0, 2, 3] },

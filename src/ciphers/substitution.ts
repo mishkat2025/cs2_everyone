@@ -2,7 +2,7 @@ import type { Cipher, StripStep } from './types';
 import { SAMPLE_MESSAGE } from './additive';
 import { ALPHABET, KeyError, lettersOnly, num, stripStep } from './util';
 
-const LECTURE_KEY = 'NOATRBECFUXDQGYLKHVIJMPZSW';
+const SAMPLE_KEY = 'NOATRBECFUXDQGYLKHVIJMPZSW';
 
 /** Checks that the key is the 26 letters of the alphabet, each used once. */
 export function parseSubstitutionKey(value: string | undefined): string {
@@ -35,21 +35,21 @@ export const substitution: Cipher = {
       id: 'table',
       label: 'Key table (ciphertext alphabet for a to z)',
       kind: 'text',
-      default: LECTURE_KEY,
+      default: SAMPLE_KEY,
       placeholder: '26 letters, each used once',
       randomAlphabet: true,
     },
   ],
   examples: [
     {
-      label: 'Example 3.13: the key from Figure 3.12',
+      label: 'A message with a mixed-up alphabet',
       text: 'this message is easy to encrypt but hard to find the key',
-      key: { table: LECTURE_KEY },
+      key: { table: SAMPLE_KEY },
       mode: 'encrypt',
     },
   ],
   attacks: ['frequency'],
-  attackSample: { text: SAMPLE_MESSAGE, key: { table: LECTURE_KEY } },
+  attackSample: { text: SAMPLE_MESSAGE, key: { table: SAMPLE_KEY } },
 
   run(text, key, mode) {
     const table = parseSubstitutionKey(key.table);

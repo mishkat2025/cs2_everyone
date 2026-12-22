@@ -33,7 +33,7 @@ import { attempt, randomBetween, readInt, seededRandom } from './util';
 const PRESETS = [
   { label: 'Tiny: p = 23', p: '23', g: '5', x: '6', m: '10', k: '3' },
   { label: 'Medium: p = 467', p: '467', g: '2', x: '127', m: '331', k: '213' },
-  { label: 'Textbook: p = 2579', p: '2579', g: '2', x: '765', m: '1299', k: '853' },
+  { label: 'Classic: p = 2579', p: '2579', g: '2', x: '765', m: '1299', k: '853' },
   { label: 'Weak generator: g = 4', p: '467', g: '4', x: '127', m: '331', k: '213' },
 ];
 

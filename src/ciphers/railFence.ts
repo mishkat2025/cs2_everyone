@@ -19,11 +19,11 @@ export const railFence: Cipher = {
     'Write the message in a zigzag: down to the last rail, back up to the first, and so on.',
     'Read the rails one after another, left to right, to get the ciphertext.',
     'To decrypt, mark the same zigzag, fill it rail by rail with the ciphertext, then read along the zigzag.',
-    'The lecture treats it as keyless: with two rails there is nothing secret except the method.',
+    'It is usually treated as keyless: with two rails there is nothing secret except the method.',
   ],
   params: [{ id: 'rails', label: 'Number of rails', kind: 'select', default: '2', options: ['2', '3', '4', '5'] }],
   examples: [
-    { label: 'Example 3.22: "Meet me at the park"', text: 'Meet me at the park', key: { rails: '2' }, mode: 'encrypt' },
+    { label: '"Meet me at the park"', text: 'Meet me at the park', key: { rails: '2' }, mode: 'encrypt' },
     { label: 'Decrypt "MEMATEAKETETHPR"', text: 'MEMATEAKETETHPR', key: { rails: '2' }, mode: 'decrypt' },
     { label: 'Three rails', text: 'Meet me at the park', key: { rails: '3' }, mode: 'encrypt' },
   ],

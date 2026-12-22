@@ -1162,7 +1162,7 @@
       "category": "crypto",
       "subcategory": "Block ciphers",
       "name": "Simplified DES",
-      "description": "The classroom DES: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
+      "description": "DES made small: a 10-bit key and an 8-bit block go through permutations, S-boxes and a two-round Feistel ladder, small enough to follow every bit.",
       "route": "/#s-des",
       "existing": {
         "experience": "interactive-sim",
@@ -4203,7 +4203,7 @@
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > keeps the contract: default",
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > keeps the contract: full table",
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > the generic structure trace the page renders also keeps the contract",
-          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Textbook: 89 18 49 58 69",
+          "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Classic: 89 18 49 58 69",
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: A cluster grows",
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Spread out",
           "src/packs/hashing/trace.test.ts > hash-table-probing trace (Hash table: linear probing) > invariants hold after every operation: Full table",

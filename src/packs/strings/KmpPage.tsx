@@ -20,7 +20,7 @@ export const KMP_SUMMARY =
   'Find a pattern without ever stepping back in the text. A small table, built from the pattern alone, says how far the pattern can jump after a mismatch.';
 
 const PRESETS = [
-  { label: 'Textbook: ababaca', text: 'bacbabababacaab', pattern: 'ababaca' },
+  { label: 'Classic: ababaca', text: 'bacbabababacaab', pattern: 'ababaca' },
   { label: 'Long jumps: abcdabd', text: 'abcabcdababcdabcdabde', pattern: 'abcdabd' },
   { label: 'Worst case for naive: aaab', text: 'aaaaaaaaaaaaaaaaaa', pattern: 'aaab' },
   { label: 'Overlapping matches', text: 'aabaabaabaab', pattern: 'aabaab' },

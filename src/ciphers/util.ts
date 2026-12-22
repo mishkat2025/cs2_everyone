@@ -23,7 +23,7 @@ export function modInverse(a: number, m: number): number | null {
   return null;
 }
 
-/** Keeps only the letters a-z, lowercased. Spaces and punctuation are dropped, as in the lecture. */
+/** Keeps only the letters a-z, lowercased. Spaces and punctuation are dropped. */
 export const lettersOnly = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
 
 /** a → 0, b → 1, ... z → 25 */
@@ -32,10 +32,10 @@ export const num = (ch: string) => ch.toLowerCase().charCodeAt(0) - 97;
 /** 0 → a, 1 → b, ... 25 → z (wraps around) */
 export const letter = (n: number) => ALPHABET[mod(n, 26)];
 
-/** Two-digit form used in the lecture's worked examples: 7 → "07". */
+/** Two-digit form used in the worked steps: 7 → "07". */
 export const two = (n: number) => String(n).padStart(2, '0');
 
-/** Plaintext is written in lowercase and ciphertext in uppercase, as in the lecture. */
+/** Plaintext is written in lowercase and ciphertext in uppercase. */
 export const inputCase = (s: string, mode: Mode) => (mode === 'encrypt' ? s.toLowerCase() : s.toUpperCase());
 export const outputCase = (s: string, mode: Mode) => (mode === 'encrypt' ? s.toUpperCase() : s.toLowerCase());
 
