@@ -408,7 +408,7 @@ export function DnsPage() {
       </Card>
 
       <Card title="Why the defences work" subtitle="How many possibilities one forged answer has to hit.">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           {[
             {
               name: 'Transaction ID only',

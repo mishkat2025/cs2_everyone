@@ -417,7 +417,7 @@ export function FirewallPage() {
               return (
                 <li key={packet.id} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-line bg-sunken px-3 py-2">
                   <Mark tone={trace.verdicts[i] === 'allow' ? 'good' : 'bad'}>{trace.verdicts[i] === 'allow' ? 'let in' : 'dropped'}</Mark>
-                  <span className="min-w-0 flex-1 text-sm text-ink-2">
+                  <span className="min-w-[12rem] flex-1 text-sm text-ink-2">
                     {i + 1}. {packet.what}: <span className="font-mono text-ink">{describePacket(packet)}</span>
                   </span>
                   <span className="text-sm text-muted">{by === 'default' ? 'by the default' : `by rule ${at + 1}`}</span>

@@ -502,7 +502,7 @@ export function SimLayout({ children, code }: { children: ReactNode; code?: Reac
 /** The closing card of a topic page: the idea in a few numbered steps. */
 export function HowItWorks({ steps, title = 'How it works', children }: { steps: string[]; title?: string; children?: ReactNode }) {
   return (
-    <Card title={title} bodyClassName={children ? 'lg:flex lg:items-start lg:gap-10' : undefined}>
+    <Card title={title} bodyClassName={children ? 'xl:flex xl:items-start xl:gap-10' : undefined}>
       {children}
       <ol className="m-0 max-w-[72ch] flex-1 list-decimal space-y-2.5 pl-5 text-base leading-relaxed text-ink-2 marker:font-semibold marker:text-accent-ink">
         {steps.map((step) => (

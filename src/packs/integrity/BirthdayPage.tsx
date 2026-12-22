@@ -206,7 +206,7 @@ export function BirthdayPage() {
       </Card>
 
       <Card title="Why this halves the strength of a hash">
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,72ch)_minmax(0,1fr)]">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,72ch)_minmax(20rem,1fr)]">
           <div className="flex flex-col gap-3">
             <Prose>
               To find a message that matches one given hash, every try is a fresh lottery ticket with a 1 in 2^n chance. That takes

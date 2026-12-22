@@ -227,7 +227,7 @@ export function Base64Page() {
             </div>
           </div>
 
-          <div className="grid min-w-0 gap-3 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3">
+          <div className="min-w-0 grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
             <Panel title="Encoding" hint="Base64, hex">
               <p className="m-0 text-sm leading-relaxed text-ink-2">
                 No key. Anyone can reverse it. Its job is to carry bytes through a channel that only accepts text.

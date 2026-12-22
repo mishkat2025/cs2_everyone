@@ -388,7 +388,7 @@ export function ArpPage() {
       </Card>
 
       <Card title="Stopping it" subtitle="Each defence stops the same forged replies in a different place.">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           {[
             {
               name: 'Static entries',

@@ -612,9 +612,9 @@ function Sum({
   parts: { symbol: string; meaning: string; value: number | undefined }[];
 }) {
   return (
-    <div>
+    <div className="@container">
       <p className="m-0 mb-2 font-mono text-base text-ink">{formula}</p>
-      <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 @min-[27rem]:grid-cols-[auto_minmax(0,1fr)_auto]">
         {parts.map((part, i) => (
           <div key={part.symbol} className="contents">
             <dt className="font-mono text-sm font-semibold whitespace-nowrap text-ink">
@@ -624,7 +624,7 @@ function Sum({
               {part.symbol}
             </dt>
             <dd className="m-0 text-sm leading-snug text-ink-2">{part.meaning}</dd>
-            <dd className="col-span-2 m-0 mb-1 sm:col-span-1 sm:mb-0">
+            <dd className="col-span-2 m-0 mb-1 @min-[27rem]:col-span-1 @min-[27rem]:mb-0">
               <HexBox value={part.value} className="border-line-strong bg-raised" />
             </dd>
           </div>
@@ -637,7 +637,7 @@ function Sum({
             {name}
           </dt>
           <dd className="m-0 border-t border-line pt-2 text-sm leading-snug text-ink-2">all of them added together</dd>
-          <dd className="col-span-2 m-0 sm:col-span-1 sm:border-t sm:border-line sm:pt-2">
+          <dd className="col-span-2 m-0 @min-[27rem]:col-span-1 @min-[27rem]:border-t @min-[27rem]:border-line @min-[27rem]:pt-2">
             <HexBox value={total} className="border-violet bg-violet-soft" />
           </dd>
         </div>
@@ -682,7 +682,7 @@ function Journey({ trace, step }: { trace: Sha256Trace; step: number }) {
   ];
   return (
     <div className="flex flex-col gap-4">
-      <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-5">
+      <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
         {stages.map((stage, i) => {
           const current = now === i + 1;
           return (

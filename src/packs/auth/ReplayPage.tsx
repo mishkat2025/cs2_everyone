@@ -400,7 +400,7 @@ export function ReplayPage() {
       </Card>
 
       <Card title="The three defences side by side" subtitle="Each one makes a recorded message stale. They cost different things.">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 xl:grid-cols-3">
           <Panel title="Nonce" hint="challenge and response">
             <Prose>
               The server sends a random number it has never used, and the client puts it inside the MAC. A recording answers an old challenge, so it is useless. It

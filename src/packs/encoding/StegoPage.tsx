@@ -504,7 +504,7 @@ function DetectionCard({ trace }: { trace: StegoTrace }) {
             into bits has no pattern, so it shows up as a patch of static. In flat colours that patch stands out. In a noisy photograph the
             lowest bits are already static, and the patch is much harder to see.
           </p>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
             <Panel title="Encryption" hint="AES">
               <p className="m-0 text-sm leading-relaxed text-ink-2">
                 Everyone can see that a message exists. Nobody can read it without the key.
